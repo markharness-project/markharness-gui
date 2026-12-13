@@ -1,0 +1,15 @@
+<!doctype html><meta charset=utf-8><title>sd proto</title>
+<style>body{margin:0;font:14px/1.6 system-ui,"Yu Gothic UI",sans-serif}#bar{padding:6px;border-bottom:1px solid #ccc}#stage{height:calc(100vh - 40px);overflow:auto}
+.req{border:1px solid #ddd;margin:6px 0;padding:6px 10px}.req.linked{border-left:4px solid #4c6ef5}.uid{font:12px ui-monospace,monospace;color:#555}.st{white-space:pre-wrap}.tag{font-size:11px;border:1px solid #888;padding:0 4px;margin-left:6px}</style>
+<div id=bar><button data-v=json>A: export JSON を自前描画</button> <button data-v=html>B: StrictDoc HTML を iframe 埋め込み</button> <span id=info></span></div><div id=stage></div>
+<script type=module>
+const p=new URLSearchParams(location.search); const v=p.get('v')||'json'; const doc=Number(p.get('doc')||5);
+const stage=document.getElementById('stage');
+if(v==='html'){ stage.innerHTML=`<iframe src="/sdhtml/mh-copy/docs/strictdoc/markharness_21_l2_high_level_requirements.html" style="width:100%;height:100%;border:0"></iframe>`; stage.querySelector('iframe').onload=()=>window.RENDERED=true; }
+else { const [j,mids]=await Promise.all([fetch('/sd.json').then(r=>r.json()),fetch('/mids.json').then(r=>r.json())]); const d=j.DOCUMENTS[doc];
+ const esc=s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+ const r=(n,h)=>n._NODE_TYPE==='SECTION'?`<h${Math.min(h,6)}>${esc(n.TITLE)}</h${Math.min(h,6)}>`+(n.NODES||[]).map(c=>r(c,h+1)).join(''):n._NODE_TYPE==='TEXT'?`<div class=st>${esc(n.STATEMENT)}</div>`:
+  `<div class="req ${mids[n.MID]?'linked':''}"><b>${esc(n.TITLE)}</b> <span class=uid>${esc(n.UID)}</span>${mids[n.MID]?`<span class=tag>markharness: ${mids[n.MID]}</span>`:''}<div class=st>${esc(n.STATEMENT)}</div></div>`;
+ const t=performance.now(); stage.innerHTML=`<h1>${esc(d.TITLE)}</h1>`+d.NODES.map(n=>r(n,2)).join(''); document.getElementById('info').textContent=`${(performance.now()-t).toFixed(0)} ms render`; window.RENDERED=true; }
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>location.search='?v='+b.dataset.v);
+</script>

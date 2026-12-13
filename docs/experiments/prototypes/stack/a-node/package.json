@@ -1,0 +1,1 @@
+{"name":"a-node","private":true,"type":"module","scripts":{"start":"node server.mjs"},"dependencies":{"yaml":"^2.6.0"}}

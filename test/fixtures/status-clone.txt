@@ -1,0 +1,1285 @@
+tkt-cmd-001
+  feature dev-flow-operation
+    scenario apply-without-init-asks-for-init (automated) [01M9QNV9V71ZZZQ8JH99BGWY3E]: unreviewed
+    scenario ci-stops-on-review-gap (automated) [01M9QNV9V76V1EDD1MK3C5HGQY]: unreviewed
+    scenario fail-on-takes-unguaranteed-and-binding-stale (automated) [01M9QNV9V7QEWCRVC7NN2X3FWB]: unreviewed
+    scenario init-creates-directories-with-keep (automated) [01M9QNV9V7P6WPYYAE5MTDS1J5]: unreviewed
+    scenario init-creates-in-current-directory (automated) [01M9QNV9V7XT1RXKG44S33J825]: unreviewed
+    scenario init-fails-when-path-is-a-file (automated) [01M9QNV9V74RZT763KHDHDF3CC]: unreviewed
+    scenario missing-apply-input-is-invalid-input (automated) [01M9QNV9V74VWC8T77R2S0PYHW]: unreviewed
+    scenario missing-stored-directory-is-read-failure (automated) [01M9QNV9V7HPC03Z0MA12PD33Y]: unreviewed
+    scenario second-init-changes-nothing (automated) [01M9QNV9V7R9CDP7QSKEPFP9GT]: unreviewed
+    scenario status-without-init-asks-for-init (automated) [01M9QNV9V78FYCQP9JQ4CD5BFE]: unreviewed
+tkt-cmd-002
+  feature feature-review
+    scenario ai-weakened-feature-review-leaves-diff (automated) [01M9QNV9V02NQX86AGB89NRC78]: unreviewed
+    scenario bulk-review-skips-unreviewable-feature (automated) [01M9QNV9V1XAY0DAKKYHP5PMSV]: unreviewed
+    scenario bulk-review-with-nothing-succeeds (automated) [01M9QNV9V1G5GS3W90TSASSVD1]: unreviewed
+    scenario by-is-recorded-as-reviewer (automated) [01M9QNV9V12M2M12GFG2PMDSGS]: unreviewed
+    scenario consecutive-spaces-in-requirement-make-feature-suspect (automated) [01M9QNV9V0DN3TB6QFYH1R2F5B]: unreviewed
+    scenario dropping-one-satisfies-makes-feature-unreviewed (automated) [01M9QNV9V0S04D9VNXYHDGWE6B]: unreviewed
+    scenario empty-by-is-rejected (automated) [01M9QNV9V1JR2W9EVKHB5X1N76]: unreviewed
+    scenario feature-of-rejected-requirement-is-reviewed (automated) [01M9QNV9V1X8S8PEZ95GCVY177]: unreviewed
+    scenario given-uid-that-cannot-be-reviewed-stops-bulk (automated) [01M9QNV9V1R583MVAWANPNAMTN]: unreviewed
+    scenario never-reviewed-feature-is-unreviewed (automated) [01M9QNV9V1VSA4XQTZZVXTJWBS]: unreviewed
+    scenario parallel-requirement-changes-make-feature-suspect (automated) [01M9QNV9V0E1VEKYENP8SNCH7D]: unreviewed
+    scenario requirement-change-makes-feature-suspect (automated) [01M9QNV9V05GRHWESD8Z5HC2CB]: unreviewed
+    scenario review-after-requirement-change-clears-state (automated) [01M9QNV9V0F643VV1Y6NKDB8XW]: unreviewed
+    scenario review-all-suspect-clears-suspect (automated) [01M9QNV9V0C17ZG3MY0G6YZSG8]: unreviewed
+    scenario review-all-unreviewed-picks-only-unreviewed (automated) [01M9QNV9V1T1NJY41SCVP8H3TR]: unreviewed
+    scenario review-needs-uid-or-bulk-option (automated) [01M9QNV9V1RXS6GZ5C77H8TQ4R]: unreviewed
+    scenario review-of-feature-without-requirement-is-rejected (automated) [01M9QNV9V08A2G33RHJ315YD1R]: unreviewed
+    scenario review-of-unknown-uid-is-rejected (automated) [01M9QNV9V0S25MAJZNSWATW05M]: unreviewed
+    scenario review-survives-release-tags (automated) [01M9QNV9V07GXYHDT7TDGVJS0R]: unreviewed
+    scenario review-without-reviewer-name-is-rejected (automated) [01M9QNV9V10AHMDSGAEYT27KNS]: unreviewed
+    scenario review-writes-reviewed-record (automated) [01M9QNV9V171EP37S45SQYS6PC]: unreviewed
+    scenario scenario-selected-twice-is-reviewed-once (automated) [01M9QNV9V1SHN0YPKDBETCVDSZ]: unreviewed
+    scenario stored-reviewed-record-is-readable (automated) [01M9QNV9V1Y6JHP8T69R6VP1BT]: unreviewed
+    scenario uid-and-bulk-options-review-once (automated) [01M9QNV9V1Q47XF4A4Z5YX5AXN]: unreviewed
+tkt-cmd-003
+  feature dev-flow-operation [01M9ASS3P9TVBR7PDTNNBE27R3]: suspect (the statement of the requirement differs from the reviewed one)
+    scenario apply-without-init-asks-for-init (automated) [01M9QNV9V71ZZZQ8JH99BGWY3E]: unreviewed
+    scenario ci-stops-on-review-gap (automated) [01M9QNV9V76V1EDD1MK3C5HGQY]: unreviewed
+    scenario fail-on-takes-unguaranteed-and-binding-stale (automated) [01M9QNV9V7QEWCRVC7NN2X3FWB]: unreviewed
+    scenario init-creates-directories-with-keep (automated) [01M9QNV9V7P6WPYYAE5MTDS1J5]: unreviewed
+    scenario init-creates-in-current-directory (automated) [01M9QNV9V7XT1RXKG44S33J825]: unreviewed
+    scenario init-fails-when-path-is-a-file (automated) [01M9QNV9V74RZT763KHDHDF3CC]: unreviewed
+    scenario missing-apply-input-is-invalid-input (automated) [01M9QNV9V74VWC8T77R2S0PYHW]: unreviewed
+    scenario missing-stored-directory-is-read-failure (automated) [01M9QNV9V7HPC03Z0MA12PD33Y]: unreviewed
+    scenario second-init-changes-nothing (automated) [01M9QNV9V7R9CDP7QSKEPFP9GT]: unreviewed
+    scenario status-without-init-asks-for-init (automated) [01M9QNV9V78FYCQP9JQ4CD5BFE]: unreviewed
+tkt-cmd-004
+  feature dev-flow-operation
+    scenario apply-without-init-asks-for-init (automated) [01M9QNV9V71ZZZQ8JH99BGWY3E]: unreviewed
+    scenario ci-stops-on-review-gap (automated) [01M9QNV9V76V1EDD1MK3C5HGQY]: unreviewed
+    scenario fail-on-takes-unguaranteed-and-binding-stale (automated) [01M9QNV9V7QEWCRVC7NN2X3FWB]: unreviewed
+    scenario init-creates-directories-with-keep (automated) [01M9QNV9V7P6WPYYAE5MTDS1J5]: unreviewed
+    scenario init-creates-in-current-directory (automated) [01M9QNV9V7XT1RXKG44S33J825]: unreviewed
+    scenario init-fails-when-path-is-a-file (automated) [01M9QNV9V74RZT763KHDHDF3CC]: unreviewed
+    scenario missing-apply-input-is-invalid-input (automated) [01M9QNV9V74VWC8T77R2S0PYHW]: unreviewed
+    scenario missing-stored-directory-is-read-failure (automated) [01M9QNV9V7HPC03Z0MA12PD33Y]: unreviewed
+    scenario second-init-changes-nothing (automated) [01M9QNV9V7R9CDP7QSKEPFP9GT]: unreviewed
+    scenario status-without-init-asks-for-init (automated) [01M9QNV9V78FYCQP9JQ4CD5BFE]: unreviewed
+tkt-cmd-005
+  feature dev-flow-operation
+    scenario apply-without-init-asks-for-init (automated) [01M9QNV9V71ZZZQ8JH99BGWY3E]: unreviewed
+    scenario ci-stops-on-review-gap (automated) [01M9QNV9V76V1EDD1MK3C5HGQY]: unreviewed
+    scenario fail-on-takes-unguaranteed-and-binding-stale (automated) [01M9QNV9V7QEWCRVC7NN2X3FWB]: unreviewed
+    scenario init-creates-directories-with-keep (automated) [01M9QNV9V7P6WPYYAE5MTDS1J5]: unreviewed
+    scenario init-creates-in-current-directory (automated) [01M9QNV9V7XT1RXKG44S33J825]: unreviewed
+    scenario init-fails-when-path-is-a-file (automated) [01M9QNV9V74RZT763KHDHDF3CC]: unreviewed
+    scenario missing-apply-input-is-invalid-input (automated) [01M9QNV9V74VWC8T77R2S0PYHW]: unreviewed
+    scenario missing-stored-directory-is-read-failure (automated) [01M9QNV9V7HPC03Z0MA12PD33Y]: unreviewed
+    scenario second-init-changes-nothing (automated) [01M9QNV9V7R9CDP7QSKEPFP9GT]: unreviewed
+    scenario status-without-init-asks-for-init (automated) [01M9QNV9V78FYCQP9JQ4CD5BFE]: unreviewed
+tkt-cmd-apply-001
+  feature dev-flow-operation
+    scenario apply-without-init-asks-for-init (automated) [01M9QNV9V71ZZZQ8JH99BGWY3E]: unreviewed
+    scenario ci-stops-on-review-gap (automated) [01M9QNV9V76V1EDD1MK3C5HGQY]: unreviewed
+    scenario fail-on-takes-unguaranteed-and-binding-stale (automated) [01M9QNV9V7QEWCRVC7NN2X3FWB]: unreviewed
+    scenario init-creates-directories-with-keep (automated) [01M9QNV9V7P6WPYYAE5MTDS1J5]: unreviewed
+    scenario init-creates-in-current-directory (automated) [01M9QNV9V7XT1RXKG44S33J825]: unreviewed
+    scenario init-fails-when-path-is-a-file (automated) [01M9QNV9V74RZT763KHDHDF3CC]: unreviewed
+    scenario missing-apply-input-is-invalid-input (automated) [01M9QNV9V74VWC8T77R2S0PYHW]: unreviewed
+    scenario missing-stored-directory-is-read-failure (automated) [01M9QNV9V7HPC03Z0MA12PD33Y]: unreviewed
+    scenario second-init-changes-nothing (automated) [01M9QNV9V7R9CDP7QSKEPFP9GT]: unreviewed
+    scenario status-without-init-asks-for-init (automated) [01M9QNV9V78FYCQP9JQ4CD5BFE]: unreviewed
+tkt-cmd-apply-002
+  feature uid-and-display-id
+    scenario different-kinds-may-share-display-id (automated) [01M9QNV9V51MHXR53X8RRDYA5A]: unreviewed
+    scenario emptied-feature-directory-is-removed (automated) [01M9QNV9V452TA86AVBXM50HPV]: unreviewed
+    scenario feature-rename-keeps-scenario-review-and-binding (automated) [01M9QNV9V4RVQVMKKQ83T20WKZ]: unreviewed
+    scenario feature-rename-leaves-no-state (automated) [01M9QNV9V4GDRH4N0ER4AK6JNT]: unreviewed
+    scenario feature-rename-moves-its-scenarios (automated) [01M9QNV9V4HERRC6K6DK79K389]: unreviewed
+    scenario requirement-rename-moves-file (automated) [01M9QNV9V4ZAVFE7VV63W118X7]: unreviewed
+    scenario satisfies-accepts-uid (automated) [01M9QNV9V5EV2EK3WE90ESJ24G]: unreviewed
+    scenario satisfies-display-id-is-stored-as-uid (automated) [01M9QNV9V5XNH3WWQ52CRV2XWP]: unreviewed
+    scenario satisfies-points-to-requirement-in-same-input (automated) [01M9QNV9V5279DGB0AGE85ED5G]: unreviewed
+    scenario scenario-move-without-procedure-is-rejected (automated) [01M9QNV9V40PCMDH397KSKZPDD]: unreviewed
+    scenario scenario-moves-to-feature-with-procedure (automated) [01M9QNV9V53X7RD8581DXT83JX]: unreviewed
+    scenario scenario-rename-keeps-binding (automated) [01M9QNV9V55NMWEPYWW2C2HEWY]: unreviewed
+    scenario scenario-rename-keeps-uid-and-review (automated) [01M9QNV9V5AJM7J9N8868BM9B5]: unreviewed
+    scenario scenario-rename-leaves-no-state (automated) [01M9QNV9V49SJKXC45K6GS8S52]: unreviewed
+    scenario swapping-display-ids-keeps-both-files (automated) [01M9QNV9V40B1KPZPAX37ZK1VE]: unreviewed
+tkt-cmd-apply-003
+  feature dangling-detection
+    scenario dropping-removed-requirement-makes-feature-unreviewed (automated) [01M9QNV9V57HFH44DPZHQW79KH]: unreviewed
+    scenario feature-update-without-satisfies-skips-check (automated) [01M9QNV9V5DDA11FPBNPF544V0]: unreviewed
+    scenario remove-deletes-only-listed-elements (automated) [01M9QNV9V5DK20BN29Q3AN78VV]: unreviewed
+    scenario removed-requirement-leaves-feature-dangling (automated) [01M9QNV9V5C1JTBVH5JFB5XKQH]: unreviewed
+    scenario removing-feature-after-moving-scenarios (automated) [01M9QNV9V5204A3EHZYGSFTGDW]: unreviewed
+    scenario removing-feature-with-its-scenarios (automated) [01M9QNV9V5V1GR9XCF94ZPHWXS]: unreviewed
+    scenario removing-feature-with-scenarios-is-rejected (automated) [01M9QNV9V5XE6VXSTNRZ49ZKGB]: unreviewed
+    scenario removing-requirement-with-all-features-is-approved (manual) [01M9QNV9V5NDDNXX02XMKF6XKJ]: unreviewed
+    scenario removing-requirement-with-all-features-leaves-no-state (automated) [01M9QNV9V527PB2XVE4HRKWXB9]: unreviewed
+    scenario removing-scenario-removes-binding-and-test-case (automated) [01M9QNV9V510F9RBPDAWRBXNQR]: unreviewed
+tkt-cmd-apply-004
+  feature dev-flow-operation
+    scenario apply-without-init-asks-for-init (automated) [01M9QNV9V71ZZZQ8JH99BGWY3E]: unreviewed
+    scenario ci-stops-on-review-gap (automated) [01M9QNV9V76V1EDD1MK3C5HGQY]: unreviewed
+    scenario fail-on-takes-unguaranteed-and-binding-stale (automated) [01M9QNV9V7QEWCRVC7NN2X3FWB]: unreviewed
+    scenario init-creates-directories-with-keep (automated) [01M9QNV9V7P6WPYYAE5MTDS1J5]: unreviewed
+    scenario init-creates-in-current-directory (automated) [01M9QNV9V7XT1RXKG44S33J825]: unreviewed
+    scenario init-fails-when-path-is-a-file (automated) [01M9QNV9V74RZT763KHDHDF3CC]: unreviewed
+    scenario missing-apply-input-is-invalid-input (automated) [01M9QNV9V74VWC8T77R2S0PYHW]: unreviewed
+    scenario missing-stored-directory-is-read-failure (automated) [01M9QNV9V7HPC03Z0MA12PD33Y]: unreviewed
+    scenario second-init-changes-nothing (automated) [01M9QNV9V7R9CDP7QSKEPFP9GT]: unreviewed
+    scenario status-without-init-asks-for-init (automated) [01M9QNV9V78FYCQP9JQ4CD5BFE]: unreviewed
+tkt-cmd-apply-005
+  feature dev-flow-operation
+    scenario apply-without-init-asks-for-init (automated) [01M9QNV9V71ZZZQ8JH99BGWY3E]: unreviewed
+    scenario ci-stops-on-review-gap (automated) [01M9QNV9V76V1EDD1MK3C5HGQY]: unreviewed
+    scenario fail-on-takes-unguaranteed-and-binding-stale (automated) [01M9QNV9V7QEWCRVC7NN2X3FWB]: unreviewed
+    scenario init-creates-directories-with-keep (automated) [01M9QNV9V7P6WPYYAE5MTDS1J5]: unreviewed
+    scenario init-creates-in-current-directory (automated) [01M9QNV9V7XT1RXKG44S33J825]: unreviewed
+    scenario init-fails-when-path-is-a-file (automated) [01M9QNV9V74RZT763KHDHDF3CC]: unreviewed
+    scenario missing-apply-input-is-invalid-input (automated) [01M9QNV9V74VWC8T77R2S0PYHW]: unreviewed
+    scenario missing-stored-directory-is-read-failure (automated) [01M9QNV9V7HPC03Z0MA12PD33Y]: unreviewed
+    scenario second-init-changes-nothing (automated) [01M9QNV9V7R9CDP7QSKEPFP9GT]: unreviewed
+    scenario status-without-init-asks-for-init (automated) [01M9QNV9V78FYCQP9JQ4CD5BFE]: unreviewed
+tkt-cmd-apply-006
+  feature dev-flow-operation
+    scenario apply-without-init-asks-for-init (automated) [01M9QNV9V71ZZZQ8JH99BGWY3E]: unreviewed
+    scenario ci-stops-on-review-gap (automated) [01M9QNV9V76V1EDD1MK3C5HGQY]: unreviewed
+    scenario fail-on-takes-unguaranteed-and-binding-stale (automated) [01M9QNV9V7QEWCRVC7NN2X3FWB]: unreviewed
+    scenario init-creates-directories-with-keep (automated) [01M9QNV9V7P6WPYYAE5MTDS1J5]: unreviewed
+    scenario init-creates-in-current-directory (automated) [01M9QNV9V7XT1RXKG44S33J825]: unreviewed
+    scenario init-fails-when-path-is-a-file (automated) [01M9QNV9V74RZT763KHDHDF3CC]: unreviewed
+    scenario missing-apply-input-is-invalid-input (automated) [01M9QNV9V74VWC8T77R2S0PYHW]: unreviewed
+    scenario missing-stored-directory-is-read-failure (automated) [01M9QNV9V7HPC03Z0MA12PD33Y]: unreviewed
+    scenario second-init-changes-nothing (automated) [01M9QNV9V7R9CDP7QSKEPFP9GT]: unreviewed
+    scenario status-without-init-asks-for-init (automated) [01M9QNV9V78FYCQP9JQ4CD5BFE]: unreviewed
+tkt-cmd-apply-007
+  feature dev-flow-operation
+    scenario apply-without-init-asks-for-init (automated) [01M9QNV9V71ZZZQ8JH99BGWY3E]: unreviewed
+    scenario ci-stops-on-review-gap (automated) [01M9QNV9V76V1EDD1MK3C5HGQY]: unreviewed
+    scenario fail-on-takes-unguaranteed-and-binding-stale (automated) [01M9QNV9V7QEWCRVC7NN2X3FWB]: unreviewed
+    scenario init-creates-directories-with-keep (automated) [01M9QNV9V7P6WPYYAE5MTDS1J5]: unreviewed
+    scenario init-creates-in-current-directory (automated) [01M9QNV9V7XT1RXKG44S33J825]: unreviewed
+    scenario init-fails-when-path-is-a-file (automated) [01M9QNV9V74RZT763KHDHDF3CC]: unreviewed
+    scenario missing-apply-input-is-invalid-input (automated) [01M9QNV9V74VWC8T77R2S0PYHW]: unreviewed
+    scenario missing-stored-directory-is-read-failure (automated) [01M9QNV9V7HPC03Z0MA12PD33Y]: unreviewed
+    scenario second-init-changes-nothing (automated) [01M9QNV9V7R9CDP7QSKEPFP9GT]: unreviewed
+    scenario status-without-init-asks-for-init (automated) [01M9QNV9V78FYCQP9JQ4CD5BFE]: unreviewed
+tkt-cmd-apply-008
+  feature dev-flow-operation
+    scenario apply-without-init-asks-for-init (automated) [01M9QNV9V71ZZZQ8JH99BGWY3E]: unreviewed
+    scenario ci-stops-on-review-gap (automated) [01M9QNV9V76V1EDD1MK3C5HGQY]: unreviewed
+    scenario fail-on-takes-unguaranteed-and-binding-stale (automated) [01M9QNV9V7QEWCRVC7NN2X3FWB]: unreviewed
+    scenario init-creates-directories-with-keep (automated) [01M9QNV9V7P6WPYYAE5MTDS1J5]: unreviewed
+    scenario init-creates-in-current-directory (automated) [01M9QNV9V7XT1RXKG44S33J825]: unreviewed
+    scenario init-fails-when-path-is-a-file (automated) [01M9QNV9V74RZT763KHDHDF3CC]: unreviewed
+    scenario missing-apply-input-is-invalid-input (automated) [01M9QNV9V74VWC8T77R2S0PYHW]: unreviewed
+    scenario missing-stored-directory-is-read-failure (automated) [01M9QNV9V7HPC03Z0MA12PD33Y]: unreviewed
+    scenario second-init-changes-nothing (automated) [01M9QNV9V7R9CDP7QSKEPFP9GT]: unreviewed
+    scenario status-without-init-asks-for-init (automated) [01M9QNV9V78FYCQP9JQ4CD5BFE]: unreviewed
+tkt-cmd-bind-001
+  feature unguaranteed-detection
+    scenario automated-bind-outside-git-is-rejected (automated) [01M9QNV9V6GSA4Y104SP3KCN6T]: unreviewed
+    scenario automated-bind-records-target (automated) [01M9QNV9V69ZW8P8P17FR3W375]: unreviewed
+    scenario automated-without-targets-is-rejected (automated) [01M9QNV9V6C2VMJ3PP2EQ6JNDW]: unreviewed
+    scenario bind-without-mode-is-rejected (automated) [01M9QNV9V6X97ATNCJ4N7K8V2B]: unreviewed
+    scenario empty-keyword-or-repeated-pair-is-rejected (automated) [01M9QNV9V63WNMVD49XM1N3KPX]: unreviewed
+    scenario feature-without-scenario-is-unguaranteed (automated) [01M9QNV9V5KP7TTYY2A65AGAVR]: unreviewed
+    scenario ignored-file-is-rejected (automated) [01M9QNV9V6ZBH7D67TAGQCR2JE]: unreviewed
+    scenario malformed-path-is-rejected (automated) [01M9QNV9V63DZSYDM035KKVT4F]: unreviewed
+    scenario manual-bind-needs-no-git (automated) [01M9QNV9V6FYQ3NSVBBRM7F63C]: unreviewed
+    scenario manual-binding-is-a-declared-verification (automated) [01M9QNV9V67W9D7W5P044RB7F8]: unreviewed
+    scenario manual-with-targets-is-rejected (automated) [01M9QNV9V6X0GNV886JFN3VXSE]: unreviewed
+    scenario rebind-replaces-targets (automated) [01M9QNV9V6ET92YR432DMPJPE4]: unreviewed
+    scenario scenario-without-binding-makes-feature-unguaranteed (automated) [01M9QNV9V6AVRB1XQ2SHFJ0XKK]: unreviewed
+    scenario several-targets-are-recorded (automated) [01M9QNV9V69N4HHJDZ1ASA8YCF]: unreviewed
+    scenario target-is-split-at-first-hash (automated) [01M9QNV9V66MZ4KCT5AWNH0Y3V]: unreviewed
+    scenario target-without-hash-is-rejected (automated) [01M9QNV9V6ARZ610XYG1HJRZM7]: unreviewed
+    scenario unguaranteed-overlaps-other-states (automated) [01M9QNV9V6V7ZS1TD1B1Q7TJPZ]: unreviewed
+    scenario untracked-file-can-be-bound (automated) [01M9QNV9V6Y0QQKDN1396VF8C7]: unreviewed
+    scenario wrong-bind-target-is-rejected (automated) [01M9QNV9V6PQV3ENMT28X1C737]: unreviewed
+tkt-cmd-bind-002
+  feature stale-binding-detection
+    scenario autocrlf-work-tree-is-not-stale (automated) [01M9QNV9V26XK2S8FNXHY2C2RG]: unreviewed
+    scenario binding-before-commit-stays-clean (automated) [01M9QNV9V2MK787DCX9E9WX6AJ]: unreviewed
+    scenario bom-on-target-makes-binding-stale (automated) [01M9QNV9V2H9EMKGYPH4JBDTTA]: unreviewed
+    scenario consecutive-spaces-in-target-make-binding-stale (automated) [01M9QNV9V2KC46519BPX1Z7MT6]: unreviewed
+    scenario deleting-target-section-makes-binding-stale (automated) [01M9QNV9V26G4B9HTEW4KEKSDC]: unreviewed
+    scenario each-stale-target-gets-its-reason (automated) [01M9QNV9V2XVKD0491932AJ5DZ]: unreviewed
+    scenario keyword-is-matched-by-bytes (automated) [01M9QNV9V2RVTA162GN1K7EW6Z]: unreviewed
+    scenario line-ending-change-in-stored-target-makes-binding-stale (automated) [01M9QNV9V2HWFDG119S9B9HEAR]: unreviewed
+    scenario refresh-misuse-is-rejected (automated) [01M9QNV9V28RASGYY8BGEX0PFM]: unreviewed
+    scenario refresh-updates-only-fingerprints (automated) [01M9QNV9V2ZGWMT48NJMV8Z4DX]: unreviewed
+    scenario refresh-with-missing-target-updates-nothing (automated) [01M9QNV9V2BK5CKW28WQM2BSM5]: unreviewed
+    scenario target-turned-directory-or-link-is-stale (automated) [01M9QNV9V2KT9WF70NBWYYYRGT]: unreviewed
+    scenario unchanged-target-is-not-stale (automated) [01M9QNV9V2NKC8Z9X3NFASZZNY]: unreviewed
+tkt-cmd-bind-003
+  feature stale-binding-detection
+    scenario autocrlf-work-tree-is-not-stale (automated) [01M9QNV9V26XK2S8FNXHY2C2RG]: unreviewed
+    scenario binding-before-commit-stays-clean (automated) [01M9QNV9V2MK787DCX9E9WX6AJ]: unreviewed
+    scenario bom-on-target-makes-binding-stale (automated) [01M9QNV9V2H9EMKGYPH4JBDTTA]: unreviewed
+    scenario consecutive-spaces-in-target-make-binding-stale (automated) [01M9QNV9V2KC46519BPX1Z7MT6]: unreviewed
+    scenario deleting-target-section-makes-binding-stale (automated) [01M9QNV9V26G4B9HTEW4KEKSDC]: unreviewed
+    scenario each-stale-target-gets-its-reason (automated) [01M9QNV9V2XVKD0491932AJ5DZ]: unreviewed
+    scenario keyword-is-matched-by-bytes (automated) [01M9QNV9V2RVTA162GN1K7EW6Z]: unreviewed
+    scenario line-ending-change-in-stored-target-makes-binding-stale (automated) [01M9QNV9V2HWFDG119S9B9HEAR]: unreviewed
+    scenario refresh-misuse-is-rejected (automated) [01M9QNV9V28RASGYY8BGEX0PFM]: unreviewed
+    scenario refresh-updates-only-fingerprints (automated) [01M9QNV9V2ZGWMT48NJMV8Z4DX]: unreviewed
+    scenario refresh-with-missing-target-updates-nothing (automated) [01M9QNV9V2BK5CKW28WQM2BSM5]: unreviewed
+    scenario target-turned-directory-or-link-is-stale (automated) [01M9QNV9V2KT9WF70NBWYYYRGT]: unreviewed
+    scenario unchanged-target-is-not-stale (automated) [01M9QNV9V2NKC8Z9X3NFASZZNY]: unreviewed
+  feature unguaranteed-detection
+    scenario automated-bind-outside-git-is-rejected (automated) [01M9QNV9V6GSA4Y104SP3KCN6T]: unreviewed
+    scenario automated-bind-records-target (automated) [01M9QNV9V69ZW8P8P17FR3W375]: unreviewed
+    scenario automated-without-targets-is-rejected (automated) [01M9QNV9V6C2VMJ3PP2EQ6JNDW]: unreviewed
+    scenario bind-without-mode-is-rejected (automated) [01M9QNV9V6X97ATNCJ4N7K8V2B]: unreviewed
+    scenario empty-keyword-or-repeated-pair-is-rejected (automated) [01M9QNV9V63WNMVD49XM1N3KPX]: unreviewed
+    scenario feature-without-scenario-is-unguaranteed (automated) [01M9QNV9V5KP7TTYY2A65AGAVR]: unreviewed
+    scenario ignored-file-is-rejected (automated) [01M9QNV9V6ZBH7D67TAGQCR2JE]: unreviewed
+    scenario malformed-path-is-rejected (automated) [01M9QNV9V63DZSYDM035KKVT4F]: unreviewed
+    scenario manual-bind-needs-no-git (automated) [01M9QNV9V6FYQ3NSVBBRM7F63C]: unreviewed
+    scenario manual-binding-is-a-declared-verification (automated) [01M9QNV9V67W9D7W5P044RB7F8]: unreviewed
+    scenario manual-with-targets-is-rejected (automated) [01M9QNV9V6X0GNV886JFN3VXSE]: unreviewed
+    scenario rebind-replaces-targets (automated) [01M9QNV9V6ET92YR432DMPJPE4]: unreviewed
+    scenario scenario-without-binding-makes-feature-unguaranteed (automated) [01M9QNV9V6AVRB1XQ2SHFJ0XKK]: unreviewed
+    scenario several-targets-are-recorded (automated) [01M9QNV9V69N4HHJDZ1ASA8YCF]: unreviewed
+    scenario target-is-split-at-first-hash (automated) [01M9QNV9V66MZ4KCT5AWNH0Y3V]: unreviewed
+    scenario target-without-hash-is-rejected (automated) [01M9QNV9V6ARZ610XYG1HJRZM7]: unreviewed
+    scenario unguaranteed-overlaps-other-states (automated) [01M9QNV9V6V7ZS1TD1B1Q7TJPZ]: unreviewed
+    scenario untracked-file-can-be-bound (automated) [01M9QNV9V6Y0QQKDN1396VF8C7]: unreviewed
+    scenario wrong-bind-target-is-rejected (automated) [01M9QNV9V6PQV3ENMT28X1C737]: unreviewed
+tkt-cmd-bind-004
+  feature stale-binding-detection
+    scenario autocrlf-work-tree-is-not-stale (automated) [01M9QNV9V26XK2S8FNXHY2C2RG]: unreviewed
+    scenario binding-before-commit-stays-clean (automated) [01M9QNV9V2MK787DCX9E9WX6AJ]: unreviewed
+    scenario bom-on-target-makes-binding-stale (automated) [01M9QNV9V2H9EMKGYPH4JBDTTA]: unreviewed
+    scenario consecutive-spaces-in-target-make-binding-stale (automated) [01M9QNV9V2KC46519BPX1Z7MT6]: unreviewed
+    scenario deleting-target-section-makes-binding-stale (automated) [01M9QNV9V26G4B9HTEW4KEKSDC]: unreviewed
+    scenario each-stale-target-gets-its-reason (automated) [01M9QNV9V2XVKD0491932AJ5DZ]: unreviewed
+    scenario keyword-is-matched-by-bytes (automated) [01M9QNV9V2RVTA162GN1K7EW6Z]: unreviewed
+    scenario line-ending-change-in-stored-target-makes-binding-stale (automated) [01M9QNV9V2HWFDG119S9B9HEAR]: unreviewed
+    scenario refresh-misuse-is-rejected (automated) [01M9QNV9V28RASGYY8BGEX0PFM]: unreviewed
+    scenario refresh-updates-only-fingerprints (automated) [01M9QNV9V2ZGWMT48NJMV8Z4DX]: unreviewed
+    scenario refresh-with-missing-target-updates-nothing (automated) [01M9QNV9V2BK5CKW28WQM2BSM5]: unreviewed
+    scenario target-turned-directory-or-link-is-stale (automated) [01M9QNV9V2KT9WF70NBWYYYRGT]: unreviewed
+    scenario unchanged-target-is-not-stale (automated) [01M9QNV9V2NKC8Z9X3NFASZZNY]: unreviewed
+tkt-cmd-build-001
+  feature testcase-generation
+    scenario apply-and-review-leave-generated-alone (automated) [01M9QNV9V7FKCH6CXPTVT4RF7E]: unreviewed
+    scenario build-check-passes-without-difference (automated) [01M9QNV9V8PKS2VYF57CTP3R9T]: unreviewed
+    scenario build-check-reports-differences (automated) [01M9QNV9V7CAR0W52N9RG1RY81]: unreviewed
+    scenario build-creates-generated-directory (automated) [01M9QNV9V8W0VX9JS7BFR4AW11]: unreviewed
+    scenario build-rewrites-differing-file (automated) [01M9QNV9V81GHT5678ET3D61FH]: unreviewed
+    scenario build-writes-expanded-test-case (automated) [01M9QNV9V73JX8DA22A4FD1A4G]: unreviewed
+    scenario empty-satisfies-is-rejected-by-build (automated) [01M9QNV9V7S7KMRYNMZR42Z34X]: unreviewed
+    scenario feature-description-is-not-in-test-case (automated) [01M9QNV9V80T7EDMBX9YX2BJZV]: unreviewed
+    scenario non-ulid-files-in-generated-are-left-alone (automated) [01M9QNV9V7QMPR0RFPYDDDCWHG]: unreviewed
+    scenario second-build-changes-nothing (automated) [01M9QNV9V7RFP22NJNXS6BC4XB]: unreviewed
+    scenario structure-error-stops-build (automated) [01M9QNV9V7DFJ6VAYGJK1PBB8V]: unreviewed
+tkt-cmd-build-002
+  feature testcase-generation
+    scenario apply-and-review-leave-generated-alone (automated) [01M9QNV9V7FKCH6CXPTVT4RF7E]: unreviewed
+    scenario build-check-passes-without-difference (automated) [01M9QNV9V8PKS2VYF57CTP3R9T]: unreviewed
+    scenario build-check-reports-differences (automated) [01M9QNV9V7CAR0W52N9RG1RY81]: unreviewed
+    scenario build-creates-generated-directory (automated) [01M9QNV9V8W0VX9JS7BFR4AW11]: unreviewed
+    scenario build-rewrites-differing-file (automated) [01M9QNV9V81GHT5678ET3D61FH]: unreviewed
+    scenario build-writes-expanded-test-case (automated) [01M9QNV9V73JX8DA22A4FD1A4G]: unreviewed
+    scenario empty-satisfies-is-rejected-by-build (automated) [01M9QNV9V7S7KMRYNMZR42Z34X]: unreviewed
+    scenario feature-description-is-not-in-test-case (automated) [01M9QNV9V80T7EDMBX9YX2BJZV]: unreviewed
+    scenario non-ulid-files-in-generated-are-left-alone (automated) [01M9QNV9V7QMPR0RFPYDDDCWHG]: unreviewed
+    scenario second-build-changes-nothing (automated) [01M9QNV9V7RFP22NJNXS6BC4XB]: unreviewed
+    scenario structure-error-stops-build (automated) [01M9QNV9V7DFJ6VAYGJK1PBB8V]: unreviewed
+tkt-cmd-init-001
+  feature dev-flow-operation
+    scenario apply-without-init-asks-for-init (automated) [01M9QNV9V71ZZZQ8JH99BGWY3E]: unreviewed
+    scenario ci-stops-on-review-gap (automated) [01M9QNV9V76V1EDD1MK3C5HGQY]: unreviewed
+    scenario fail-on-takes-unguaranteed-and-binding-stale (automated) [01M9QNV9V7QEWCRVC7NN2X3FWB]: unreviewed
+    scenario init-creates-directories-with-keep (automated) [01M9QNV9V7P6WPYYAE5MTDS1J5]: unreviewed
+    scenario init-creates-in-current-directory (automated) [01M9QNV9V7XT1RXKG44S33J825]: unreviewed
+    scenario init-fails-when-path-is-a-file (automated) [01M9QNV9V74RZT763KHDHDF3CC]: unreviewed
+    scenario missing-apply-input-is-invalid-input (automated) [01M9QNV9V74VWC8T77R2S0PYHW]: unreviewed
+    scenario missing-stored-directory-is-read-failure (automated) [01M9QNV9V7HPC03Z0MA12PD33Y]: unreviewed
+    scenario second-init-changes-nothing (automated) [01M9QNV9V7R9CDP7QSKEPFP9GT]: unreviewed
+    scenario status-without-init-asks-for-init (automated) [01M9QNV9V78FYCQP9JQ4CD5BFE]: unreviewed
+tkt-cmd-init-002
+  feature dev-flow-operation
+    scenario apply-without-init-asks-for-init (automated) [01M9QNV9V71ZZZQ8JH99BGWY3E]: unreviewed
+    scenario ci-stops-on-review-gap (automated) [01M9QNV9V76V1EDD1MK3C5HGQY]: unreviewed
+    scenario fail-on-takes-unguaranteed-and-binding-stale (automated) [01M9QNV9V7QEWCRVC7NN2X3FWB]: unreviewed
+    scenario init-creates-directories-with-keep (automated) [01M9QNV9V7P6WPYYAE5MTDS1J5]: unreviewed
+    scenario init-creates-in-current-directory (automated) [01M9QNV9V7XT1RXKG44S33J825]: unreviewed
+    scenario init-fails-when-path-is-a-file (automated) [01M9QNV9V74RZT763KHDHDF3CC]: unreviewed
+    scenario missing-apply-input-is-invalid-input (automated) [01M9QNV9V74VWC8T77R2S0PYHW]: unreviewed
+    scenario missing-stored-directory-is-read-failure (automated) [01M9QNV9V7HPC03Z0MA12PD33Y]: unreviewed
+    scenario second-init-changes-nothing (automated) [01M9QNV9V7R9CDP7QSKEPFP9GT]: unreviewed
+    scenario status-without-init-asks-for-init (automated) [01M9QNV9V78FYCQP9JQ4CD5BFE]: unreviewed
+tkt-cmd-review-001
+  feature feature-review
+    scenario ai-weakened-feature-review-leaves-diff (automated) [01M9QNV9V02NQX86AGB89NRC78]: unreviewed
+    scenario bulk-review-skips-unreviewable-feature (automated) [01M9QNV9V1XAY0DAKKYHP5PMSV]: unreviewed
+    scenario bulk-review-with-nothing-succeeds (automated) [01M9QNV9V1G5GS3W90TSASSVD1]: unreviewed
+    scenario by-is-recorded-as-reviewer (automated) [01M9QNV9V12M2M12GFG2PMDSGS]: unreviewed
+    scenario consecutive-spaces-in-requirement-make-feature-suspect (automated) [01M9QNV9V0DN3TB6QFYH1R2F5B]: unreviewed
+    scenario dropping-one-satisfies-makes-feature-unreviewed (automated) [01M9QNV9V0S04D9VNXYHDGWE6B]: unreviewed
+    scenario empty-by-is-rejected (automated) [01M9QNV9V1JR2W9EVKHB5X1N76]: unreviewed
+    scenario feature-of-rejected-requirement-is-reviewed (automated) [01M9QNV9V1X8S8PEZ95GCVY177]: unreviewed
+    scenario given-uid-that-cannot-be-reviewed-stops-bulk (automated) [01M9QNV9V1R583MVAWANPNAMTN]: unreviewed
+    scenario never-reviewed-feature-is-unreviewed (automated) [01M9QNV9V1VSA4XQTZZVXTJWBS]: unreviewed
+    scenario parallel-requirement-changes-make-feature-suspect (automated) [01M9QNV9V0E1VEKYENP8SNCH7D]: unreviewed
+    scenario requirement-change-makes-feature-suspect (automated) [01M9QNV9V05GRHWESD8Z5HC2CB]: unreviewed
+    scenario review-after-requirement-change-clears-state (automated) [01M9QNV9V0F643VV1Y6NKDB8XW]: unreviewed
+    scenario review-all-suspect-clears-suspect (automated) [01M9QNV9V0C17ZG3MY0G6YZSG8]: unreviewed
+    scenario review-all-unreviewed-picks-only-unreviewed (automated) [01M9QNV9V1T1NJY41SCVP8H3TR]: unreviewed
+    scenario review-needs-uid-or-bulk-option (automated) [01M9QNV9V1RXS6GZ5C77H8TQ4R]: unreviewed
+    scenario review-of-feature-without-requirement-is-rejected (automated) [01M9QNV9V08A2G33RHJ315YD1R]: unreviewed
+    scenario review-of-unknown-uid-is-rejected (automated) [01M9QNV9V0S25MAJZNSWATW05M]: unreviewed
+    scenario review-survives-release-tags (automated) [01M9QNV9V07GXYHDT7TDGVJS0R]: unreviewed
+    scenario review-without-reviewer-name-is-rejected (automated) [01M9QNV9V10AHMDSGAEYT27KNS]: unreviewed
+    scenario review-writes-reviewed-record (automated) [01M9QNV9V171EP37S45SQYS6PC]: unreviewed
+    scenario scenario-selected-twice-is-reviewed-once (automated) [01M9QNV9V1SHN0YPKDBETCVDSZ]: unreviewed
+    scenario stored-reviewed-record-is-readable (automated) [01M9QNV9V1Y6JHP8T69R6VP1BT]: unreviewed
+    scenario uid-and-bulk-options-review-once (automated) [01M9QNV9V1Q47XF4A4Z5YX5AXN]: unreviewed
+tkt-cmd-review-002
+  feature scenario-review
+    scenario ai-weakened-scenario-review-is-approved (manual) [01M9QNV9V10K2156WYEY0X2Q0H]: unreviewed
+    scenario bulk-review-includes-scenarios (automated) [01M9QNV9V29QZ30BGWGTEFJDDR]: unreviewed
+    scenario feature-description-change-makes-scenarios-suspect (automated) [01M9QNV9V1YZVGT5JPAG0998PM]: unreviewed
+    scenario never-reviewed-scenario-is-unreviewed (automated) [01M9QNV9V24D1X4BCCWV388H3Q]: unreviewed
+    scenario procedure-change-makes-only-its-users-unreviewed (automated) [01M9QNV9V1GXK22W6KV76EMK4J]: unreviewed
+    scenario requirement-change-does-not-touch-scenario (automated) [01M9QNV9V2HAJ7E94GADBSRKP9]: unreviewed
+    scenario review-by-scenario-uid (automated) [01M9QNV9V2786BA7RC51GAJC29]: unreviewed
+    scenario reviewed-scenario-has-no-state (automated) [01M9QNV9V271DZ2RKCE5QQ7Y3P]: unreviewed
+    scenario scenario-move-makes-it-unreviewed (automated) [01M9QNV9V1F0706FPBWHVBJD7P]: unreviewed
+    scenario scenario-move-to-other-description-makes-it-suspect (automated) [01M9QNV9V1CKD8Q9DTT2XRHMMZ]: unreviewed
+    scenario scenario-review-uses-expanded-steps (automated) [01M9QNV9V2SQYPDGT86MGPGW8X]: unreviewed
+    scenario scenario-steps-change-makes-it-unreviewed (automated) [01M9QNV9V1MK54F2KYPEQXQTVJ]: unreviewed
+tkt-cmd-review-003
+  feature feature-review
+    scenario ai-weakened-feature-review-leaves-diff (automated) [01M9QNV9V02NQX86AGB89NRC78]: unreviewed
+    scenario bulk-review-skips-unreviewable-feature (automated) [01M9QNV9V1XAY0DAKKYHP5PMSV]: unreviewed
+    scenario bulk-review-with-nothing-succeeds (automated) [01M9QNV9V1G5GS3W90TSASSVD1]: unreviewed
+    scenario by-is-recorded-as-reviewer (automated) [01M9QNV9V12M2M12GFG2PMDSGS]: unreviewed
+    scenario consecutive-spaces-in-requirement-make-feature-suspect (automated) [01M9QNV9V0DN3TB6QFYH1R2F5B]: unreviewed
+    scenario dropping-one-satisfies-makes-feature-unreviewed (automated) [01M9QNV9V0S04D9VNXYHDGWE6B]: unreviewed
+    scenario empty-by-is-rejected (automated) [01M9QNV9V1JR2W9EVKHB5X1N76]: unreviewed
+    scenario feature-of-rejected-requirement-is-reviewed (automated) [01M9QNV9V1X8S8PEZ95GCVY177]: unreviewed
+    scenario given-uid-that-cannot-be-reviewed-stops-bulk (automated) [01M9QNV9V1R583MVAWANPNAMTN]: unreviewed
+    scenario never-reviewed-feature-is-unreviewed (automated) [01M9QNV9V1VSA4XQTZZVXTJWBS]: unreviewed
+    scenario parallel-requirement-changes-make-feature-suspect (automated) [01M9QNV9V0E1VEKYENP8SNCH7D]: unreviewed
+    scenario requirement-change-makes-feature-suspect (automated) [01M9QNV9V05GRHWESD8Z5HC2CB]: unreviewed
+    scenario review-after-requirement-change-clears-state (automated) [01M9QNV9V0F643VV1Y6NKDB8XW]: unreviewed
+    scenario review-all-suspect-clears-suspect (automated) [01M9QNV9V0C17ZG3MY0G6YZSG8]: unreviewed
+    scenario review-all-unreviewed-picks-only-unreviewed (automated) [01M9QNV9V1T1NJY41SCVP8H3TR]: unreviewed
+    scenario review-needs-uid-or-bulk-option (automated) [01M9QNV9V1RXS6GZ5C77H8TQ4R]: unreviewed
+    scenario review-of-feature-without-requirement-is-rejected (automated) [01M9QNV9V08A2G33RHJ315YD1R]: unreviewed
+    scenario review-of-unknown-uid-is-rejected (automated) [01M9QNV9V0S25MAJZNSWATW05M]: unreviewed
+    scenario review-survives-release-tags (automated) [01M9QNV9V07GXYHDT7TDGVJS0R]: unreviewed
+    scenario review-without-reviewer-name-is-rejected (automated) [01M9QNV9V10AHMDSGAEYT27KNS]: unreviewed
+    scenario review-writes-reviewed-record (automated) [01M9QNV9V171EP37S45SQYS6PC]: unreviewed
+    scenario scenario-selected-twice-is-reviewed-once (automated) [01M9QNV9V1SHN0YPKDBETCVDSZ]: unreviewed
+    scenario stored-reviewed-record-is-readable (automated) [01M9QNV9V1Y6JHP8T69R6VP1BT]: unreviewed
+    scenario uid-and-bulk-options-review-once (automated) [01M9QNV9V1Q47XF4A4Z5YX5AXN]: unreviewed
+tkt-cmd-review-004
+  feature feature-review [01M9ASS3P9Z8BKHN60Z0ZZAG6V]: suspect (the statement of the requirement differs from the reviewed one)
+    scenario ai-weakened-feature-review-leaves-diff (automated) [01M9QNV9V02NQX86AGB89NRC78]: unreviewed
+    scenario bulk-review-skips-unreviewable-feature (automated) [01M9QNV9V1XAY0DAKKYHP5PMSV]: unreviewed
+    scenario bulk-review-with-nothing-succeeds (automated) [01M9QNV9V1G5GS3W90TSASSVD1]: unreviewed
+    scenario by-is-recorded-as-reviewer (automated) [01M9QNV9V12M2M12GFG2PMDSGS]: unreviewed
+    scenario consecutive-spaces-in-requirement-make-feature-suspect (automated) [01M9QNV9V0DN3TB6QFYH1R2F5B]: unreviewed
+    scenario dropping-one-satisfies-makes-feature-unreviewed (automated) [01M9QNV9V0S04D9VNXYHDGWE6B]: unreviewed
+    scenario empty-by-is-rejected (automated) [01M9QNV9V1JR2W9EVKHB5X1N76]: unreviewed
+    scenario feature-of-rejected-requirement-is-reviewed (automated) [01M9QNV9V1X8S8PEZ95GCVY177]: unreviewed
+    scenario given-uid-that-cannot-be-reviewed-stops-bulk (automated) [01M9QNV9V1R583MVAWANPNAMTN]: unreviewed
+    scenario never-reviewed-feature-is-unreviewed (automated) [01M9QNV9V1VSA4XQTZZVXTJWBS]: unreviewed
+    scenario parallel-requirement-changes-make-feature-suspect (automated) [01M9QNV9V0E1VEKYENP8SNCH7D]: unreviewed
+    scenario requirement-change-makes-feature-suspect (automated) [01M9QNV9V05GRHWESD8Z5HC2CB]: unreviewed
+    scenario review-after-requirement-change-clears-state (automated) [01M9QNV9V0F643VV1Y6NKDB8XW]: unreviewed
+    scenario review-all-suspect-clears-suspect (automated) [01M9QNV9V0C17ZG3MY0G6YZSG8]: unreviewed
+    scenario review-all-unreviewed-picks-only-unreviewed (automated) [01M9QNV9V1T1NJY41SCVP8H3TR]: unreviewed
+    scenario review-needs-uid-or-bulk-option (automated) [01M9QNV9V1RXS6GZ5C77H8TQ4R]: unreviewed
+    scenario review-of-feature-without-requirement-is-rejected (automated) [01M9QNV9V08A2G33RHJ315YD1R]: unreviewed
+    scenario review-of-unknown-uid-is-rejected (automated) [01M9QNV9V0S25MAJZNSWATW05M]: unreviewed
+    scenario review-survives-release-tags (automated) [01M9QNV9V07GXYHDT7TDGVJS0R]: unreviewed
+    scenario review-without-reviewer-name-is-rejected (automated) [01M9QNV9V10AHMDSGAEYT27KNS]: unreviewed
+    scenario review-writes-reviewed-record (automated) [01M9QNV9V171EP37S45SQYS6PC]: unreviewed
+    scenario scenario-selected-twice-is-reviewed-once (automated) [01M9QNV9V1SHN0YPKDBETCVDSZ]: unreviewed
+    scenario stored-reviewed-record-is-readable (automated) [01M9QNV9V1Y6JHP8T69R6VP1BT]: unreviewed
+    scenario uid-and-bulk-options-review-once (automated) [01M9QNV9V1Q47XF4A4Z5YX5AXN]: unreviewed
+tkt-cmd-review-005
+  feature feature-review [01M9ASS3P9Z8BKHN60Z0ZZAG6V]: suspect (the statement of the requirement differs from the reviewed one)
+    scenario ai-weakened-feature-review-leaves-diff (automated) [01M9QNV9V02NQX86AGB89NRC78]: unreviewed
+    scenario bulk-review-skips-unreviewable-feature (automated) [01M9QNV9V1XAY0DAKKYHP5PMSV]: unreviewed
+    scenario bulk-review-with-nothing-succeeds (automated) [01M9QNV9V1G5GS3W90TSASSVD1]: unreviewed
+    scenario by-is-recorded-as-reviewer (automated) [01M9QNV9V12M2M12GFG2PMDSGS]: unreviewed
+    scenario consecutive-spaces-in-requirement-make-feature-suspect (automated) [01M9QNV9V0DN3TB6QFYH1R2F5B]: unreviewed
+    scenario dropping-one-satisfies-makes-feature-unreviewed (automated) [01M9QNV9V0S04D9VNXYHDGWE6B]: unreviewed
+    scenario empty-by-is-rejected (automated) [01M9QNV9V1JR2W9EVKHB5X1N76]: unreviewed
+    scenario feature-of-rejected-requirement-is-reviewed (automated) [01M9QNV9V1X8S8PEZ95GCVY177]: unreviewed
+    scenario given-uid-that-cannot-be-reviewed-stops-bulk (automated) [01M9QNV9V1R583MVAWANPNAMTN]: unreviewed
+    scenario never-reviewed-feature-is-unreviewed (automated) [01M9QNV9V1VSA4XQTZZVXTJWBS]: unreviewed
+    scenario parallel-requirement-changes-make-feature-suspect (automated) [01M9QNV9V0E1VEKYENP8SNCH7D]: unreviewed
+    scenario requirement-change-makes-feature-suspect (automated) [01M9QNV9V05GRHWESD8Z5HC2CB]: unreviewed
+    scenario review-after-requirement-change-clears-state (automated) [01M9QNV9V0F643VV1Y6NKDB8XW]: unreviewed
+    scenario review-all-suspect-clears-suspect (automated) [01M9QNV9V0C17ZG3MY0G6YZSG8]: unreviewed
+    scenario review-all-unreviewed-picks-only-unreviewed (automated) [01M9QNV9V1T1NJY41SCVP8H3TR]: unreviewed
+    scenario review-needs-uid-or-bulk-option (automated) [01M9QNV9V1RXS6GZ5C77H8TQ4R]: unreviewed
+    scenario review-of-feature-without-requirement-is-rejected (automated) [01M9QNV9V08A2G33RHJ315YD1R]: unreviewed
+    scenario review-of-unknown-uid-is-rejected (automated) [01M9QNV9V0S25MAJZNSWATW05M]: unreviewed
+    scenario review-survives-release-tags (automated) [01M9QNV9V07GXYHDT7TDGVJS0R]: unreviewed
+    scenario review-without-reviewer-name-is-rejected (automated) [01M9QNV9V10AHMDSGAEYT27KNS]: unreviewed
+    scenario review-writes-reviewed-record (automated) [01M9QNV9V171EP37S45SQYS6PC]: unreviewed
+    scenario scenario-selected-twice-is-reviewed-once (automated) [01M9QNV9V1SHN0YPKDBETCVDSZ]: unreviewed
+    scenario stored-reviewed-record-is-readable (automated) [01M9QNV9V1Y6JHP8T69R6VP1BT]: unreviewed
+    scenario uid-and-bulk-options-review-once (automated) [01M9QNV9V1Q47XF4A4Z5YX5AXN]: unreviewed
+tkt-cmd-review-006
+  feature feature-review
+    scenario ai-weakened-feature-review-leaves-diff (automated) [01M9QNV9V02NQX86AGB89NRC78]: unreviewed
+    scenario bulk-review-skips-unreviewable-feature (automated) [01M9QNV9V1XAY0DAKKYHP5PMSV]: unreviewed
+    scenario bulk-review-with-nothing-succeeds (automated) [01M9QNV9V1G5GS3W90TSASSVD1]: unreviewed
+    scenario by-is-recorded-as-reviewer (automated) [01M9QNV9V12M2M12GFG2PMDSGS]: unreviewed
+    scenario consecutive-spaces-in-requirement-make-feature-suspect (automated) [01M9QNV9V0DN3TB6QFYH1R2F5B]: unreviewed
+    scenario dropping-one-satisfies-makes-feature-unreviewed (automated) [01M9QNV9V0S04D9VNXYHDGWE6B]: unreviewed
+    scenario empty-by-is-rejected (automated) [01M9QNV9V1JR2W9EVKHB5X1N76]: unreviewed
+    scenario feature-of-rejected-requirement-is-reviewed (automated) [01M9QNV9V1X8S8PEZ95GCVY177]: unreviewed
+    scenario given-uid-that-cannot-be-reviewed-stops-bulk (automated) [01M9QNV9V1R583MVAWANPNAMTN]: unreviewed
+    scenario never-reviewed-feature-is-unreviewed (automated) [01M9QNV9V1VSA4XQTZZVXTJWBS]: unreviewed
+    scenario parallel-requirement-changes-make-feature-suspect (automated) [01M9QNV9V0E1VEKYENP8SNCH7D]: unreviewed
+    scenario requirement-change-makes-feature-suspect (automated) [01M9QNV9V05GRHWESD8Z5HC2CB]: unreviewed
+    scenario review-after-requirement-change-clears-state (automated) [01M9QNV9V0F643VV1Y6NKDB8XW]: unreviewed
+    scenario review-all-suspect-clears-suspect (automated) [01M9QNV9V0C17ZG3MY0G6YZSG8]: unreviewed
+    scenario review-all-unreviewed-picks-only-unreviewed (automated) [01M9QNV9V1T1NJY41SCVP8H3TR]: unreviewed
+    scenario review-needs-uid-or-bulk-option (automated) [01M9QNV9V1RXS6GZ5C77H8TQ4R]: unreviewed
+    scenario review-of-feature-without-requirement-is-rejected (automated) [01M9QNV9V08A2G33RHJ315YD1R]: unreviewed
+    scenario review-of-unknown-uid-is-rejected (automated) [01M9QNV9V0S25MAJZNSWATW05M]: unreviewed
+    scenario review-survives-release-tags (automated) [01M9QNV9V07GXYHDT7TDGVJS0R]: unreviewed
+    scenario review-without-reviewer-name-is-rejected (automated) [01M9QNV9V10AHMDSGAEYT27KNS]: unreviewed
+    scenario review-writes-reviewed-record (automated) [01M9QNV9V171EP37S45SQYS6PC]: unreviewed
+    scenario scenario-selected-twice-is-reviewed-once (automated) [01M9QNV9V1SHN0YPKDBETCVDSZ]: unreviewed
+    scenario stored-reviewed-record-is-readable (automated) [01M9QNV9V1Y6JHP8T69R6VP1BT]: unreviewed
+    scenario uid-and-bulk-options-review-once (automated) [01M9QNV9V1Q47XF4A4Z5YX5AXN]: unreviewed
+tkt-cmd-review-007
+  feature feature-review
+    scenario ai-weakened-feature-review-leaves-diff (automated) [01M9QNV9V02NQX86AGB89NRC78]: unreviewed
+    scenario bulk-review-skips-unreviewable-feature (automated) [01M9QNV9V1XAY0DAKKYHP5PMSV]: unreviewed
+    scenario bulk-review-with-nothing-succeeds (automated) [01M9QNV9V1G5GS3W90TSASSVD1]: unreviewed
+    scenario by-is-recorded-as-reviewer (automated) [01M9QNV9V12M2M12GFG2PMDSGS]: unreviewed
+    scenario consecutive-spaces-in-requirement-make-feature-suspect (automated) [01M9QNV9V0DN3TB6QFYH1R2F5B]: unreviewed
+    scenario dropping-one-satisfies-makes-feature-unreviewed (automated) [01M9QNV9V0S04D9VNXYHDGWE6B]: unreviewed
+    scenario empty-by-is-rejected (automated) [01M9QNV9V1JR2W9EVKHB5X1N76]: unreviewed
+    scenario feature-of-rejected-requirement-is-reviewed (automated) [01M9QNV9V1X8S8PEZ95GCVY177]: unreviewed
+    scenario given-uid-that-cannot-be-reviewed-stops-bulk (automated) [01M9QNV9V1R583MVAWANPNAMTN]: unreviewed
+    scenario never-reviewed-feature-is-unreviewed (automated) [01M9QNV9V1VSA4XQTZZVXTJWBS]: unreviewed
+    scenario parallel-requirement-changes-make-feature-suspect (automated) [01M9QNV9V0E1VEKYENP8SNCH7D]: unreviewed
+    scenario requirement-change-makes-feature-suspect (automated) [01M9QNV9V05GRHWESD8Z5HC2CB]: unreviewed
+    scenario review-after-requirement-change-clears-state (automated) [01M9QNV9V0F643VV1Y6NKDB8XW]: unreviewed
+    scenario review-all-suspect-clears-suspect (automated) [01M9QNV9V0C17ZG3MY0G6YZSG8]: unreviewed
+    scenario review-all-unreviewed-picks-only-unreviewed (automated) [01M9QNV9V1T1NJY41SCVP8H3TR]: unreviewed
+    scenario review-needs-uid-or-bulk-option (automated) [01M9QNV9V1RXS6GZ5C77H8TQ4R]: unreviewed
+    scenario review-of-feature-without-requirement-is-rejected (automated) [01M9QNV9V08A2G33RHJ315YD1R]: unreviewed
+    scenario review-of-unknown-uid-is-rejected (automated) [01M9QNV9V0S25MAJZNSWATW05M]: unreviewed
+    scenario review-survives-release-tags (automated) [01M9QNV9V07GXYHDT7TDGVJS0R]: unreviewed
+    scenario review-without-reviewer-name-is-rejected (automated) [01M9QNV9V10AHMDSGAEYT27KNS]: unreviewed
+    scenario review-writes-reviewed-record (automated) [01M9QNV9V171EP37S45SQYS6PC]: unreviewed
+    scenario scenario-selected-twice-is-reviewed-once (automated) [01M9QNV9V1SHN0YPKDBETCVDSZ]: unreviewed
+    scenario stored-reviewed-record-is-readable (automated) [01M9QNV9V1Y6JHP8T69R6VP1BT]: unreviewed
+    scenario uid-and-bulk-options-review-once (automated) [01M9QNV9V1Q47XF4A4Z5YX5AXN]: unreviewed
+tkt-cmd-status-001
+  feature status-listing
+    scenario feature-with-only-scenario-states-is-listed (automated) [01M9QNV9V8YFT9QCGMXFJR6KDB]: unreviewed
+    scenario features-are-listed-under-requirements (automated) [01M9QNV9V8BHTT3CQ49VVGAV9J]: unreviewed
+    scenario rows-carry-kind-and-reviewable-uid (automated) [01M9QNV9V8D14QVTX7HSAWWK1A]: unreviewed
+    scenario status-after-init-exits-zero (automated) [01M9QNV9V848PTQ1PQQ2Y985NB]: unreviewed
+    scenario status-of-valid-workspace-writes-nothing (automated) [01M9QNV9V8D3G618JSZ9G7NZAP]: unreviewed
+    scenario suspect-scenario-carries-reason (automated) [01M9QNV9V8AZR9SBM1PG1AJ3WC]: unreviewed
+    scenario unguaranteed-and-stale-carry-reasons (automated) [01M9QNV9V8VE9GMX1F5GPF7NNV]: unreviewed
+    scenario unstated-requirements-are-not-listed (automated) [01M9QNV9V8FZ20QT6ASVDDXNCR]: unreviewed
+tkt-cmd-status-002
+  feature dev-flow-operation
+    scenario apply-without-init-asks-for-init (automated) [01M9QNV9V71ZZZQ8JH99BGWY3E]: unreviewed
+    scenario ci-stops-on-review-gap (automated) [01M9QNV9V76V1EDD1MK3C5HGQY]: unreviewed
+    scenario fail-on-takes-unguaranteed-and-binding-stale (automated) [01M9QNV9V7QEWCRVC7NN2X3FWB]: unreviewed
+    scenario init-creates-directories-with-keep (automated) [01M9QNV9V7P6WPYYAE5MTDS1J5]: unreviewed
+    scenario init-creates-in-current-directory (automated) [01M9QNV9V7XT1RXKG44S33J825]: unreviewed
+    scenario init-fails-when-path-is-a-file (automated) [01M9QNV9V74RZT763KHDHDF3CC]: unreviewed
+    scenario missing-apply-input-is-invalid-input (automated) [01M9QNV9V74VWC8T77R2S0PYHW]: unreviewed
+    scenario missing-stored-directory-is-read-failure (automated) [01M9QNV9V7HPC03Z0MA12PD33Y]: unreviewed
+    scenario second-init-changes-nothing (automated) [01M9QNV9V7R9CDP7QSKEPFP9GT]: unreviewed
+    scenario status-without-init-asks-for-init (automated) [01M9QNV9V78FYCQP9JQ4CD5BFE]: unreviewed
+tkt-cmd-status-003
+  feature status-listing
+    scenario feature-with-only-scenario-states-is-listed (automated) [01M9QNV9V8YFT9QCGMXFJR6KDB]: unreviewed
+    scenario features-are-listed-under-requirements (automated) [01M9QNV9V8BHTT3CQ49VVGAV9J]: unreviewed
+    scenario rows-carry-kind-and-reviewable-uid (automated) [01M9QNV9V8D14QVTX7HSAWWK1A]: unreviewed
+    scenario status-after-init-exits-zero (automated) [01M9QNV9V848PTQ1PQQ2Y985NB]: unreviewed
+    scenario status-of-valid-workspace-writes-nothing (automated) [01M9QNV9V8D3G618JSZ9G7NZAP]: unreviewed
+    scenario suspect-scenario-carries-reason (automated) [01M9QNV9V8AZR9SBM1PG1AJ3WC]: unreviewed
+    scenario unguaranteed-and-stale-carry-reasons (automated) [01M9QNV9V8VE9GMX1F5GPF7NNV]: unreviewed
+    scenario unstated-requirements-are-not-listed (automated) [01M9QNV9V8FZ20QT6ASVDDXNCR]: unreviewed
+tkt-cmd-status-004
+  feature status-listing
+    scenario feature-with-only-scenario-states-is-listed (automated) [01M9QNV9V8YFT9QCGMXFJR6KDB]: unreviewed
+    scenario features-are-listed-under-requirements (automated) [01M9QNV9V8BHTT3CQ49VVGAV9J]: unreviewed
+    scenario rows-carry-kind-and-reviewable-uid (automated) [01M9QNV9V8D14QVTX7HSAWWK1A]: unreviewed
+    scenario status-after-init-exits-zero (automated) [01M9QNV9V848PTQ1PQQ2Y985NB]: unreviewed
+    scenario status-of-valid-workspace-writes-nothing (automated) [01M9QNV9V8D3G618JSZ9G7NZAP]: unreviewed
+    scenario suspect-scenario-carries-reason (automated) [01M9QNV9V8AZR9SBM1PG1AJ3WC]: unreviewed
+    scenario unguaranteed-and-stale-carry-reasons (automated) [01M9QNV9V8VE9GMX1F5GPF7NNV]: unreviewed
+    scenario unstated-requirements-are-not-listed (automated) [01M9QNV9V8FZ20QT6ASVDDXNCR]: unreviewed
+tkt-con-001
+  feature common-constraints
+    scenario bad-display-id-is-structure-error (automated) [01M9QNV9V3M2AXDYK2A7C1SEVG]: unreviewed
+    scenario bad-scenario-display-id-is-rejected (automated) [01M9QNV9V3P8PTKJF4712JASDK]: unreviewed
+    scenario bind-stops-on-structure-error (automated) [01M9QNV9V4EYDBBZ7DYZEXJBY2]: unreviewed
+    scenario binding-case-uid-must-match-file-name (automated) [01M9QNV9V4BH9787MJJJECVSVY]: unreviewed
+    scenario binding-without-scenario-is-structure-error (automated) [01M9QNV9V3798403DK8X68BMWJ]: unreviewed
+    scenario bom-after-start-is-rejected (automated) [01M9QNV9V3N77GDV20SSWXFYQP]: unreviewed
+    scenario bom-in-apply-input-is-skipped (automated) [01M9QNV9V3M67TY8F96F68ETFG]: unreviewed
+    scenario bom-on-stored-files-leaves-no-state (automated) [01M9QNV9V3C028YHEV3DBFQ70Y]: unreviewed
+    scenario duplicated-uid-is-structure-error (automated) [01M9QNV9V35MVA2C175EG6J9BW]: unreviewed
+    scenario empty-satisfies-in-apply-is-rejected (automated) [01M9QNV9V3BANDEY6M3SAVXGCK]: unreviewed
+    scenario empty-steps-or-results-are-rejected (automated) [01M9QNV9V34XA1ME6S4VASMKVJ]: unreviewed
+    scenario feature-display-id-twice-is-rejected (automated) [01M9QNV9V3VEXGJS15WCEMAYNA]: unreviewed
+    scenario files-from-bom-input-have-no-bom (automated) [01M9QNV9V3TEFQ9T474WD3W3DV]: unreviewed
+    scenario hand-made-structure-error-is-reported (automated) [01M9QNV9V3W2AGB6N1K1P3PE3J]: unreviewed
+    scenario line-ending-change-alone-leaves-no-state (automated) [01M9QNV9V2RAR0W3EEQ4A4KDMS]: unreviewed
+    scenario new-feature-without-satisfies-is-rejected (automated) [01M9QNV9V4SS49S3135TR42D60]: unreviewed
+    scenario new-scenario-without-required-field-is-rejected (automated) [01M9QNV9V4KJWHV8YYSB80TVTQ]: unreviewed
+    scenario non-matching-file-names-are-ignored (automated) [01M9QNV9V36MSG4BZMTTAGNKFG]: unreviewed
+    scenario non-utf8-input-is-rejected (automated) [01M9QNV9V3NCMAQJT5CYTBCZTZ]: unreviewed
+    scenario one-bad-entry-writes-nothing (automated) [01M9QNV9V4D8FANQVKCG17BKZ6]: unreviewed
+    scenario requirement-display-id-twice-is-rejected (automated) [01M9QNV9V35G5Y04YBCHF5HHTG]: unreviewed
+    scenario reserved-display-id-is-rejected (automated) [01M9QNV9V3G37D8K2V7JJ5YFP2]: unreviewed
+    scenario review-stops-on-structure-error (automated) [01M9QNV9V4KDG5GNX8145CTEV3]: unreviewed
+    scenario reviewed-in-apply-input-is-rejected (automated) [01M9QNV9V326VN9SS4MY5AY7QY]: unreviewed
+    scenario status-with-automated-binding-outside-git-exits-2 (automated) [01M9QNV9V383VGRRC55R8XMCSN]: unreviewed
+    scenario status-without-automated-binding-needs-no-git (automated) [01M9QNV9V3B4K72XTKE3EWACK2]: unreviewed
+    scenario stored-empty-satisfies-is-structure-error (automated) [01M9QNV9V27SBTCCC0FNWDXXQ9]: unreviewed
+    scenario uid-removed-and-declared-is-rejected (automated) [01M9QNV9V40S145VJ2JXZ7TEM3]: unreviewed
+    scenario uid-removed-twice-is-rejected (automated) [01M9QNV9V4B1A2QBPS5STWNM6G]: unreviewed
+    scenario unknown-display-id-in-satisfies-is-rejected (automated) [01M9QNV9V3HX6AEGEGYY9302AB]: unreviewed
+    scenario unknown-feature-uid-is-rejected (automated) [01M9QNV9V45TSCZS585A4C0JK6]: unreviewed
+    scenario unknown-key-in-apply-input-is-rejected (automated) [01M9QNV9V4W8NJEX683ZE2K0YY]: unreviewed
+    scenario unknown-requirement-uid-is-rejected (automated) [01M9QNV9V40DJH0P7N0D5R5CR3]: unreviewed
+    scenario unknown-scenario-uid-is-rejected (automated) [01M9QNV9V4CZSTRDWSEERKTG3B]: unreviewed
+    scenario unknown-uid-in-remove-is-rejected (automated) [01M9QNV9V4PKMZEBH00J6QC180]: unreviewed
+    scenario unknown-uid-in-satisfies-is-rejected (automated) [01M9QNV9V3T56TH6ZH0M7DHX9F]: unreviewed
+    scenario unresolved-use-in-new-scenario-is-rejected (automated) [01M9QNV9V44E1Y9MYNHB7WM600]: unreviewed
+tkt-con-002
+  feature common-constraints
+    scenario bad-display-id-is-structure-error (automated) [01M9QNV9V3M2AXDYK2A7C1SEVG]: unreviewed
+    scenario bad-scenario-display-id-is-rejected (automated) [01M9QNV9V3P8PTKJF4712JASDK]: unreviewed
+    scenario bind-stops-on-structure-error (automated) [01M9QNV9V4EYDBBZ7DYZEXJBY2]: unreviewed
+    scenario binding-case-uid-must-match-file-name (automated) [01M9QNV9V4BH9787MJJJECVSVY]: unreviewed
+    scenario binding-without-scenario-is-structure-error (automated) [01M9QNV9V3798403DK8X68BMWJ]: unreviewed
+    scenario bom-after-start-is-rejected (automated) [01M9QNV9V3N77GDV20SSWXFYQP]: unreviewed
+    scenario bom-in-apply-input-is-skipped (automated) [01M9QNV9V3M67TY8F96F68ETFG]: unreviewed
+    scenario bom-on-stored-files-leaves-no-state (automated) [01M9QNV9V3C028YHEV3DBFQ70Y]: unreviewed
+    scenario duplicated-uid-is-structure-error (automated) [01M9QNV9V35MVA2C175EG6J9BW]: unreviewed
+    scenario empty-satisfies-in-apply-is-rejected (automated) [01M9QNV9V3BANDEY6M3SAVXGCK]: unreviewed
+    scenario empty-steps-or-results-are-rejected (automated) [01M9QNV9V34XA1ME6S4VASMKVJ]: unreviewed
+    scenario feature-display-id-twice-is-rejected (automated) [01M9QNV9V3VEXGJS15WCEMAYNA]: unreviewed
+    scenario files-from-bom-input-have-no-bom (automated) [01M9QNV9V3TEFQ9T474WD3W3DV]: unreviewed
+    scenario hand-made-structure-error-is-reported (automated) [01M9QNV9V3W2AGB6N1K1P3PE3J]: unreviewed
+    scenario line-ending-change-alone-leaves-no-state (automated) [01M9QNV9V2RAR0W3EEQ4A4KDMS]: unreviewed
+    scenario new-feature-without-satisfies-is-rejected (automated) [01M9QNV9V4SS49S3135TR42D60]: unreviewed
+    scenario new-scenario-without-required-field-is-rejected (automated) [01M9QNV9V4KJWHV8YYSB80TVTQ]: unreviewed
+    scenario non-matching-file-names-are-ignored (automated) [01M9QNV9V36MSG4BZMTTAGNKFG]: unreviewed
+    scenario non-utf8-input-is-rejected (automated) [01M9QNV9V3NCMAQJT5CYTBCZTZ]: unreviewed
+    scenario one-bad-entry-writes-nothing (automated) [01M9QNV9V4D8FANQVKCG17BKZ6]: unreviewed
+    scenario requirement-display-id-twice-is-rejected (automated) [01M9QNV9V35G5Y04YBCHF5HHTG]: unreviewed
+    scenario reserved-display-id-is-rejected (automated) [01M9QNV9V3G37D8K2V7JJ5YFP2]: unreviewed
+    scenario review-stops-on-structure-error (automated) [01M9QNV9V4KDG5GNX8145CTEV3]: unreviewed
+    scenario reviewed-in-apply-input-is-rejected (automated) [01M9QNV9V326VN9SS4MY5AY7QY]: unreviewed
+    scenario status-with-automated-binding-outside-git-exits-2 (automated) [01M9QNV9V383VGRRC55R8XMCSN]: unreviewed
+    scenario status-without-automated-binding-needs-no-git (automated) [01M9QNV9V3B4K72XTKE3EWACK2]: unreviewed
+    scenario stored-empty-satisfies-is-structure-error (automated) [01M9QNV9V27SBTCCC0FNWDXXQ9]: unreviewed
+    scenario uid-removed-and-declared-is-rejected (automated) [01M9QNV9V40S145VJ2JXZ7TEM3]: unreviewed
+    scenario uid-removed-twice-is-rejected (automated) [01M9QNV9V4B1A2QBPS5STWNM6G]: unreviewed
+    scenario unknown-display-id-in-satisfies-is-rejected (automated) [01M9QNV9V3HX6AEGEGYY9302AB]: unreviewed
+    scenario unknown-feature-uid-is-rejected (automated) [01M9QNV9V45TSCZS585A4C0JK6]: unreviewed
+    scenario unknown-key-in-apply-input-is-rejected (automated) [01M9QNV9V4W8NJEX683ZE2K0YY]: unreviewed
+    scenario unknown-requirement-uid-is-rejected (automated) [01M9QNV9V40DJH0P7N0D5R5CR3]: unreviewed
+    scenario unknown-scenario-uid-is-rejected (automated) [01M9QNV9V4CZSTRDWSEERKTG3B]: unreviewed
+    scenario unknown-uid-in-remove-is-rejected (automated) [01M9QNV9V4PKMZEBH00J6QC180]: unreviewed
+    scenario unknown-uid-in-satisfies-is-rejected (automated) [01M9QNV9V3T56TH6ZH0M7DHX9F]: unreviewed
+    scenario unresolved-use-in-new-scenario-is-rejected (automated) [01M9QNV9V44E1Y9MYNHB7WM600]: unreviewed
+tkt-con-006
+  feature common-constraints
+    scenario bad-display-id-is-structure-error (automated) [01M9QNV9V3M2AXDYK2A7C1SEVG]: unreviewed
+    scenario bad-scenario-display-id-is-rejected (automated) [01M9QNV9V3P8PTKJF4712JASDK]: unreviewed
+    scenario bind-stops-on-structure-error (automated) [01M9QNV9V4EYDBBZ7DYZEXJBY2]: unreviewed
+    scenario binding-case-uid-must-match-file-name (automated) [01M9QNV9V4BH9787MJJJECVSVY]: unreviewed
+    scenario binding-without-scenario-is-structure-error (automated) [01M9QNV9V3798403DK8X68BMWJ]: unreviewed
+    scenario bom-after-start-is-rejected (automated) [01M9QNV9V3N77GDV20SSWXFYQP]: unreviewed
+    scenario bom-in-apply-input-is-skipped (automated) [01M9QNV9V3M67TY8F96F68ETFG]: unreviewed
+    scenario bom-on-stored-files-leaves-no-state (automated) [01M9QNV9V3C028YHEV3DBFQ70Y]: unreviewed
+    scenario duplicated-uid-is-structure-error (automated) [01M9QNV9V35MVA2C175EG6J9BW]: unreviewed
+    scenario empty-satisfies-in-apply-is-rejected (automated) [01M9QNV9V3BANDEY6M3SAVXGCK]: unreviewed
+    scenario empty-steps-or-results-are-rejected (automated) [01M9QNV9V34XA1ME6S4VASMKVJ]: unreviewed
+    scenario feature-display-id-twice-is-rejected (automated) [01M9QNV9V3VEXGJS15WCEMAYNA]: unreviewed
+    scenario files-from-bom-input-have-no-bom (automated) [01M9QNV9V3TEFQ9T474WD3W3DV]: unreviewed
+    scenario hand-made-structure-error-is-reported (automated) [01M9QNV9V3W2AGB6N1K1P3PE3J]: unreviewed
+    scenario line-ending-change-alone-leaves-no-state (automated) [01M9QNV9V2RAR0W3EEQ4A4KDMS]: unreviewed
+    scenario new-feature-without-satisfies-is-rejected (automated) [01M9QNV9V4SS49S3135TR42D60]: unreviewed
+    scenario new-scenario-without-required-field-is-rejected (automated) [01M9QNV9V4KJWHV8YYSB80TVTQ]: unreviewed
+    scenario non-matching-file-names-are-ignored (automated) [01M9QNV9V36MSG4BZMTTAGNKFG]: unreviewed
+    scenario non-utf8-input-is-rejected (automated) [01M9QNV9V3NCMAQJT5CYTBCZTZ]: unreviewed
+    scenario one-bad-entry-writes-nothing (automated) [01M9QNV9V4D8FANQVKCG17BKZ6]: unreviewed
+    scenario requirement-display-id-twice-is-rejected (automated) [01M9QNV9V35G5Y04YBCHF5HHTG]: unreviewed
+    scenario reserved-display-id-is-rejected (automated) [01M9QNV9V3G37D8K2V7JJ5YFP2]: unreviewed
+    scenario review-stops-on-structure-error (automated) [01M9QNV9V4KDG5GNX8145CTEV3]: unreviewed
+    scenario reviewed-in-apply-input-is-rejected (automated) [01M9QNV9V326VN9SS4MY5AY7QY]: unreviewed
+    scenario status-with-automated-binding-outside-git-exits-2 (automated) [01M9QNV9V383VGRRC55R8XMCSN]: unreviewed
+    scenario status-without-automated-binding-needs-no-git (automated) [01M9QNV9V3B4K72XTKE3EWACK2]: unreviewed
+    scenario stored-empty-satisfies-is-structure-error (automated) [01M9QNV9V27SBTCCC0FNWDXXQ9]: unreviewed
+    scenario uid-removed-and-declared-is-rejected (automated) [01M9QNV9V40S145VJ2JXZ7TEM3]: unreviewed
+    scenario uid-removed-twice-is-rejected (automated) [01M9QNV9V4B1A2QBPS5STWNM6G]: unreviewed
+    scenario unknown-display-id-in-satisfies-is-rejected (automated) [01M9QNV9V3HX6AEGEGYY9302AB]: unreviewed
+    scenario unknown-feature-uid-is-rejected (automated) [01M9QNV9V45TSCZS585A4C0JK6]: unreviewed
+    scenario unknown-key-in-apply-input-is-rejected (automated) [01M9QNV9V4W8NJEX683ZE2K0YY]: unreviewed
+    scenario unknown-requirement-uid-is-rejected (automated) [01M9QNV9V40DJH0P7N0D5R5CR3]: unreviewed
+    scenario unknown-scenario-uid-is-rejected (automated) [01M9QNV9V4CZSTRDWSEERKTG3B]: unreviewed
+    scenario unknown-uid-in-remove-is-rejected (automated) [01M9QNV9V4PKMZEBH00J6QC180]: unreviewed
+    scenario unknown-uid-in-satisfies-is-rejected (automated) [01M9QNV9V3T56TH6ZH0M7DHX9F]: unreviewed
+    scenario unresolved-use-in-new-scenario-is-rejected (automated) [01M9QNV9V44E1Y9MYNHB7WM600]: unreviewed
+tkt-con-007
+  feature uid-and-display-id
+    scenario different-kinds-may-share-display-id (automated) [01M9QNV9V51MHXR53X8RRDYA5A]: unreviewed
+    scenario emptied-feature-directory-is-removed (automated) [01M9QNV9V452TA86AVBXM50HPV]: unreviewed
+    scenario feature-rename-keeps-scenario-review-and-binding (automated) [01M9QNV9V4RVQVMKKQ83T20WKZ]: unreviewed
+    scenario feature-rename-leaves-no-state (automated) [01M9QNV9V4GDRH4N0ER4AK6JNT]: unreviewed
+    scenario feature-rename-moves-its-scenarios (automated) [01M9QNV9V4HERRC6K6DK79K389]: unreviewed
+    scenario requirement-rename-moves-file (automated) [01M9QNV9V4ZAVFE7VV63W118X7]: unreviewed
+    scenario satisfies-accepts-uid (automated) [01M9QNV9V5EV2EK3WE90ESJ24G]: unreviewed
+    scenario satisfies-display-id-is-stored-as-uid (automated) [01M9QNV9V5XNH3WWQ52CRV2XWP]: unreviewed
+    scenario satisfies-points-to-requirement-in-same-input (automated) [01M9QNV9V5279DGB0AGE85ED5G]: unreviewed
+    scenario scenario-move-without-procedure-is-rejected (automated) [01M9QNV9V40PCMDH397KSKZPDD]: unreviewed
+    scenario scenario-moves-to-feature-with-procedure (automated) [01M9QNV9V53X7RD8581DXT83JX]: unreviewed
+    scenario scenario-rename-keeps-binding (automated) [01M9QNV9V55NMWEPYWW2C2HEWY]: unreviewed
+    scenario scenario-rename-keeps-uid-and-review (automated) [01M9QNV9V5AJM7J9N8868BM9B5]: unreviewed
+    scenario scenario-rename-leaves-no-state (automated) [01M9QNV9V49SJKXC45K6GS8S52]: unreviewed
+    scenario swapping-display-ids-keeps-both-files (automated) [01M9QNV9V40B1KPZPAX37ZK1VE]: unreviewed
+tkt-dm-bd-001
+  feature unguaranteed-detection
+    scenario automated-bind-outside-git-is-rejected (automated) [01M9QNV9V6GSA4Y104SP3KCN6T]: unreviewed
+    scenario automated-bind-records-target (automated) [01M9QNV9V69ZW8P8P17FR3W375]: unreviewed
+    scenario automated-without-targets-is-rejected (automated) [01M9QNV9V6C2VMJ3PP2EQ6JNDW]: unreviewed
+    scenario bind-without-mode-is-rejected (automated) [01M9QNV9V6X97ATNCJ4N7K8V2B]: unreviewed
+    scenario empty-keyword-or-repeated-pair-is-rejected (automated) [01M9QNV9V63WNMVD49XM1N3KPX]: unreviewed
+    scenario feature-without-scenario-is-unguaranteed (automated) [01M9QNV9V5KP7TTYY2A65AGAVR]: unreviewed
+    scenario ignored-file-is-rejected (automated) [01M9QNV9V6ZBH7D67TAGQCR2JE]: unreviewed
+    scenario malformed-path-is-rejected (automated) [01M9QNV9V63DZSYDM035KKVT4F]: unreviewed
+    scenario manual-bind-needs-no-git (automated) [01M9QNV9V6FYQ3NSVBBRM7F63C]: unreviewed
+    scenario manual-binding-is-a-declared-verification (automated) [01M9QNV9V67W9D7W5P044RB7F8]: unreviewed
+    scenario manual-with-targets-is-rejected (automated) [01M9QNV9V6X0GNV886JFN3VXSE]: unreviewed
+    scenario rebind-replaces-targets (automated) [01M9QNV9V6ET92YR432DMPJPE4]: unreviewed
+    scenario scenario-without-binding-makes-feature-unguaranteed (automated) [01M9QNV9V6AVRB1XQ2SHFJ0XKK]: unreviewed
+    scenario several-targets-are-recorded (automated) [01M9QNV9V69N4HHJDZ1ASA8YCF]: unreviewed
+    scenario target-is-split-at-first-hash (automated) [01M9QNV9V66MZ4KCT5AWNH0Y3V]: unreviewed
+    scenario target-without-hash-is-rejected (automated) [01M9QNV9V6ARZ610XYG1HJRZM7]: unreviewed
+    scenario unguaranteed-overlaps-other-states (automated) [01M9QNV9V6V7ZS1TD1B1Q7TJPZ]: unreviewed
+    scenario untracked-file-can-be-bound (automated) [01M9QNV9V6Y0QQKDN1396VF8C7]: unreviewed
+    scenario wrong-bind-target-is-rejected (automated) [01M9QNV9V6PQV3ENMT28X1C737]: unreviewed
+tkt-dm-bd-002
+  feature unguaranteed-detection
+    scenario automated-bind-outside-git-is-rejected (automated) [01M9QNV9V6GSA4Y104SP3KCN6T]: unreviewed
+    scenario automated-bind-records-target (automated) [01M9QNV9V69ZW8P8P17FR3W375]: unreviewed
+    scenario automated-without-targets-is-rejected (automated) [01M9QNV9V6C2VMJ3PP2EQ6JNDW]: unreviewed
+    scenario bind-without-mode-is-rejected (automated) [01M9QNV9V6X97ATNCJ4N7K8V2B]: unreviewed
+    scenario empty-keyword-or-repeated-pair-is-rejected (automated) [01M9QNV9V63WNMVD49XM1N3KPX]: unreviewed
+    scenario feature-without-scenario-is-unguaranteed (automated) [01M9QNV9V5KP7TTYY2A65AGAVR]: unreviewed
+    scenario ignored-file-is-rejected (automated) [01M9QNV9V6ZBH7D67TAGQCR2JE]: unreviewed
+    scenario malformed-path-is-rejected (automated) [01M9QNV9V63DZSYDM035KKVT4F]: unreviewed
+    scenario manual-bind-needs-no-git (automated) [01M9QNV9V6FYQ3NSVBBRM7F63C]: unreviewed
+    scenario manual-binding-is-a-declared-verification (automated) [01M9QNV9V67W9D7W5P044RB7F8]: unreviewed
+    scenario manual-with-targets-is-rejected (automated) [01M9QNV9V6X0GNV886JFN3VXSE]: unreviewed
+    scenario rebind-replaces-targets (automated) [01M9QNV9V6ET92YR432DMPJPE4]: unreviewed
+    scenario scenario-without-binding-makes-feature-unguaranteed (automated) [01M9QNV9V6AVRB1XQ2SHFJ0XKK]: unreviewed
+    scenario several-targets-are-recorded (automated) [01M9QNV9V69N4HHJDZ1ASA8YCF]: unreviewed
+    scenario target-is-split-at-first-hash (automated) [01M9QNV9V66MZ4KCT5AWNH0Y3V]: unreviewed
+    scenario target-without-hash-is-rejected (automated) [01M9QNV9V6ARZ610XYG1HJRZM7]: unreviewed
+    scenario unguaranteed-overlaps-other-states (automated) [01M9QNV9V6V7ZS1TD1B1Q7TJPZ]: unreviewed
+    scenario untracked-file-can-be-bound (automated) [01M9QNV9V6Y0QQKDN1396VF8C7]: unreviewed
+    scenario wrong-bind-target-is-rejected (automated) [01M9QNV9V6PQV3ENMT28X1C737]: unreviewed
+tkt-dm-bd-003
+  feature unguaranteed-detection
+    scenario automated-bind-outside-git-is-rejected (automated) [01M9QNV9V6GSA4Y104SP3KCN6T]: unreviewed
+    scenario automated-bind-records-target (automated) [01M9QNV9V69ZW8P8P17FR3W375]: unreviewed
+    scenario automated-without-targets-is-rejected (automated) [01M9QNV9V6C2VMJ3PP2EQ6JNDW]: unreviewed
+    scenario bind-without-mode-is-rejected (automated) [01M9QNV9V6X97ATNCJ4N7K8V2B]: unreviewed
+    scenario empty-keyword-or-repeated-pair-is-rejected (automated) [01M9QNV9V63WNMVD49XM1N3KPX]: unreviewed
+    scenario feature-without-scenario-is-unguaranteed (automated) [01M9QNV9V5KP7TTYY2A65AGAVR]: unreviewed
+    scenario ignored-file-is-rejected (automated) [01M9QNV9V6ZBH7D67TAGQCR2JE]: unreviewed
+    scenario malformed-path-is-rejected (automated) [01M9QNV9V63DZSYDM035KKVT4F]: unreviewed
+    scenario manual-bind-needs-no-git (automated) [01M9QNV9V6FYQ3NSVBBRM7F63C]: unreviewed
+    scenario manual-binding-is-a-declared-verification (automated) [01M9QNV9V67W9D7W5P044RB7F8]: unreviewed
+    scenario manual-with-targets-is-rejected (automated) [01M9QNV9V6X0GNV886JFN3VXSE]: unreviewed
+    scenario rebind-replaces-targets (automated) [01M9QNV9V6ET92YR432DMPJPE4]: unreviewed
+    scenario scenario-without-binding-makes-feature-unguaranteed (automated) [01M9QNV9V6AVRB1XQ2SHFJ0XKK]: unreviewed
+    scenario several-targets-are-recorded (automated) [01M9QNV9V69N4HHJDZ1ASA8YCF]: unreviewed
+    scenario target-is-split-at-first-hash (automated) [01M9QNV9V66MZ4KCT5AWNH0Y3V]: unreviewed
+    scenario target-without-hash-is-rejected (automated) [01M9QNV9V6ARZ610XYG1HJRZM7]: unreviewed
+    scenario unguaranteed-overlaps-other-states (automated) [01M9QNV9V6V7ZS1TD1B1Q7TJPZ]: unreviewed
+    scenario untracked-file-can-be-bound (automated) [01M9QNV9V6Y0QQKDN1396VF8C7]: unreviewed
+    scenario wrong-bind-target-is-rejected (automated) [01M9QNV9V6PQV3ENMT28X1C737]: unreviewed
+tkt-dm-bd-004
+  feature unguaranteed-detection
+    scenario automated-bind-outside-git-is-rejected (automated) [01M9QNV9V6GSA4Y104SP3KCN6T]: unreviewed
+    scenario automated-bind-records-target (automated) [01M9QNV9V69ZW8P8P17FR3W375]: unreviewed
+    scenario automated-without-targets-is-rejected (automated) [01M9QNV9V6C2VMJ3PP2EQ6JNDW]: unreviewed
+    scenario bind-without-mode-is-rejected (automated) [01M9QNV9V6X97ATNCJ4N7K8V2B]: unreviewed
+    scenario empty-keyword-or-repeated-pair-is-rejected (automated) [01M9QNV9V63WNMVD49XM1N3KPX]: unreviewed
+    scenario feature-without-scenario-is-unguaranteed (automated) [01M9QNV9V5KP7TTYY2A65AGAVR]: unreviewed
+    scenario ignored-file-is-rejected (automated) [01M9QNV9V6ZBH7D67TAGQCR2JE]: unreviewed
+    scenario malformed-path-is-rejected (automated) [01M9QNV9V63DZSYDM035KKVT4F]: unreviewed
+    scenario manual-bind-needs-no-git (automated) [01M9QNV9V6FYQ3NSVBBRM7F63C]: unreviewed
+    scenario manual-binding-is-a-declared-verification (automated) [01M9QNV9V67W9D7W5P044RB7F8]: unreviewed
+    scenario manual-with-targets-is-rejected (automated) [01M9QNV9V6X0GNV886JFN3VXSE]: unreviewed
+    scenario rebind-replaces-targets (automated) [01M9QNV9V6ET92YR432DMPJPE4]: unreviewed
+    scenario scenario-without-binding-makes-feature-unguaranteed (automated) [01M9QNV9V6AVRB1XQ2SHFJ0XKK]: unreviewed
+    scenario several-targets-are-recorded (automated) [01M9QNV9V69N4HHJDZ1ASA8YCF]: unreviewed
+    scenario target-is-split-at-first-hash (automated) [01M9QNV9V66MZ4KCT5AWNH0Y3V]: unreviewed
+    scenario target-without-hash-is-rejected (automated) [01M9QNV9V6ARZ610XYG1HJRZM7]: unreviewed
+    scenario unguaranteed-overlaps-other-states (automated) [01M9QNV9V6V7ZS1TD1B1Q7TJPZ]: unreviewed
+    scenario untracked-file-can-be-bound (automated) [01M9QNV9V6Y0QQKDN1396VF8C7]: unreviewed
+    scenario wrong-bind-target-is-rejected (automated) [01M9QNV9V6PQV3ENMT28X1C737]: unreviewed
+tkt-dm-bd-005
+  feature unguaranteed-detection
+    scenario automated-bind-outside-git-is-rejected (automated) [01M9QNV9V6GSA4Y104SP3KCN6T]: unreviewed
+    scenario automated-bind-records-target (automated) [01M9QNV9V69ZW8P8P17FR3W375]: unreviewed
+    scenario automated-without-targets-is-rejected (automated) [01M9QNV9V6C2VMJ3PP2EQ6JNDW]: unreviewed
+    scenario bind-without-mode-is-rejected (automated) [01M9QNV9V6X97ATNCJ4N7K8V2B]: unreviewed
+    scenario empty-keyword-or-repeated-pair-is-rejected (automated) [01M9QNV9V63WNMVD49XM1N3KPX]: unreviewed
+    scenario feature-without-scenario-is-unguaranteed (automated) [01M9QNV9V5KP7TTYY2A65AGAVR]: unreviewed
+    scenario ignored-file-is-rejected (automated) [01M9QNV9V6ZBH7D67TAGQCR2JE]: unreviewed
+    scenario malformed-path-is-rejected (automated) [01M9QNV9V63DZSYDM035KKVT4F]: unreviewed
+    scenario manual-bind-needs-no-git (automated) [01M9QNV9V6FYQ3NSVBBRM7F63C]: unreviewed
+    scenario manual-binding-is-a-declared-verification (automated) [01M9QNV9V67W9D7W5P044RB7F8]: unreviewed
+    scenario manual-with-targets-is-rejected (automated) [01M9QNV9V6X0GNV886JFN3VXSE]: unreviewed
+    scenario rebind-replaces-targets (automated) [01M9QNV9V6ET92YR432DMPJPE4]: unreviewed
+    scenario scenario-without-binding-makes-feature-unguaranteed (automated) [01M9QNV9V6AVRB1XQ2SHFJ0XKK]: unreviewed
+    scenario several-targets-are-recorded (automated) [01M9QNV9V69N4HHJDZ1ASA8YCF]: unreviewed
+    scenario target-is-split-at-first-hash (automated) [01M9QNV9V66MZ4KCT5AWNH0Y3V]: unreviewed
+    scenario target-without-hash-is-rejected (automated) [01M9QNV9V6ARZ610XYG1HJRZM7]: unreviewed
+    scenario unguaranteed-overlaps-other-states (automated) [01M9QNV9V6V7ZS1TD1B1Q7TJPZ]: unreviewed
+    scenario untracked-file-can-be-bound (automated) [01M9QNV9V6Y0QQKDN1396VF8C7]: unreviewed
+    scenario wrong-bind-target-is-rejected (automated) [01M9QNV9V6PQV3ENMT28X1C737]: unreviewed
+tkt-dm-ext-001
+  feature strictdoc-reference
+    scenario missing-mid-is-structure-error (automated) [01M9QNV9V7V6D3G03D35VVJZ1E]: unreviewed
+    scenario review-records-strictdoc-statement (automated) [01M9QNV9V7VAPK6J8WFWWJS3D5]: unreviewed
+    scenario source-mid-creates-requirement (automated) [01M9QNV9V79F9CWXJ6QVMRGP9S]: unreviewed
+    scenario strictdoc-not-runnable-exits-2 (automated) [01M9QNV9V65JZBVVA9GZXCTKHB]: unreviewed
+    scenario switching-statement-and-source-is-rejected (automated) [01M9QNV9V7BHVQZ0YATEWMX9D2]: unreviewed
+tkt-dm-ext-002
+  feature strictdoc-reference
+    scenario missing-mid-is-structure-error (automated) [01M9QNV9V7V6D3G03D35VVJZ1E]: unreviewed
+    scenario review-records-strictdoc-statement (automated) [01M9QNV9V7VAPK6J8WFWWJS3D5]: unreviewed
+    scenario source-mid-creates-requirement (automated) [01M9QNV9V79F9CWXJ6QVMRGP9S]: unreviewed
+    scenario strictdoc-not-runnable-exits-2 (automated) [01M9QNV9V65JZBVVA9GZXCTKHB]: unreviewed
+    scenario switching-statement-and-source-is-rejected (automated) [01M9QNV9V7BHVQZ0YATEWMX9D2]: unreviewed
+tkt-dm-ext-003
+  feature strictdoc-reference
+    scenario missing-mid-is-structure-error (automated) [01M9QNV9V7V6D3G03D35VVJZ1E]: unreviewed
+    scenario review-records-strictdoc-statement (automated) [01M9QNV9V7VAPK6J8WFWWJS3D5]: unreviewed
+    scenario source-mid-creates-requirement (automated) [01M9QNV9V79F9CWXJ6QVMRGP9S]: unreviewed
+    scenario strictdoc-not-runnable-exits-2 (automated) [01M9QNV9V65JZBVVA9GZXCTKHB]: unreviewed
+    scenario switching-statement-and-source-is-rejected (automated) [01M9QNV9V7BHVQZ0YATEWMX9D2]: unreviewed
+tkt-dm-ext-004
+  feature strictdoc-reference
+    scenario missing-mid-is-structure-error (automated) [01M9QNV9V7V6D3G03D35VVJZ1E]: unreviewed
+    scenario review-records-strictdoc-statement (automated) [01M9QNV9V7VAPK6J8WFWWJS3D5]: unreviewed
+    scenario source-mid-creates-requirement (automated) [01M9QNV9V79F9CWXJ6QVMRGP9S]: unreviewed
+    scenario strictdoc-not-runnable-exits-2 (automated) [01M9QNV9V65JZBVVA9GZXCTKHB]: unreviewed
+    scenario switching-statement-and-source-is-rejected (automated) [01M9QNV9V7BHVQZ0YATEWMX9D2]: unreviewed
+tkt-dm-fp-001
+  feature common-constraints
+    scenario bad-display-id-is-structure-error (automated) [01M9QNV9V3M2AXDYK2A7C1SEVG]: unreviewed
+    scenario bad-scenario-display-id-is-rejected (automated) [01M9QNV9V3P8PTKJF4712JASDK]: unreviewed
+    scenario bind-stops-on-structure-error (automated) [01M9QNV9V4EYDBBZ7DYZEXJBY2]: unreviewed
+    scenario binding-case-uid-must-match-file-name (automated) [01M9QNV9V4BH9787MJJJECVSVY]: unreviewed
+    scenario binding-without-scenario-is-structure-error (automated) [01M9QNV9V3798403DK8X68BMWJ]: unreviewed
+    scenario bom-after-start-is-rejected (automated) [01M9QNV9V3N77GDV20SSWXFYQP]: unreviewed
+    scenario bom-in-apply-input-is-skipped (automated) [01M9QNV9V3M67TY8F96F68ETFG]: unreviewed
+    scenario bom-on-stored-files-leaves-no-state (automated) [01M9QNV9V3C028YHEV3DBFQ70Y]: unreviewed
+    scenario duplicated-uid-is-structure-error (automated) [01M9QNV9V35MVA2C175EG6J9BW]: unreviewed
+    scenario empty-satisfies-in-apply-is-rejected (automated) [01M9QNV9V3BANDEY6M3SAVXGCK]: unreviewed
+    scenario empty-steps-or-results-are-rejected (automated) [01M9QNV9V34XA1ME6S4VASMKVJ]: unreviewed
+    scenario feature-display-id-twice-is-rejected (automated) [01M9QNV9V3VEXGJS15WCEMAYNA]: unreviewed
+    scenario files-from-bom-input-have-no-bom (automated) [01M9QNV9V3TEFQ9T474WD3W3DV]: unreviewed
+    scenario hand-made-structure-error-is-reported (automated) [01M9QNV9V3W2AGB6N1K1P3PE3J]: unreviewed
+    scenario line-ending-change-alone-leaves-no-state (automated) [01M9QNV9V2RAR0W3EEQ4A4KDMS]: unreviewed
+    scenario new-feature-without-satisfies-is-rejected (automated) [01M9QNV9V4SS49S3135TR42D60]: unreviewed
+    scenario new-scenario-without-required-field-is-rejected (automated) [01M9QNV9V4KJWHV8YYSB80TVTQ]: unreviewed
+    scenario non-matching-file-names-are-ignored (automated) [01M9QNV9V36MSG4BZMTTAGNKFG]: unreviewed
+    scenario non-utf8-input-is-rejected (automated) [01M9QNV9V3NCMAQJT5CYTBCZTZ]: unreviewed
+    scenario one-bad-entry-writes-nothing (automated) [01M9QNV9V4D8FANQVKCG17BKZ6]: unreviewed
+    scenario requirement-display-id-twice-is-rejected (automated) [01M9QNV9V35G5Y04YBCHF5HHTG]: unreviewed
+    scenario reserved-display-id-is-rejected (automated) [01M9QNV9V3G37D8K2V7JJ5YFP2]: unreviewed
+    scenario review-stops-on-structure-error (automated) [01M9QNV9V4KDG5GNX8145CTEV3]: unreviewed
+    scenario reviewed-in-apply-input-is-rejected (automated) [01M9QNV9V326VN9SS4MY5AY7QY]: unreviewed
+    scenario status-with-automated-binding-outside-git-exits-2 (automated) [01M9QNV9V383VGRRC55R8XMCSN]: unreviewed
+    scenario status-without-automated-binding-needs-no-git (automated) [01M9QNV9V3B4K72XTKE3EWACK2]: unreviewed
+    scenario stored-empty-satisfies-is-structure-error (automated) [01M9QNV9V27SBTCCC0FNWDXXQ9]: unreviewed
+    scenario uid-removed-and-declared-is-rejected (automated) [01M9QNV9V40S145VJ2JXZ7TEM3]: unreviewed
+    scenario uid-removed-twice-is-rejected (automated) [01M9QNV9V4B1A2QBPS5STWNM6G]: unreviewed
+    scenario unknown-display-id-in-satisfies-is-rejected (automated) [01M9QNV9V3HX6AEGEGYY9302AB]: unreviewed
+    scenario unknown-feature-uid-is-rejected (automated) [01M9QNV9V45TSCZS585A4C0JK6]: unreviewed
+    scenario unknown-key-in-apply-input-is-rejected (automated) [01M9QNV9V4W8NJEX683ZE2K0YY]: unreviewed
+    scenario unknown-requirement-uid-is-rejected (automated) [01M9QNV9V40DJH0P7N0D5R5CR3]: unreviewed
+    scenario unknown-scenario-uid-is-rejected (automated) [01M9QNV9V4CZSTRDWSEERKTG3B]: unreviewed
+    scenario unknown-uid-in-remove-is-rejected (automated) [01M9QNV9V4PKMZEBH00J6QC180]: unreviewed
+    scenario unknown-uid-in-satisfies-is-rejected (automated) [01M9QNV9V3T56TH6ZH0M7DHX9F]: unreviewed
+    scenario unresolved-use-in-new-scenario-is-rejected (automated) [01M9QNV9V44E1Y9MYNHB7WM600]: unreviewed
+tkt-dm-fp-002
+  feature stale-binding-detection
+    scenario autocrlf-work-tree-is-not-stale (automated) [01M9QNV9V26XK2S8FNXHY2C2RG]: unreviewed
+    scenario binding-before-commit-stays-clean (automated) [01M9QNV9V2MK787DCX9E9WX6AJ]: unreviewed
+    scenario bom-on-target-makes-binding-stale (automated) [01M9QNV9V2H9EMKGYPH4JBDTTA]: unreviewed
+    scenario consecutive-spaces-in-target-make-binding-stale (automated) [01M9QNV9V2KC46519BPX1Z7MT6]: unreviewed
+    scenario deleting-target-section-makes-binding-stale (automated) [01M9QNV9V26G4B9HTEW4KEKSDC]: unreviewed
+    scenario each-stale-target-gets-its-reason (automated) [01M9QNV9V2XVKD0491932AJ5DZ]: unreviewed
+    scenario keyword-is-matched-by-bytes (automated) [01M9QNV9V2RVTA162GN1K7EW6Z]: unreviewed
+    scenario line-ending-change-in-stored-target-makes-binding-stale (automated) [01M9QNV9V2HWFDG119S9B9HEAR]: unreviewed
+    scenario refresh-misuse-is-rejected (automated) [01M9QNV9V28RASGYY8BGEX0PFM]: unreviewed
+    scenario refresh-updates-only-fingerprints (automated) [01M9QNV9V2ZGWMT48NJMV8Z4DX]: unreviewed
+    scenario refresh-with-missing-target-updates-nothing (automated) [01M9QNV9V2BK5CKW28WQM2BSM5]: unreviewed
+    scenario target-turned-directory-or-link-is-stale (automated) [01M9QNV9V2KT9WF70NBWYYYRGT]: unreviewed
+    scenario unchanged-target-is-not-stale (automated) [01M9QNV9V2NKC8Z9X3NFASZZNY]: unreviewed
+tkt-dm-ft-001
+  feature human-readable-spec
+    scenario apply-writes-scenario-under-feature (automated) [01M9QNV9V8FFNHWRN6A5FSGGB1]: unreviewed
+    scenario feature-update-changes-only-written-fields (automated) [01M9QNV9V83MBQ9712HMS6J0DT]: unreviewed
+    scenario requirement-update-changes-only-written-fields (automated) [01M9QNV9V8CYRVF5Z8T7E7D8PH]: unreviewed
+    scenario scenario-update-changes-only-written-fields (automated) [01M9QNV9V85QJSCMXVREXRKR02]: unreviewed
+    scenario written-procedures-replace-stored-ones (automated) [01M9QNV9V866N7P87VPA6E4WZ7]: unreviewed
+tkt-dm-ft-002
+  feature human-readable-spec
+    scenario apply-writes-scenario-under-feature (automated) [01M9QNV9V8FFNHWRN6A5FSGGB1]: unreviewed
+    scenario feature-update-changes-only-written-fields (automated) [01M9QNV9V83MBQ9712HMS6J0DT]: unreviewed
+    scenario requirement-update-changes-only-written-fields (automated) [01M9QNV9V8CYRVF5Z8T7E7D8PH]: unreviewed
+    scenario scenario-update-changes-only-written-fields (automated) [01M9QNV9V85QJSCMXVREXRKR02]: unreviewed
+    scenario written-procedures-replace-stored-ones (automated) [01M9QNV9V866N7P87VPA6E4WZ7]: unreviewed
+tkt-dm-ft-003
+  feature human-readable-spec
+    scenario apply-writes-scenario-under-feature (automated) [01M9QNV9V8FFNHWRN6A5FSGGB1]: unreviewed
+    scenario feature-update-changes-only-written-fields (automated) [01M9QNV9V83MBQ9712HMS6J0DT]: unreviewed
+    scenario requirement-update-changes-only-written-fields (automated) [01M9QNV9V8CYRVF5Z8T7E7D8PH]: unreviewed
+    scenario scenario-update-changes-only-written-fields (automated) [01M9QNV9V85QJSCMXVREXRKR02]: unreviewed
+    scenario written-procedures-replace-stored-ones (automated) [01M9QNV9V866N7P87VPA6E4WZ7]: unreviewed
+tkt-dm-ft-004
+  feature feature-review
+    scenario ai-weakened-feature-review-leaves-diff (automated) [01M9QNV9V02NQX86AGB89NRC78]: unreviewed
+    scenario bulk-review-skips-unreviewable-feature (automated) [01M9QNV9V1XAY0DAKKYHP5PMSV]: unreviewed
+    scenario bulk-review-with-nothing-succeeds (automated) [01M9QNV9V1G5GS3W90TSASSVD1]: unreviewed
+    scenario by-is-recorded-as-reviewer (automated) [01M9QNV9V12M2M12GFG2PMDSGS]: unreviewed
+    scenario consecutive-spaces-in-requirement-make-feature-suspect (automated) [01M9QNV9V0DN3TB6QFYH1R2F5B]: unreviewed
+    scenario dropping-one-satisfies-makes-feature-unreviewed (automated) [01M9QNV9V0S04D9VNXYHDGWE6B]: unreviewed
+    scenario empty-by-is-rejected (automated) [01M9QNV9V1JR2W9EVKHB5X1N76]: unreviewed
+    scenario feature-of-rejected-requirement-is-reviewed (automated) [01M9QNV9V1X8S8PEZ95GCVY177]: unreviewed
+    scenario given-uid-that-cannot-be-reviewed-stops-bulk (automated) [01M9QNV9V1R583MVAWANPNAMTN]: unreviewed
+    scenario never-reviewed-feature-is-unreviewed (automated) [01M9QNV9V1VSA4XQTZZVXTJWBS]: unreviewed
+    scenario parallel-requirement-changes-make-feature-suspect (automated) [01M9QNV9V0E1VEKYENP8SNCH7D]: unreviewed
+    scenario requirement-change-makes-feature-suspect (automated) [01M9QNV9V05GRHWESD8Z5HC2CB]: unreviewed
+    scenario review-after-requirement-change-clears-state (automated) [01M9QNV9V0F643VV1Y6NKDB8XW]: unreviewed
+    scenario review-all-suspect-clears-suspect (automated) [01M9QNV9V0C17ZG3MY0G6YZSG8]: unreviewed
+    scenario review-all-unreviewed-picks-only-unreviewed (automated) [01M9QNV9V1T1NJY41SCVP8H3TR]: unreviewed
+    scenario review-needs-uid-or-bulk-option (automated) [01M9QNV9V1RXS6GZ5C77H8TQ4R]: unreviewed
+    scenario review-of-feature-without-requirement-is-rejected (automated) [01M9QNV9V08A2G33RHJ315YD1R]: unreviewed
+    scenario review-of-unknown-uid-is-rejected (automated) [01M9QNV9V0S25MAJZNSWATW05M]: unreviewed
+    scenario review-survives-release-tags (automated) [01M9QNV9V07GXYHDT7TDGVJS0R]: unreviewed
+    scenario review-without-reviewer-name-is-rejected (automated) [01M9QNV9V10AHMDSGAEYT27KNS]: unreviewed
+    scenario review-writes-reviewed-record (automated) [01M9QNV9V171EP37S45SQYS6PC]: unreviewed
+    scenario scenario-selected-twice-is-reviewed-once (automated) [01M9QNV9V1SHN0YPKDBETCVDSZ]: unreviewed
+    scenario stored-reviewed-record-is-readable (automated) [01M9QNV9V1Y6JHP8T69R6VP1BT]: unreviewed
+    scenario uid-and-bulk-options-review-once (automated) [01M9QNV9V1Q47XF4A4Z5YX5AXN]: unreviewed
+tkt-dm-req-001
+  feature requirement-management
+    scenario accepted-requirement-without-feature-is-unsatisfied (automated) [01M9QNV9V57WSCJ3S7EXP78DH9]: unreviewed
+    scenario accepted-with-unknowns-is-shown (automated) [01M9QNV9V5Z8B9DK0ZVGBR7NQC]: unreviewed
+    scenario apply-creates-requirement (automated) [01M9QNV9V549RMZAT0821060AS]: unreviewed
+tkt-dm-sc-001
+  feature human-readable-spec
+    scenario apply-writes-scenario-under-feature (automated) [01M9QNV9V8FFNHWRN6A5FSGGB1]: unreviewed
+    scenario feature-update-changes-only-written-fields (automated) [01M9QNV9V83MBQ9712HMS6J0DT]: unreviewed
+    scenario requirement-update-changes-only-written-fields (automated) [01M9QNV9V8CYRVF5Z8T7E7D8PH]: unreviewed
+    scenario scenario-update-changes-only-written-fields (automated) [01M9QNV9V85QJSCMXVREXRKR02]: unreviewed
+    scenario written-procedures-replace-stored-ones (automated) [01M9QNV9V866N7P87VPA6E4WZ7]: unreviewed
+tkt-dm-sc-002
+  feature human-readable-spec
+    scenario apply-writes-scenario-under-feature (automated) [01M9QNV9V8FFNHWRN6A5FSGGB1]: unreviewed
+    scenario feature-update-changes-only-written-fields (automated) [01M9QNV9V83MBQ9712HMS6J0DT]: unreviewed
+    scenario requirement-update-changes-only-written-fields (automated) [01M9QNV9V8CYRVF5Z8T7E7D8PH]: unreviewed
+    scenario scenario-update-changes-only-written-fields (automated) [01M9QNV9V85QJSCMXVREXRKR02]: unreviewed
+    scenario written-procedures-replace-stored-ones (automated) [01M9QNV9V866N7P87VPA6E4WZ7]: unreviewed
+tkt-dm-sc-003
+  feature human-readable-spec
+    scenario apply-writes-scenario-under-feature (automated) [01M9QNV9V8FFNHWRN6A5FSGGB1]: unreviewed
+    scenario feature-update-changes-only-written-fields (automated) [01M9QNV9V83MBQ9712HMS6J0DT]: unreviewed
+    scenario requirement-update-changes-only-written-fields (automated) [01M9QNV9V8CYRVF5Z8T7E7D8PH]: unreviewed
+    scenario scenario-update-changes-only-written-fields (automated) [01M9QNV9V85QJSCMXVREXRKR02]: unreviewed
+    scenario written-procedures-replace-stored-ones (automated) [01M9QNV9V866N7P87VPA6E4WZ7]: unreviewed
+tkt-dm-sc-004
+  feature scenario-review
+    scenario ai-weakened-scenario-review-is-approved (manual) [01M9QNV9V10K2156WYEY0X2Q0H]: unreviewed
+    scenario bulk-review-includes-scenarios (automated) [01M9QNV9V29QZ30BGWGTEFJDDR]: unreviewed
+    scenario feature-description-change-makes-scenarios-suspect (automated) [01M9QNV9V1YZVGT5JPAG0998PM]: unreviewed
+    scenario never-reviewed-scenario-is-unreviewed (automated) [01M9QNV9V24D1X4BCCWV388H3Q]: unreviewed
+    scenario procedure-change-makes-only-its-users-unreviewed (automated) [01M9QNV9V1GXK22W6KV76EMK4J]: unreviewed
+    scenario requirement-change-does-not-touch-scenario (automated) [01M9QNV9V2HAJ7E94GADBSRKP9]: unreviewed
+    scenario review-by-scenario-uid (automated) [01M9QNV9V2786BA7RC51GAJC29]: unreviewed
+    scenario reviewed-scenario-has-no-state (automated) [01M9QNV9V271DZ2RKCE5QQ7Y3P]: unreviewed
+    scenario scenario-move-makes-it-unreviewed (automated) [01M9QNV9V1F0706FPBWHVBJD7P]: unreviewed
+    scenario scenario-move-to-other-description-makes-it-suspect (automated) [01M9QNV9V1CKD8Q9DTT2XRHMMZ]: unreviewed
+    scenario scenario-review-uses-expanded-steps (automated) [01M9QNV9V2SQYPDGT86MGPGW8X]: unreviewed
+    scenario scenario-steps-change-makes-it-unreviewed (automated) [01M9QNV9V1MK54F2KYPEQXQTVJ]: unreviewed
+tkt-dm-tc-001
+  feature testcase-generation
+    scenario apply-and-review-leave-generated-alone (automated) [01M9QNV9V7FKCH6CXPTVT4RF7E]: unreviewed
+    scenario build-check-passes-without-difference (automated) [01M9QNV9V8PKS2VYF57CTP3R9T]: unreviewed
+    scenario build-check-reports-differences (automated) [01M9QNV9V7CAR0W52N9RG1RY81]: unreviewed
+    scenario build-creates-generated-directory (automated) [01M9QNV9V8W0VX9JS7BFR4AW11]: unreviewed
+    scenario build-rewrites-differing-file (automated) [01M9QNV9V81GHT5678ET3D61FH]: unreviewed
+    scenario build-writes-expanded-test-case (automated) [01M9QNV9V73JX8DA22A4FD1A4G]: unreviewed
+    scenario empty-satisfies-is-rejected-by-build (automated) [01M9QNV9V7S7KMRYNMZR42Z34X]: unreviewed
+    scenario feature-description-is-not-in-test-case (automated) [01M9QNV9V80T7EDMBX9YX2BJZV]: unreviewed
+    scenario non-ulid-files-in-generated-are-left-alone (automated) [01M9QNV9V7QMPR0RFPYDDDCWHG]: unreviewed
+    scenario second-build-changes-nothing (automated) [01M9QNV9V7RFP22NJNXS6BC4XB]: unreviewed
+    scenario structure-error-stops-build (automated) [01M9QNV9V7DFJ6VAYGJK1PBB8V]: unreviewed
+tkt-dm-tc-002
+  feature testcase-generation
+    scenario apply-and-review-leave-generated-alone (automated) [01M9QNV9V7FKCH6CXPTVT4RF7E]: unreviewed
+    scenario build-check-passes-without-difference (automated) [01M9QNV9V8PKS2VYF57CTP3R9T]: unreviewed
+    scenario build-check-reports-differences (automated) [01M9QNV9V7CAR0W52N9RG1RY81]: unreviewed
+    scenario build-creates-generated-directory (automated) [01M9QNV9V8W0VX9JS7BFR4AW11]: unreviewed
+    scenario build-rewrites-differing-file (automated) [01M9QNV9V81GHT5678ET3D61FH]: unreviewed
+    scenario build-writes-expanded-test-case (automated) [01M9QNV9V73JX8DA22A4FD1A4G]: unreviewed
+    scenario empty-satisfies-is-rejected-by-build (automated) [01M9QNV9V7S7KMRYNMZR42Z34X]: unreviewed
+    scenario feature-description-is-not-in-test-case (automated) [01M9QNV9V80T7EDMBX9YX2BJZV]: unreviewed
+    scenario non-ulid-files-in-generated-are-left-alone (automated) [01M9QNV9V7QMPR0RFPYDDDCWHG]: unreviewed
+    scenario second-build-changes-nothing (automated) [01M9QNV9V7RFP22NJNXS6BC4XB]: unreviewed
+    scenario structure-error-stops-build (automated) [01M9QNV9V7DFJ6VAYGJK1PBB8V]: unreviewed
+tkt-l3-002
+  feature testcase-generation
+    scenario apply-and-review-leave-generated-alone (automated) [01M9QNV9V7FKCH6CXPTVT4RF7E]: unreviewed
+    scenario build-check-passes-without-difference (automated) [01M9QNV9V8PKS2VYF57CTP3R9T]: unreviewed
+    scenario build-check-reports-differences (automated) [01M9QNV9V7CAR0W52N9RG1RY81]: unreviewed
+    scenario build-creates-generated-directory (automated) [01M9QNV9V8W0VX9JS7BFR4AW11]: unreviewed
+    scenario build-rewrites-differing-file (automated) [01M9QNV9V81GHT5678ET3D61FH]: unreviewed
+    scenario build-writes-expanded-test-case (automated) [01M9QNV9V73JX8DA22A4FD1A4G]: unreviewed
+    scenario empty-satisfies-is-rejected-by-build (automated) [01M9QNV9V7S7KMRYNMZR42Z34X]: unreviewed
+    scenario feature-description-is-not-in-test-case (automated) [01M9QNV9V80T7EDMBX9YX2BJZV]: unreviewed
+    scenario non-ulid-files-in-generated-are-left-alone (automated) [01M9QNV9V7QMPR0RFPYDDDCWHG]: unreviewed
+    scenario second-build-changes-nothing (automated) [01M9QNV9V7RFP22NJNXS6BC4XB]: unreviewed
+    scenario structure-error-stops-build (automated) [01M9QNV9V7DFJ6VAYGJK1PBB8V]: unreviewed
+tkt-l3-004
+  feature stale-binding-detection
+    scenario autocrlf-work-tree-is-not-stale (automated) [01M9QNV9V26XK2S8FNXHY2C2RG]: unreviewed
+    scenario binding-before-commit-stays-clean (automated) [01M9QNV9V2MK787DCX9E9WX6AJ]: unreviewed
+    scenario bom-on-target-makes-binding-stale (automated) [01M9QNV9V2H9EMKGYPH4JBDTTA]: unreviewed
+    scenario consecutive-spaces-in-target-make-binding-stale (automated) [01M9QNV9V2KC46519BPX1Z7MT6]: unreviewed
+    scenario deleting-target-section-makes-binding-stale (automated) [01M9QNV9V26G4B9HTEW4KEKSDC]: unreviewed
+    scenario each-stale-target-gets-its-reason (automated) [01M9QNV9V2XVKD0491932AJ5DZ]: unreviewed
+    scenario keyword-is-matched-by-bytes (automated) [01M9QNV9V2RVTA162GN1K7EW6Z]: unreviewed
+    scenario line-ending-change-in-stored-target-makes-binding-stale (automated) [01M9QNV9V2HWFDG119S9B9HEAR]: unreviewed
+    scenario refresh-misuse-is-rejected (automated) [01M9QNV9V28RASGYY8BGEX0PFM]: unreviewed
+    scenario refresh-updates-only-fingerprints (automated) [01M9QNV9V2ZGWMT48NJMV8Z4DX]: unreviewed
+    scenario refresh-with-missing-target-updates-nothing (automated) [01M9QNV9V2BK5CKW28WQM2BSM5]: unreviewed
+    scenario target-turned-directory-or-link-is-stale (automated) [01M9QNV9V2KT9WF70NBWYYYRGT]: unreviewed
+    scenario unchanged-target-is-not-stale (automated) [01M9QNV9V2NKC8Z9X3NFASZZNY]: unreviewed
+tkt-se-001
+  feature common-constraints [01M9ASS3P92S27S7TVT2JF9ESB]: suspect (the statement of the requirement differs from the reviewed one)
+    scenario bad-display-id-is-structure-error (automated) [01M9QNV9V3M2AXDYK2A7C1SEVG]: unreviewed
+    scenario bad-scenario-display-id-is-rejected (automated) [01M9QNV9V3P8PTKJF4712JASDK]: unreviewed
+    scenario bind-stops-on-structure-error (automated) [01M9QNV9V4EYDBBZ7DYZEXJBY2]: unreviewed
+    scenario binding-case-uid-must-match-file-name (automated) [01M9QNV9V4BH9787MJJJECVSVY]: unreviewed
+    scenario binding-without-scenario-is-structure-error (automated) [01M9QNV9V3798403DK8X68BMWJ]: unreviewed
+    scenario bom-after-start-is-rejected (automated) [01M9QNV9V3N77GDV20SSWXFYQP]: unreviewed
+    scenario bom-in-apply-input-is-skipped (automated) [01M9QNV9V3M67TY8F96F68ETFG]: unreviewed
+    scenario bom-on-stored-files-leaves-no-state (automated) [01M9QNV9V3C028YHEV3DBFQ70Y]: unreviewed
+    scenario duplicated-uid-is-structure-error (automated) [01M9QNV9V35MVA2C175EG6J9BW]: unreviewed
+    scenario empty-satisfies-in-apply-is-rejected (automated) [01M9QNV9V3BANDEY6M3SAVXGCK]: unreviewed
+    scenario empty-steps-or-results-are-rejected (automated) [01M9QNV9V34XA1ME6S4VASMKVJ]: unreviewed
+    scenario feature-display-id-twice-is-rejected (automated) [01M9QNV9V3VEXGJS15WCEMAYNA]: unreviewed
+    scenario files-from-bom-input-have-no-bom (automated) [01M9QNV9V3TEFQ9T474WD3W3DV]: unreviewed
+    scenario hand-made-structure-error-is-reported (automated) [01M9QNV9V3W2AGB6N1K1P3PE3J]: unreviewed
+    scenario line-ending-change-alone-leaves-no-state (automated) [01M9QNV9V2RAR0W3EEQ4A4KDMS]: unreviewed
+    scenario new-feature-without-satisfies-is-rejected (automated) [01M9QNV9V4SS49S3135TR42D60]: unreviewed
+    scenario new-scenario-without-required-field-is-rejected (automated) [01M9QNV9V4KJWHV8YYSB80TVTQ]: unreviewed
+    scenario non-matching-file-names-are-ignored (automated) [01M9QNV9V36MSG4BZMTTAGNKFG]: unreviewed
+    scenario non-utf8-input-is-rejected (automated) [01M9QNV9V3NCMAQJT5CYTBCZTZ]: unreviewed
+    scenario one-bad-entry-writes-nothing (automated) [01M9QNV9V4D8FANQVKCG17BKZ6]: unreviewed
+    scenario requirement-display-id-twice-is-rejected (automated) [01M9QNV9V35G5Y04YBCHF5HHTG]: unreviewed
+    scenario reserved-display-id-is-rejected (automated) [01M9QNV9V3G37D8K2V7JJ5YFP2]: unreviewed
+    scenario review-stops-on-structure-error (automated) [01M9QNV9V4KDG5GNX8145CTEV3]: unreviewed
+    scenario reviewed-in-apply-input-is-rejected (automated) [01M9QNV9V326VN9SS4MY5AY7QY]: unreviewed
+    scenario status-with-automated-binding-outside-git-exits-2 (automated) [01M9QNV9V383VGRRC55R8XMCSN]: unreviewed
+    scenario status-without-automated-binding-needs-no-git (automated) [01M9QNV9V3B4K72XTKE3EWACK2]: unreviewed
+    scenario stored-empty-satisfies-is-structure-error (automated) [01M9QNV9V27SBTCCC0FNWDXXQ9]: unreviewed
+    scenario uid-removed-and-declared-is-rejected (automated) [01M9QNV9V40S145VJ2JXZ7TEM3]: unreviewed
+    scenario uid-removed-twice-is-rejected (automated) [01M9QNV9V4B1A2QBPS5STWNM6G]: unreviewed
+    scenario unknown-display-id-in-satisfies-is-rejected (automated) [01M9QNV9V3HX6AEGEGYY9302AB]: unreviewed
+    scenario unknown-feature-uid-is-rejected (automated) [01M9QNV9V45TSCZS585A4C0JK6]: unreviewed
+    scenario unknown-key-in-apply-input-is-rejected (automated) [01M9QNV9V4W8NJEX683ZE2K0YY]: unreviewed
+    scenario unknown-requirement-uid-is-rejected (automated) [01M9QNV9V40DJH0P7N0D5R5CR3]: unreviewed
+    scenario unknown-scenario-uid-is-rejected (automated) [01M9QNV9V4CZSTRDWSEERKTG3B]: unreviewed
+    scenario unknown-uid-in-remove-is-rejected (automated) [01M9QNV9V4PKMZEBH00J6QC180]: unreviewed
+    scenario unknown-uid-in-satisfies-is-rejected (automated) [01M9QNV9V3T56TH6ZH0M7DHX9F]: unreviewed
+    scenario unresolved-use-in-new-scenario-is-rejected (automated) [01M9QNV9V44E1Y9MYNHB7WM600]: unreviewed
+tkt-se-002
+  feature common-constraints
+    scenario bad-display-id-is-structure-error (automated) [01M9QNV9V3M2AXDYK2A7C1SEVG]: unreviewed
+    scenario bad-scenario-display-id-is-rejected (automated) [01M9QNV9V3P8PTKJF4712JASDK]: unreviewed
+    scenario bind-stops-on-structure-error (automated) [01M9QNV9V4EYDBBZ7DYZEXJBY2]: unreviewed
+    scenario binding-case-uid-must-match-file-name (automated) [01M9QNV9V4BH9787MJJJECVSVY]: unreviewed
+    scenario binding-without-scenario-is-structure-error (automated) [01M9QNV9V3798403DK8X68BMWJ]: unreviewed
+    scenario bom-after-start-is-rejected (automated) [01M9QNV9V3N77GDV20SSWXFYQP]: unreviewed
+    scenario bom-in-apply-input-is-skipped (automated) [01M9QNV9V3M67TY8F96F68ETFG]: unreviewed
+    scenario bom-on-stored-files-leaves-no-state (automated) [01M9QNV9V3C028YHEV3DBFQ70Y]: unreviewed
+    scenario duplicated-uid-is-structure-error (automated) [01M9QNV9V35MVA2C175EG6J9BW]: unreviewed
+    scenario empty-satisfies-in-apply-is-rejected (automated) [01M9QNV9V3BANDEY6M3SAVXGCK]: unreviewed
+    scenario empty-steps-or-results-are-rejected (automated) [01M9QNV9V34XA1ME6S4VASMKVJ]: unreviewed
+    scenario feature-display-id-twice-is-rejected (automated) [01M9QNV9V3VEXGJS15WCEMAYNA]: unreviewed
+    scenario files-from-bom-input-have-no-bom (automated) [01M9QNV9V3TEFQ9T474WD3W3DV]: unreviewed
+    scenario hand-made-structure-error-is-reported (automated) [01M9QNV9V3W2AGB6N1K1P3PE3J]: unreviewed
+    scenario line-ending-change-alone-leaves-no-state (automated) [01M9QNV9V2RAR0W3EEQ4A4KDMS]: unreviewed
+    scenario new-feature-without-satisfies-is-rejected (automated) [01M9QNV9V4SS49S3135TR42D60]: unreviewed
+    scenario new-scenario-without-required-field-is-rejected (automated) [01M9QNV9V4KJWHV8YYSB80TVTQ]: unreviewed
+    scenario non-matching-file-names-are-ignored (automated) [01M9QNV9V36MSG4BZMTTAGNKFG]: unreviewed
+    scenario non-utf8-input-is-rejected (automated) [01M9QNV9V3NCMAQJT5CYTBCZTZ]: unreviewed
+    scenario one-bad-entry-writes-nothing (automated) [01M9QNV9V4D8FANQVKCG17BKZ6]: unreviewed
+    scenario requirement-display-id-twice-is-rejected (automated) [01M9QNV9V35G5Y04YBCHF5HHTG]: unreviewed
+    scenario reserved-display-id-is-rejected (automated) [01M9QNV9V3G37D8K2V7JJ5YFP2]: unreviewed
+    scenario review-stops-on-structure-error (automated) [01M9QNV9V4KDG5GNX8145CTEV3]: unreviewed
+    scenario reviewed-in-apply-input-is-rejected (automated) [01M9QNV9V326VN9SS4MY5AY7QY]: unreviewed
+    scenario status-with-automated-binding-outside-git-exits-2 (automated) [01M9QNV9V383VGRRC55R8XMCSN]: unreviewed
+    scenario status-without-automated-binding-needs-no-git (automated) [01M9QNV9V3B4K72XTKE3EWACK2]: unreviewed
+    scenario stored-empty-satisfies-is-structure-error (automated) [01M9QNV9V27SBTCCC0FNWDXXQ9]: unreviewed
+    scenario uid-removed-and-declared-is-rejected (automated) [01M9QNV9V40S145VJ2JXZ7TEM3]: unreviewed
+    scenario uid-removed-twice-is-rejected (automated) [01M9QNV9V4B1A2QBPS5STWNM6G]: unreviewed
+    scenario unknown-display-id-in-satisfies-is-rejected (automated) [01M9QNV9V3HX6AEGEGYY9302AB]: unreviewed
+    scenario unknown-feature-uid-is-rejected (automated) [01M9QNV9V45TSCZS585A4C0JK6]: unreviewed
+    scenario unknown-key-in-apply-input-is-rejected (automated) [01M9QNV9V4W8NJEX683ZE2K0YY]: unreviewed
+    scenario unknown-requirement-uid-is-rejected (automated) [01M9QNV9V40DJH0P7N0D5R5CR3]: unreviewed
+    scenario unknown-scenario-uid-is-rejected (automated) [01M9QNV9V4CZSTRDWSEERKTG3B]: unreviewed
+    scenario unknown-uid-in-remove-is-rejected (automated) [01M9QNV9V4PKMZEBH00J6QC180]: unreviewed
+    scenario unknown-uid-in-satisfies-is-rejected (automated) [01M9QNV9V3T56TH6ZH0M7DHX9F]: unreviewed
+    scenario unresolved-use-in-new-scenario-is-rejected (automated) [01M9QNV9V44E1Y9MYNHB7WM600]: unreviewed
+tkt-st-001
+  feature feature-review
+    scenario ai-weakened-feature-review-leaves-diff (automated) [01M9QNV9V02NQX86AGB89NRC78]: unreviewed
+    scenario bulk-review-skips-unreviewable-feature (automated) [01M9QNV9V1XAY0DAKKYHP5PMSV]: unreviewed
+    scenario bulk-review-with-nothing-succeeds (automated) [01M9QNV9V1G5GS3W90TSASSVD1]: unreviewed
+    scenario by-is-recorded-as-reviewer (automated) [01M9QNV9V12M2M12GFG2PMDSGS]: unreviewed
+    scenario consecutive-spaces-in-requirement-make-feature-suspect (automated) [01M9QNV9V0DN3TB6QFYH1R2F5B]: unreviewed
+    scenario dropping-one-satisfies-makes-feature-unreviewed (automated) [01M9QNV9V0S04D9VNXYHDGWE6B]: unreviewed
+    scenario empty-by-is-rejected (automated) [01M9QNV9V1JR2W9EVKHB5X1N76]: unreviewed
+    scenario feature-of-rejected-requirement-is-reviewed (automated) [01M9QNV9V1X8S8PEZ95GCVY177]: unreviewed
+    scenario given-uid-that-cannot-be-reviewed-stops-bulk (automated) [01M9QNV9V1R583MVAWANPNAMTN]: unreviewed
+    scenario never-reviewed-feature-is-unreviewed (automated) [01M9QNV9V1VSA4XQTZZVXTJWBS]: unreviewed
+    scenario parallel-requirement-changes-make-feature-suspect (automated) [01M9QNV9V0E1VEKYENP8SNCH7D]: unreviewed
+    scenario requirement-change-makes-feature-suspect (automated) [01M9QNV9V05GRHWESD8Z5HC2CB]: unreviewed
+    scenario review-after-requirement-change-clears-state (automated) [01M9QNV9V0F643VV1Y6NKDB8XW]: unreviewed
+    scenario review-all-suspect-clears-suspect (automated) [01M9QNV9V0C17ZG3MY0G6YZSG8]: unreviewed
+    scenario review-all-unreviewed-picks-only-unreviewed (automated) [01M9QNV9V1T1NJY41SCVP8H3TR]: unreviewed
+    scenario review-needs-uid-or-bulk-option (automated) [01M9QNV9V1RXS6GZ5C77H8TQ4R]: unreviewed
+    scenario review-of-feature-without-requirement-is-rejected (automated) [01M9QNV9V08A2G33RHJ315YD1R]: unreviewed
+    scenario review-of-unknown-uid-is-rejected (automated) [01M9QNV9V0S25MAJZNSWATW05M]: unreviewed
+    scenario review-survives-release-tags (automated) [01M9QNV9V07GXYHDT7TDGVJS0R]: unreviewed
+    scenario review-without-reviewer-name-is-rejected (automated) [01M9QNV9V10AHMDSGAEYT27KNS]: unreviewed
+    scenario review-writes-reviewed-record (automated) [01M9QNV9V171EP37S45SQYS6PC]: unreviewed
+    scenario scenario-selected-twice-is-reviewed-once (automated) [01M9QNV9V1SHN0YPKDBETCVDSZ]: unreviewed
+    scenario stored-reviewed-record-is-readable (automated) [01M9QNV9V1Y6JHP8T69R6VP1BT]: unreviewed
+    scenario uid-and-bulk-options-review-once (automated) [01M9QNV9V1Q47XF4A4Z5YX5AXN]: unreviewed
+tkt-st-002
+  feature scenario-review
+    scenario ai-weakened-scenario-review-is-approved (manual) [01M9QNV9V10K2156WYEY0X2Q0H]: unreviewed
+    scenario bulk-review-includes-scenarios (automated) [01M9QNV9V29QZ30BGWGTEFJDDR]: unreviewed
+    scenario feature-description-change-makes-scenarios-suspect (automated) [01M9QNV9V1YZVGT5JPAG0998PM]: unreviewed
+    scenario never-reviewed-scenario-is-unreviewed (automated) [01M9QNV9V24D1X4BCCWV388H3Q]: unreviewed
+    scenario procedure-change-makes-only-its-users-unreviewed (automated) [01M9QNV9V1GXK22W6KV76EMK4J]: unreviewed
+    scenario requirement-change-does-not-touch-scenario (automated) [01M9QNV9V2HAJ7E94GADBSRKP9]: unreviewed
+    scenario review-by-scenario-uid (automated) [01M9QNV9V2786BA7RC51GAJC29]: unreviewed
+    scenario reviewed-scenario-has-no-state (automated) [01M9QNV9V271DZ2RKCE5QQ7Y3P]: unreviewed
+    scenario scenario-move-makes-it-unreviewed (automated) [01M9QNV9V1F0706FPBWHVBJD7P]: unreviewed
+    scenario scenario-move-to-other-description-makes-it-suspect (automated) [01M9QNV9V1CKD8Q9DTT2XRHMMZ]: unreviewed
+    scenario scenario-review-uses-expanded-steps (automated) [01M9QNV9V2SQYPDGT86MGPGW8X]: unreviewed
+    scenario scenario-steps-change-makes-it-unreviewed (automated) [01M9QNV9V1MK54F2KYPEQXQTVJ]: unreviewed
+tkt-st-003
+  feature feature-review
+    scenario ai-weakened-feature-review-leaves-diff (automated) [01M9QNV9V02NQX86AGB89NRC78]: unreviewed
+    scenario bulk-review-skips-unreviewable-feature (automated) [01M9QNV9V1XAY0DAKKYHP5PMSV]: unreviewed
+    scenario bulk-review-with-nothing-succeeds (automated) [01M9QNV9V1G5GS3W90TSASSVD1]: unreviewed
+    scenario by-is-recorded-as-reviewer (automated) [01M9QNV9V12M2M12GFG2PMDSGS]: unreviewed
+    scenario consecutive-spaces-in-requirement-make-feature-suspect (automated) [01M9QNV9V0DN3TB6QFYH1R2F5B]: unreviewed
+    scenario dropping-one-satisfies-makes-feature-unreviewed (automated) [01M9QNV9V0S04D9VNXYHDGWE6B]: unreviewed
+    scenario empty-by-is-rejected (automated) [01M9QNV9V1JR2W9EVKHB5X1N76]: unreviewed
+    scenario feature-of-rejected-requirement-is-reviewed (automated) [01M9QNV9V1X8S8PEZ95GCVY177]: unreviewed
+    scenario given-uid-that-cannot-be-reviewed-stops-bulk (automated) [01M9QNV9V1R583MVAWANPNAMTN]: unreviewed
+    scenario never-reviewed-feature-is-unreviewed (automated) [01M9QNV9V1VSA4XQTZZVXTJWBS]: unreviewed
+    scenario parallel-requirement-changes-make-feature-suspect (automated) [01M9QNV9V0E1VEKYENP8SNCH7D]: unreviewed
+    scenario requirement-change-makes-feature-suspect (automated) [01M9QNV9V05GRHWESD8Z5HC2CB]: unreviewed
+    scenario review-after-requirement-change-clears-state (automated) [01M9QNV9V0F643VV1Y6NKDB8XW]: unreviewed
+    scenario review-all-suspect-clears-suspect (automated) [01M9QNV9V0C17ZG3MY0G6YZSG8]: unreviewed
+    scenario review-all-unreviewed-picks-only-unreviewed (automated) [01M9QNV9V1T1NJY41SCVP8H3TR]: unreviewed
+    scenario review-needs-uid-or-bulk-option (automated) [01M9QNV9V1RXS6GZ5C77H8TQ4R]: unreviewed
+    scenario review-of-feature-without-requirement-is-rejected (automated) [01M9QNV9V08A2G33RHJ315YD1R]: unreviewed
+    scenario review-of-unknown-uid-is-rejected (automated) [01M9QNV9V0S25MAJZNSWATW05M]: unreviewed
+    scenario review-survives-release-tags (automated) [01M9QNV9V07GXYHDT7TDGVJS0R]: unreviewed
+    scenario review-without-reviewer-name-is-rejected (automated) [01M9QNV9V10AHMDSGAEYT27KNS]: unreviewed
+    scenario review-writes-reviewed-record (automated) [01M9QNV9V171EP37S45SQYS6PC]: unreviewed
+    scenario scenario-selected-twice-is-reviewed-once (automated) [01M9QNV9V1SHN0YPKDBETCVDSZ]: unreviewed
+    scenario stored-reviewed-record-is-readable (automated) [01M9QNV9V1Y6JHP8T69R6VP1BT]: unreviewed
+    scenario uid-and-bulk-options-review-once (automated) [01M9QNV9V1Q47XF4A4Z5YX5AXN]: unreviewed
+tkt-st-004
+  feature scenario-review
+    scenario ai-weakened-scenario-review-is-approved (manual) [01M9QNV9V10K2156WYEY0X2Q0H]: unreviewed
+    scenario bulk-review-includes-scenarios (automated) [01M9QNV9V29QZ30BGWGTEFJDDR]: unreviewed
+    scenario feature-description-change-makes-scenarios-suspect (automated) [01M9QNV9V1YZVGT5JPAG0998PM]: unreviewed
+    scenario never-reviewed-scenario-is-unreviewed (automated) [01M9QNV9V24D1X4BCCWV388H3Q]: unreviewed
+    scenario procedure-change-makes-only-its-users-unreviewed (automated) [01M9QNV9V1GXK22W6KV76EMK4J]: unreviewed
+    scenario requirement-change-does-not-touch-scenario (automated) [01M9QNV9V2HAJ7E94GADBSRKP9]: unreviewed
+    scenario review-by-scenario-uid (automated) [01M9QNV9V2786BA7RC51GAJC29]: unreviewed
+    scenario reviewed-scenario-has-no-state (automated) [01M9QNV9V271DZ2RKCE5QQ7Y3P]: unreviewed
+    scenario scenario-move-makes-it-unreviewed (automated) [01M9QNV9V1F0706FPBWHVBJD7P]: unreviewed
+    scenario scenario-move-to-other-description-makes-it-suspect (automated) [01M9QNV9V1CKD8Q9DTT2XRHMMZ]: unreviewed
+    scenario scenario-review-uses-expanded-steps (automated) [01M9QNV9V2SQYPDGT86MGPGW8X]: unreviewed
+    scenario scenario-steps-change-makes-it-unreviewed (automated) [01M9QNV9V1MK54F2KYPEQXQTVJ]: unreviewed
+tkt-st-005
+  feature dangling-detection
+    scenario dropping-removed-requirement-makes-feature-unreviewed (automated) [01M9QNV9V57HFH44DPZHQW79KH]: unreviewed
+    scenario feature-update-without-satisfies-skips-check (automated) [01M9QNV9V5DDA11FPBNPF544V0]: unreviewed
+    scenario remove-deletes-only-listed-elements (automated) [01M9QNV9V5DK20BN29Q3AN78VV]: unreviewed
+    scenario removed-requirement-leaves-feature-dangling (automated) [01M9QNV9V5C1JTBVH5JFB5XKQH]: unreviewed
+    scenario removing-feature-after-moving-scenarios (automated) [01M9QNV9V5204A3EHZYGSFTGDW]: unreviewed
+    scenario removing-feature-with-its-scenarios (automated) [01M9QNV9V5V1GR9XCF94ZPHWXS]: unreviewed
+    scenario removing-feature-with-scenarios-is-rejected (automated) [01M9QNV9V5XE6VXSTNRZ49ZKGB]: unreviewed
+    scenario removing-requirement-with-all-features-is-approved (manual) [01M9QNV9V5NDDNXX02XMKF6XKJ]: unreviewed
+    scenario removing-requirement-with-all-features-leaves-no-state (automated) [01M9QNV9V527PB2XVE4HRKWXB9]: unreviewed
+    scenario removing-scenario-removes-binding-and-test-case (automated) [01M9QNV9V510F9RBPDAWRBXNQR]: unreviewed
+tkt-st-006
+  feature requirement-management
+    scenario accepted-requirement-without-feature-is-unsatisfied (automated) [01M9QNV9V57WSCJ3S7EXP78DH9]: unreviewed
+    scenario accepted-with-unknowns-is-shown (automated) [01M9QNV9V5Z8B9DK0ZVGBR7NQC]: unreviewed
+    scenario apply-creates-requirement (automated) [01M9QNV9V549RMZAT0821060AS]: unreviewed
+tkt-st-007
+  feature unguaranteed-detection
+    scenario automated-bind-outside-git-is-rejected (automated) [01M9QNV9V6GSA4Y104SP3KCN6T]: unreviewed
+    scenario automated-bind-records-target (automated) [01M9QNV9V69ZW8P8P17FR3W375]: unreviewed
+    scenario automated-without-targets-is-rejected (automated) [01M9QNV9V6C2VMJ3PP2EQ6JNDW]: unreviewed
+    scenario bind-without-mode-is-rejected (automated) [01M9QNV9V6X97ATNCJ4N7K8V2B]: unreviewed
+    scenario empty-keyword-or-repeated-pair-is-rejected (automated) [01M9QNV9V63WNMVD49XM1N3KPX]: unreviewed
+    scenario feature-without-scenario-is-unguaranteed (automated) [01M9QNV9V5KP7TTYY2A65AGAVR]: unreviewed
+    scenario ignored-file-is-rejected (automated) [01M9QNV9V6ZBH7D67TAGQCR2JE]: unreviewed
+    scenario malformed-path-is-rejected (automated) [01M9QNV9V63DZSYDM035KKVT4F]: unreviewed
+    scenario manual-bind-needs-no-git (automated) [01M9QNV9V6FYQ3NSVBBRM7F63C]: unreviewed
+    scenario manual-binding-is-a-declared-verification (automated) [01M9QNV9V67W9D7W5P044RB7F8]: unreviewed
+    scenario manual-with-targets-is-rejected (automated) [01M9QNV9V6X0GNV886JFN3VXSE]: unreviewed
+    scenario rebind-replaces-targets (automated) [01M9QNV9V6ET92YR432DMPJPE4]: unreviewed
+    scenario scenario-without-binding-makes-feature-unguaranteed (automated) [01M9QNV9V6AVRB1XQ2SHFJ0XKK]: unreviewed
+    scenario several-targets-are-recorded (automated) [01M9QNV9V69N4HHJDZ1ASA8YCF]: unreviewed
+    scenario target-is-split-at-first-hash (automated) [01M9QNV9V66MZ4KCT5AWNH0Y3V]: unreviewed
+    scenario target-without-hash-is-rejected (automated) [01M9QNV9V6ARZ610XYG1HJRZM7]: unreviewed
+    scenario unguaranteed-overlaps-other-states (automated) [01M9QNV9V6V7ZS1TD1B1Q7TJPZ]: unreviewed
+    scenario untracked-file-can-be-bound (automated) [01M9QNV9V6Y0QQKDN1396VF8C7]: unreviewed
+    scenario wrong-bind-target-is-rejected (automated) [01M9QNV9V6PQV3ENMT28X1C737]: unreviewed
+tkt-st-008
+  feature stale-binding-detection
+    scenario autocrlf-work-tree-is-not-stale (automated) [01M9QNV9V26XK2S8FNXHY2C2RG]: unreviewed
+    scenario binding-before-commit-stays-clean (automated) [01M9QNV9V2MK787DCX9E9WX6AJ]: unreviewed
+    scenario bom-on-target-makes-binding-stale (automated) [01M9QNV9V2H9EMKGYPH4JBDTTA]: unreviewed
+    scenario consecutive-spaces-in-target-make-binding-stale (automated) [01M9QNV9V2KC46519BPX1Z7MT6]: unreviewed
+    scenario deleting-target-section-makes-binding-stale (automated) [01M9QNV9V26G4B9HTEW4KEKSDC]: unreviewed
+    scenario each-stale-target-gets-its-reason (automated) [01M9QNV9V2XVKD0491932AJ5DZ]: unreviewed
+    scenario keyword-is-matched-by-bytes (automated) [01M9QNV9V2RVTA162GN1K7EW6Z]: unreviewed
+    scenario line-ending-change-in-stored-target-makes-binding-stale (automated) [01M9QNV9V2HWFDG119S9B9HEAR]: unreviewed
+    scenario refresh-misuse-is-rejected (automated) [01M9QNV9V28RASGYY8BGEX0PFM]: unreviewed
+    scenario refresh-updates-only-fingerprints (automated) [01M9QNV9V2ZGWMT48NJMV8Z4DX]: unreviewed
+    scenario refresh-with-missing-target-updates-nothing (automated) [01M9QNV9V2BK5CKW28WQM2BSM5]: unreviewed
+    scenario target-turned-directory-or-link-is-stale (automated) [01M9QNV9V2KT9WF70NBWYYYRGT]: unreviewed
+    scenario unchanged-target-is-not-stale (automated) [01M9QNV9V2NKC8Z9X3NFASZZNY]: unreviewed
+tkt-st-009
+  feature requirement-management
+    scenario accepted-requirement-without-feature-is-unsatisfied (automated) [01M9QNV9V57WSCJ3S7EXP78DH9]: unreviewed
+    scenario accepted-with-unknowns-is-shown (automated) [01M9QNV9V5Z8B9DK0ZVGBR7NQC]: unreviewed
+    scenario apply-creates-requirement (automated) [01M9QNV9V549RMZAT0821060AS]: unreviewed
+tkt-st-010
+  feature feature-review
+    scenario ai-weakened-feature-review-leaves-diff (automated) [01M9QNV9V02NQX86AGB89NRC78]: unreviewed
+    scenario bulk-review-skips-unreviewable-feature (automated) [01M9QNV9V1XAY0DAKKYHP5PMSV]: unreviewed
+    scenario bulk-review-with-nothing-succeeds (automated) [01M9QNV9V1G5GS3W90TSASSVD1]: unreviewed
+    scenario by-is-recorded-as-reviewer (automated) [01M9QNV9V12M2M12GFG2PMDSGS]: unreviewed
+    scenario consecutive-spaces-in-requirement-make-feature-suspect (automated) [01M9QNV9V0DN3TB6QFYH1R2F5B]: unreviewed
+    scenario dropping-one-satisfies-makes-feature-unreviewed (automated) [01M9QNV9V0S04D9VNXYHDGWE6B]: unreviewed
+    scenario empty-by-is-rejected (automated) [01M9QNV9V1JR2W9EVKHB5X1N76]: unreviewed
+    scenario feature-of-rejected-requirement-is-reviewed (automated) [01M9QNV9V1X8S8PEZ95GCVY177]: unreviewed
+    scenario given-uid-that-cannot-be-reviewed-stops-bulk (automated) [01M9QNV9V1R583MVAWANPNAMTN]: unreviewed
+    scenario never-reviewed-feature-is-unreviewed (automated) [01M9QNV9V1VSA4XQTZZVXTJWBS]: unreviewed
+    scenario parallel-requirement-changes-make-feature-suspect (automated) [01M9QNV9V0E1VEKYENP8SNCH7D]: unreviewed
+    scenario requirement-change-makes-feature-suspect (automated) [01M9QNV9V05GRHWESD8Z5HC2CB]: unreviewed
+    scenario review-after-requirement-change-clears-state (automated) [01M9QNV9V0F643VV1Y6NKDB8XW]: unreviewed
+    scenario review-all-suspect-clears-suspect (automated) [01M9QNV9V0C17ZG3MY0G6YZSG8]: unreviewed
+    scenario review-all-unreviewed-picks-only-unreviewed (automated) [01M9QNV9V1T1NJY41SCVP8H3TR]: unreviewed
+    scenario review-needs-uid-or-bulk-option (automated) [01M9QNV9V1RXS6GZ5C77H8TQ4R]: unreviewed
+    scenario review-of-feature-without-requirement-is-rejected (automated) [01M9QNV9V08A2G33RHJ315YD1R]: unreviewed
+    scenario review-of-unknown-uid-is-rejected (automated) [01M9QNV9V0S25MAJZNSWATW05M]: unreviewed
+    scenario review-survives-release-tags (automated) [01M9QNV9V07GXYHDT7TDGVJS0R]: unreviewed
+    scenario review-without-reviewer-name-is-rejected (automated) [01M9QNV9V10AHMDSGAEYT27KNS]: unreviewed
+    scenario review-writes-reviewed-record (automated) [01M9QNV9V171EP37S45SQYS6PC]: unreviewed
+    scenario scenario-selected-twice-is-reviewed-once (automated) [01M9QNV9V1SHN0YPKDBETCVDSZ]: unreviewed
+    scenario stored-reviewed-record-is-readable (automated) [01M9QNV9V1Y6JHP8T69R6VP1BT]: unreviewed
+    scenario uid-and-bulk-options-review-once (automated) [01M9QNV9V1Q47XF4A4Z5YX5AXN]: unreviewed
+tkt-st-011
+  feature feature-review
+    scenario ai-weakened-feature-review-leaves-diff (automated) [01M9QNV9V02NQX86AGB89NRC78]: unreviewed
+    scenario bulk-review-skips-unreviewable-feature (automated) [01M9QNV9V1XAY0DAKKYHP5PMSV]: unreviewed
+    scenario bulk-review-with-nothing-succeeds (automated) [01M9QNV9V1G5GS3W90TSASSVD1]: unreviewed
+    scenario by-is-recorded-as-reviewer (automated) [01M9QNV9V12M2M12GFG2PMDSGS]: unreviewed
+    scenario consecutive-spaces-in-requirement-make-feature-suspect (automated) [01M9QNV9V0DN3TB6QFYH1R2F5B]: unreviewed
+    scenario dropping-one-satisfies-makes-feature-unreviewed (automated) [01M9QNV9V0S04D9VNXYHDGWE6B]: unreviewed
+    scenario empty-by-is-rejected (automated) [01M9QNV9V1JR2W9EVKHB5X1N76]: unreviewed
+    scenario feature-of-rejected-requirement-is-reviewed (automated) [01M9QNV9V1X8S8PEZ95GCVY177]: unreviewed
+    scenario given-uid-that-cannot-be-reviewed-stops-bulk (automated) [01M9QNV9V1R583MVAWANPNAMTN]: unreviewed
+    scenario never-reviewed-feature-is-unreviewed (automated) [01M9QNV9V1VSA4XQTZZVXTJWBS]: unreviewed
+    scenario parallel-requirement-changes-make-feature-suspect (automated) [01M9QNV9V0E1VEKYENP8SNCH7D]: unreviewed
+    scenario requirement-change-makes-feature-suspect (automated) [01M9QNV9V05GRHWESD8Z5HC2CB]: unreviewed
+    scenario review-after-requirement-change-clears-state (automated) [01M9QNV9V0F643VV1Y6NKDB8XW]: unreviewed
+    scenario review-all-suspect-clears-suspect (automated) [01M9QNV9V0C17ZG3MY0G6YZSG8]: unreviewed
+    scenario review-all-unreviewed-picks-only-unreviewed (automated) [01M9QNV9V1T1NJY41SCVP8H3TR]: unreviewed
+    scenario review-needs-uid-or-bulk-option (automated) [01M9QNV9V1RXS6GZ5C77H8TQ4R]: unreviewed
+    scenario review-of-feature-without-requirement-is-rejected (automated) [01M9QNV9V08A2G33RHJ315YD1R]: unreviewed
+    scenario review-of-unknown-uid-is-rejected (automated) [01M9QNV9V0S25MAJZNSWATW05M]: unreviewed
+    scenario review-survives-release-tags (automated) [01M9QNV9V07GXYHDT7TDGVJS0R]: unreviewed
+    scenario review-without-reviewer-name-is-rejected (automated) [01M9QNV9V10AHMDSGAEYT27KNS]: unreviewed
+    scenario review-writes-reviewed-record (automated) [01M9QNV9V171EP37S45SQYS6PC]: unreviewed
+    scenario scenario-selected-twice-is-reviewed-once (automated) [01M9QNV9V1SHN0YPKDBETCVDSZ]: unreviewed
+    scenario stored-reviewed-record-is-readable (automated) [01M9QNV9V1Y6JHP8T69R6VP1BT]: unreviewed
+    scenario uid-and-bulk-options-review-once (automated) [01M9QNV9V1Q47XF4A4Z5YX5AXN]: unreviewed
+tkt-st-012
+  feature scenario-review
+    scenario ai-weakened-scenario-review-is-approved (manual) [01M9QNV9V10K2156WYEY0X2Q0H]: unreviewed
+    scenario bulk-review-includes-scenarios (automated) [01M9QNV9V29QZ30BGWGTEFJDDR]: unreviewed
+    scenario feature-description-change-makes-scenarios-suspect (automated) [01M9QNV9V1YZVGT5JPAG0998PM]: unreviewed
+    scenario never-reviewed-scenario-is-unreviewed (automated) [01M9QNV9V24D1X4BCCWV388H3Q]: unreviewed
+    scenario procedure-change-makes-only-its-users-unreviewed (automated) [01M9QNV9V1GXK22W6KV76EMK4J]: unreviewed
+    scenario requirement-change-does-not-touch-scenario (automated) [01M9QNV9V2HAJ7E94GADBSRKP9]: unreviewed
+    scenario review-by-scenario-uid (automated) [01M9QNV9V2786BA7RC51GAJC29]: unreviewed
+    scenario reviewed-scenario-has-no-state (automated) [01M9QNV9V271DZ2RKCE5QQ7Y3P]: unreviewed
+    scenario scenario-move-makes-it-unreviewed (automated) [01M9QNV9V1F0706FPBWHVBJD7P]: unreviewed
+    scenario scenario-move-to-other-description-makes-it-suspect (automated) [01M9QNV9V1CKD8Q9DTT2XRHMMZ]: unreviewed
+    scenario scenario-review-uses-expanded-steps (automated) [01M9QNV9V2SQYPDGT86MGPGW8X]: unreviewed
+    scenario scenario-steps-change-makes-it-unreviewed (automated) [01M9QNV9V1MK54F2KYPEQXQTVJ]: unreviewed
+tkt-st-013
+  feature unreviewed-visibility
+    scenario feature-authored-by-rewrite-makes-it-unreviewed (automated) [01M9QNV9V6TQJGTB4KAWTK8YDA]: unreviewed
+    scenario scenario-authored-by-rewrite-makes-it-unreviewed (automated) [01M9QNV9V6JTS2V8GHQV9JHMJX]: unreviewed
+tkt-st-014
+  feature dangling-detection
+    scenario dropping-removed-requirement-makes-feature-unreviewed (automated) [01M9QNV9V57HFH44DPZHQW79KH]: unreviewed
+    scenario feature-update-without-satisfies-skips-check (automated) [01M9QNV9V5DDA11FPBNPF544V0]: unreviewed
+    scenario remove-deletes-only-listed-elements (automated) [01M9QNV9V5DK20BN29Q3AN78VV]: unreviewed
+    scenario removed-requirement-leaves-feature-dangling (automated) [01M9QNV9V5C1JTBVH5JFB5XKQH]: unreviewed
+    scenario removing-feature-after-moving-scenarios (automated) [01M9QNV9V5204A3EHZYGSFTGDW]: unreviewed
+    scenario removing-feature-with-its-scenarios (automated) [01M9QNV9V5V1GR9XCF94ZPHWXS]: unreviewed
+    scenario removing-feature-with-scenarios-is-rejected (automated) [01M9QNV9V5XE6VXSTNRZ49ZKGB]: unreviewed
+    scenario removing-requirement-with-all-features-is-approved (manual) [01M9QNV9V5NDDNXX02XMKF6XKJ]: unreviewed
+    scenario removing-requirement-with-all-features-leaves-no-state (automated) [01M9QNV9V527PB2XVE4HRKWXB9]: unreviewed
+    scenario removing-scenario-removes-binding-and-test-case (automated) [01M9QNV9V510F9RBPDAWRBXNQR]: unreviewed
+Listed 76 of 76 requirements.
+Manual verification: 2 of 174 scenarios.
