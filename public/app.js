@@ -24,7 +24,9 @@ function render() {
   $('main').dataset.ready = 'true';
 }
 
-const errBox = (t) => `<div class="err" data-testid="flash">${t.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}</div>`;
+const box = (cls) => (t) => `<div class="${cls}" data-testid="flash">${t.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}</div>`;
+const okBox = box('msg');
+const errBox = box('err');
 
 async function load(reload) {
   $('main').dataset.ready = 'false';
@@ -48,7 +50,7 @@ document.addEventListener('click', async (ev) => {
   const r = await call('/api/review', { uid: b.dataset.review, revision: snap.revision });
   if (r.status === 200) {
     snap = r.json.snapshot;
-    flash = errBox(`${LABELS.review}: 終了コード ${r.json.exitCode}\n${r.json.stdout}${r.json.stderr}`);
+    flash = (r.json.exitCode === 0 ? okBox : errBox)(`${LABELS.review}: 終了コード ${r.json.exitCode}\n${r.json.stdout}${r.json.stderr}`);
   } else flash = errBox(`${LABELS.review}を記録しませんでした (${r.status})\n${r.json.error}`);
   render();
 });

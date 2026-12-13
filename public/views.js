@@ -68,7 +68,7 @@ export function knowledge(snap) {
 
 export function attention(snap) {
   const ix = index(snap);
-  const groups = ['unreviewed', 'suspect'].map((name) => {
+  const groups = ['suspect', 'unreviewed'].map((name) => {
     const items = Object.entries(snap.status.elements ?? {}).filter(([, e]) => e.marks.some((m) => m.name === name))
       .map(([uid, e]) => ({ uid, ...e, el: ix.byUid.get(uid) })).filter((x) => x.el)
       .sort((a, b) => a.kind.localeCompare(b.kind) || a.el.id.localeCompare(b.el.id));
