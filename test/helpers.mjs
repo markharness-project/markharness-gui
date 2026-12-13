@@ -9,10 +9,11 @@ const UID = '[0-9A-Z]{26}';
 
 const made = [];
 // 本物のリポジトリは読むだけ。作業は OS の一時ディレクトリに clone したものにする。
-export function cloneRepo() {
+export function cloneRepo(prepare = () => {}) {
   const dir = mkdtempSync(join(tmpdir(), 'mhgui-clone-'));
   execFileSync('git', ['clone', '--quiet', REPO, dir]);
   made.push(dir);
+  prepare(dir);
   return dir;
 }
 // .git の read-only なファイルで rmSync が EPERM になる Windows では、rmdir に任せる。
@@ -29,8 +30,8 @@ export const cli = (dir, ...args) => {
 export const git = (dir, ...args) => execFileSync('git', args, { cwd: dir, encoding: 'utf8' });
 
 // 新しい clone で一括 review を実行し、「review の対象になった UID」の集合を返す。
-export function oracle(flag) {
-  const dir = cloneRepo();
+export function oracle(flag, prepare) {
+  const dir = cloneRepo(prepare);
   const r = cli(dir, 'review', flag, '--by', 'oracle');
   const uids = new Set();
   for (const l of r.stdout.split(/\r?\n/)) { const m = new RegExp(`^reviewed \\S+ \\((${UID})\\)`).exec(l); if (m) uids.add(m[1]); }
