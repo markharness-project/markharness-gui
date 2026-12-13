@@ -15,7 +15,12 @@ export function cloneRepo() {
   made.push(dir);
   return dir;
 }
-export const cleanup = () => made.splice(0).forEach((d) => rmSync(d, { recursive: true, force: true }));
+// .git の read-only なファイルで rmSync が EPERM になる Windows では、rmdir に任せる。
+const remove = (d) => {
+  try { rmSync(d, { recursive: true, force: true, maxRetries: 3 }); }
+  catch { if (process.platform === 'win32') spawnSync('cmd', ['/c', 'rmdir', '/s', '/q', d]); }
+};
+export const cleanup = () => made.splice(0).forEach(remove);
 
 export const cli = (dir, ...args) => {
   const r = spawnSync(BIN, args, { cwd: dir, encoding: 'utf8' });
