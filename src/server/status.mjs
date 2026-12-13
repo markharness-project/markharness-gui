@@ -41,6 +41,8 @@ export function run(cmd, args, cwd) {
   return new Promise((resolve) => {
     const p = spawn(cmd, args, { cwd, windowsHide: true });
     let stdout = '', stderr = '';
+    p.stdout.setEncoding('utf8');
+    p.stderr.setEncoding('utf8');
     p.stdout.on('data', (d) => (stdout += d));
     p.stderr.on('data', (d) => (stderr += d));
     p.on('error', (e) => resolve({ exitCode: -1, stdout, stderr: String(e.message) }));
