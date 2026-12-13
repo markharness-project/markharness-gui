@@ -89,8 +89,8 @@ type MarkName = 'unreviewed'|'suspect'|'dangling'|'unguaranteed'|'binding_stale'
 - `#/graph` 関係グラフ: 4列の SVG。焦点の要素を選ぶと、その近傍だけを描く。
 - `#/strictdoc` StrictDoc: export JSON の文書。markharness の要求に対応する項目に札と遷移を付ける。
 
-## 決まっていないこと（利用者が決める）
+## 利用者が決めたこと（2026-12-14）
 
-- 画面の用語を「承認」にするか「確認」にするか。今は「確認」（GLOSSARY の用語）。`labels.js` の1か所で変わる。
-- 一括確認（`--all-unreviewed`、`--all-suspect`）を出すか。今は出さない。
-- 確認者名。今は `--by` を渡さず、CLI が git の `user.name` を使う。
+- 画面の用語は「確認」（GLOSSARY の用語。「承認」は責任者の判断に残す）。`public/labels.js` の `TERM` の1か所で変わる。
+- 一括確認（`--all-unreviewed`、`--all-suspect`）は出さない。1件ずつ内容を見てから記録する。
+- 確認者名は `--by` を渡さず、CLI が git の `user.name` を使う。
