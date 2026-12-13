@@ -1,0 +1,64 @@
+// 4列の SVG。焦点の要素の近傍だけを描く。
+import { LABELS } from './labels.js';
+import { esc } from './html.js';
+
+const KINDS = ['requirement', 'feature', 'scenario', 'binding'];
+const COL_W = 320, NODE_W = 280, ROW_H = 22;
+
+// 焦点が要求・機能・Scenario・Binding のどれでも、近傍は「関係する機能とその周り」にそろえる。
+export function buildGraph(snap, focus) {
+  const feats = snap.features, scns = snap.scenarios;
+  let featureUids = feats.map((f) => f.uid);
+  if (focus) {
+    const s = scns.find((x) => x.uid === focus);
+    featureUids = feats.some((f) => f.uid === focus) ? [focus]
+      : s ? [s.feature]
+      : feats.filter((f) => f.satisfies.includes(focus)).map((f) => f.uid);
+  }
+  const fs = feats.filter((f) => featureUids.includes(f.uid));
+  const ss = scns.filter((s) => featureUids.includes(s.feature));
+  const bs = snap.bindings.filter((b) => ss.some((s) => s.uid === b.case_uid));
+  const reqUids = new Set(fs.flatMap((f) => f.satisfies));
+  if (focus) reqUids.add(focus);
+  const rs = snap.requirements.filter((r) => reqUids.has(r.uid));
+  const nodes = [
+    ...rs.map((r) => ({ kind: 'requirement', id: r.uid, label: r.id, href: r.uid })),
+    ...fs.map((f) => ({ kind: 'feature', id: f.uid, label: f.id, href: f.uid })),
+    ...ss.map((s) => ({ kind: 'scenario', id: s.uid, label: s.id, href: s.uid })),
+    ...bs.map((b) => ({ kind: 'binding', id: `b:${b.case_uid}`, label: `${b.mode}: ${b.targets[0]?.path ?? '手動'}`, href: b.case_uid })),
+  ];
+  const edges = [
+    ...fs.flatMap((f) => f.satisfies.filter((u) => reqUids.has(u)).map((u) => [f.uid, u])),
+    ...ss.map((s) => [s.uid, s.feature]),
+    ...bs.map((b) => [`b:${b.case_uid}`, b.case_uid]),
+  ];
+  return { nodes, edges };
+}
+
+export function graphSvg(snap, focus) {
+  const { nodes, edges } = buildGraph(snap, focus);
+  const pos = new Map();
+  const cols = KINDS.map((k) => nodes.filter((n) => n.kind === k));
+  const parentOf = new Map(edges.map(([a, b]) => [a, b]));
+  const rank = (n) => pos.get(parentOf.get(n.id))?.y ?? 0;
+  cols.forEach((col, ci) => {
+    if (ci >= 2) col.sort((a, b) => rank(a) - rank(b));
+    col.forEach((n, ri) => pos.set(n.id, { x: 10 + ci * COL_W, y: 34 + ri * ROW_H }));
+  });
+  const rows = Math.max(1, ...cols.map((c) => c.length));
+  const W = KINDS.length * COL_W, H = 44 + rows * ROW_H;
+  const hot = (a, b) => focus && (a === focus || b === focus);
+  const line = ([a, b]) => {
+    const p = pos.get(a), q = pos.get(b);
+    if (!p || !q) return '';
+    const [l, r] = p.x < q.x ? [p, q] : [q, p];
+    return `<line class="${hot(a, b) ? 'hot' : ''}" x1="${l.x + NODE_W}" y1="${l.y + 8}" x2="${r.x}" y2="${r.y + 8}"/>`;
+  };
+  const box = (n) => {
+    const p = pos.get(n.id);
+    const text = n.label.length > 38 ? `${n.label.slice(0, 37)}…` : n.label;
+    return `<a href="#/el/${n.href}" class="${n.id === focus ? 'focus' : ''}" data-kind="${n.kind}" data-uid="${esc(n.id)}"><rect x="${p.x}" y="${p.y - 6}" width="${NODE_W}" height="18" rx="3"/><text x="${p.x + 6}" y="${p.y + 7}">${esc(text)}</text><title>${esc(n.label)}</title></a>`;
+  };
+  const heads = KINDS.map((k, i) => `<text class="colh" x="${10 + i * COL_W}" y="16">${LABELS.kinds[k]} (${cols[i].length})</text>`).join('');
+  return `<svg class="graph" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${edges.map(line).join('')}${heads}${nodes.map(box).join('')}</svg>`;
+}
