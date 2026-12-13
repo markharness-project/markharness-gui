@@ -1,4 +1,13 @@
+# 依存
 node_modules/
+
+# テストの出力
 test-results/
 playwright-report/
+
+# Tauri のビルド出力
+src-tauri/target/
+src-tauri/gen/
+
+# 作業記録（コミットしない）
 .audit/
