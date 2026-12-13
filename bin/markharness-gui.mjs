@@ -13,8 +13,11 @@ if (!existsSync(join(project, '.markharness'))) fail(`${project} に .markharnes
 const port = Number(values.port);
 if (!Number.isInteger(port) || port < 0 || port > 65535) fail(`--port が不正です: ${values.port}`);
 const bin = values.markharness ?? process.env.MARKHARNESS_BIN ?? 'markharness';
-const probe = spawnSync(bin, ['--version'], { windowsHide: true });
-if (probe.error) fail(`markharness を起動できません（${bin}: ${probe.error.code}）。PATH に置くか、--markharness <実行ファイル> か環境変数 MARKHARNESS_BIN で指定してください`);
+const probe = spawnSync(bin, ['--version'], { windowsHide: true, encoding: 'utf8', timeout: 10000 });
+if (probe.error || probe.status !== 0) {
+  const why = probe.error?.code ?? [`終了コード ${probe.status ?? probe.signal}`, probe.stderr.trim()].filter(Boolean).join(": ");
+  fail(`markharness を起動できません（${bin} --version: ${why}）。PATH に置くか、--markharness <実行ファイル> か環境変数 MARKHARNESS_BIN で指定してください`);
+}
 
 const app = createApp({ project, bin });
 const actual = await app.listen(port);
