@@ -47,12 +47,15 @@ document.addEventListener('click', async (ev) => {
   const b = ev.target.closest('[data-review]');
   if (!b) return;
   b.disabled = true;
+  b.textContent = '記録しています…';
+  $('main').insertAdjacentHTML('afterbegin', `<p class="loading">${LABELS.review}を記録し、状態を読み直しています（数秒かかります）。</p>`);
   const r = await call('/api/review', { uid: b.dataset.review, revision: snap.revision });
   if (r.status === 200) {
     snap = r.json.snapshot;
     flash = (r.json.exitCode === 0 ? okBox : errBox)(`${LABELS.review}: 終了コード ${r.json.exitCode}\n${r.json.stdout}${r.json.stderr}`);
   } else flash = errBox(`${LABELS.review}を記録しませんでした (${r.status})\n${r.json.error}`);
   render();
+  window.scrollTo(0, 0);
 });
 
 document.addEventListener('change', (ev) => {
