@@ -49,11 +49,15 @@ document.addEventListener('click', async (ev) => {
   b.disabled = true;
   b.textContent = '記録しています…';
   $('main').insertAdjacentHTML('afterbegin', `<p class="loading">${LABELS.review}を記録し、状態を読み直しています（数秒かかります）。</p>`);
-  const r = await call('/api/review', { uid: b.dataset.review, revision: snap.revision });
-  if (r.status === 200) {
-    snap = r.json.snapshot;
-    flash = (r.json.exitCode === 0 ? okBox : errBox)(`${LABELS.review}: 終了コード ${r.json.exitCode}\n${r.json.stdout}${r.json.stderr}`);
-  } else flash = errBox(`${LABELS.review}を記録しませんでした (${r.status})\n${r.json.error}`);
+  try {
+    const r = await call('/api/review', { uid: b.dataset.review, revision: snap.revision });
+    if (r.status === 200) {
+      snap = r.json.snapshot;
+      flash = (r.json.exitCode === 0 ? okBox : errBox)(`${LABELS.review}: 終了コード ${r.json.exitCode}\n${r.json.stdout}${r.json.stderr}`);
+    } else flash = errBox(`${LABELS.review}を記録しませんでした (${r.status})\n${r.json.error}`);
+  } catch (e) {
+    flash = errBox(`${LABELS.review}の結果を受け取れませんでした。サーバーが止まっていないか確かめ、再読み込みしてください。\n${e.message}`);
+  }
   render();
   window.scrollTo(0, 0);
 });
