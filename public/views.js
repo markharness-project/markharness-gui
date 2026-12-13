@@ -112,9 +112,11 @@ export function detail(snap, uid) {
 
 export function graph(snap, focus) {
   const ix = index(snap);
-  const group = (kind) => `<optgroup label="${LABELS.kinds[kind]}">${[...ix.byUid.values()].filter((e) => e.kind === kind).map((e) => `<option value="${e.uid}"${e.uid === focus ? ' selected' : ''}>${esc(e.id)}</option>`).join('')}</optgroup>`;
+  const todoIn = (feature) => [feature.uid, ...snap.scenarios.filter((s) => s.feature === feature.uid).map((s) => s.uid)].filter((u) => reviewable(ix.marks(u))).length;
+  const suffix = (e) => (e.kind === 'feature' && todoIn(e) ? `（${LABELS.attention} ${todoIn(e)}）` : '');
+  const group = (kind) => `<optgroup label="${LABELS.kinds[kind]}">${[...ix.byUid.values()].filter((e) => e.kind === kind).map((e) => `<option value="${e.uid}"${e.uid === focus ? ' selected' : ''}>${esc(e.id)}${suffix(e)}</option>`).join('')}</optgroup>`;
   return `<h1>関係グラフ</h1><p>焦点 <select id="focus"><option value="">（全体）</option>${['requirement', 'feature', 'scenario'].map(group).join('')}</select>
-    <span class="note">要素を選ぶと、その近傍だけを描きます。</span></p><div class="scroll">${graphSvg(snap, focus || null)}</div>`;
+    <span class="note">要素を選ぶと、その近傍だけを描きます。点線の枠と右端の札が${LABELS.attention}の要素です。押すと詳細を開き、そこで${LABELS.review}ことができます。</span></p><div class="scroll">${graphSvg(snap, focus || null)}</div>`;
 }
 
 const sdNode = (n, ix, midToReq) => {

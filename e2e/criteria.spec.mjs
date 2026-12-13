@@ -38,7 +38,10 @@ test('完了条件 1〜5 をブラウザで通す', async ({ page }) => {
 
     await test.step('3. グラフ', async () => {
       await page.goto(`${base}/#/graph`);
-      await page.locator('#focus').selectOption({ label: 'feature-review' });
+      const option = (await page.locator('#focus option').allTextContents()).find((o) => o.startsWith('feature-review'));
+      const todo = Number(/確認待ち (\d+)/.exec(option)[1]);
+      await page.locator('#focus').selectOption({ label: option });
+      await expect(page.locator('svg.graph a[data-todo]')).toHaveCount(todo);
       for (const k of ['requirement', 'feature', 'scenario', 'binding']) await expect(page.locator(`svg.graph a[data-kind=${k}]`).first()).toBeVisible();
       await page.screenshot({ path: join(EVIDENCE, '3-graph.png') });
     });

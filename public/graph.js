@@ -1,4 +1,4 @@
-import { LABELS } from './labels.js';
+import { LABELS, MARKS } from './labels.js';
 import { esc } from './html.js';
 
 const KINDS = ['requirement', 'feature', 'scenario', 'binding'];
@@ -13,6 +13,9 @@ function featuresAround(snap, focus) {
   return feats.filter((f) => f.satisfies.includes(focus)).map((f) => f.uid);
 }
 
+const todoOf = (snap, uid) =>
+  (snap.status.elements?.[uid]?.marks ?? []).filter((m) => MARKS[m.name]?.reviewable).map((m) => MARKS[m.name].label).join('・');
+
 export function buildGraph(snap, focus) {
   const feats = snap.features, scns = snap.scenarios;
   const featureUids = featuresAround(snap, focus);
@@ -24,8 +27,8 @@ export function buildGraph(snap, focus) {
   const rs = snap.requirements.filter((r) => reqUids.has(r.uid));
   const nodes = [
     ...rs.map((r) => ({ kind: 'requirement', id: r.uid, label: r.id, href: r.uid })),
-    ...fs.map((f) => ({ kind: 'feature', id: f.uid, label: f.id, href: f.uid })),
-    ...ss.map((s) => ({ kind: 'scenario', id: s.uid, label: s.id, href: s.uid })),
+    ...fs.map((f) => ({ kind: 'feature', id: f.uid, label: f.id, href: f.uid, todo: todoOf(snap, f.uid) })),
+    ...ss.map((s) => ({ kind: 'scenario', id: s.uid, label: s.id, href: s.uid, todo: todoOf(snap, s.uid) })),
     ...bs.map((b) => ({ kind: 'binding', id: `b:${b.case_uid}`, label: `${b.mode}: ${b.targets[0]?.path ?? '手動'}`, href: b.case_uid })),
   ];
   const edges = [
@@ -57,9 +60,13 @@ export function graphSvg(snap, focus) {
   };
   const box = (n) => {
     const p = pos.get(n.id);
-    const text = n.label.length > 38 ? `${n.label.slice(0, 37)}…` : n.label;
-    return `<a href="#/el/${n.href}" class="${n.id === focus ? 'focus' : ''}" data-kind="${n.kind}" data-uid="${esc(n.id)}"><rect x="${p.x}" y="${p.y - 6}" width="${NODE_W}" height="18" rx="3"/><text x="${p.x + 6}" y="${p.y + 7}">${esc(text)}</text><title>${esc(n.label)}</title></a>`;
+    const room = n.todo ? 38 - n.todo.length * 2 - 1 : 38;
+    const text = n.label.length > room ? `${n.label.slice(0, room - 1)}…` : n.label;
+    const cls = [n.id === focus && 'focus', n.todo && 'todo'].filter(Boolean).join(' ');
+    const mark = n.todo ? `<text class="mark" x="${p.x + NODE_W - 6}" y="${p.y + 7}" text-anchor="end">${esc(n.todo)}</text>` : '';
+    return `<a href="#/el/${n.href}" class="${cls}" data-kind="${n.kind}" data-uid="${esc(n.id)}"${n.todo ? ` data-todo="${esc(n.todo)}"` : ''}><rect x="${p.x}" y="${p.y - 6}" width="${NODE_W}" height="18" rx="3"/><text x="${p.x + 6}" y="${p.y + 7}">${esc(text)}</text>${mark}<title>${esc(n.todo ? `${n.label}（${n.todo}）` : n.label)}</title></a>`;
   };
-  const heads = KINDS.map((k, i) => `<text class="colh" x="${10 + i * COL_W}" y="16">${LABELS.kinds[k]} (${cols[i].length})</text>`).join('');
+  const todoCount = (col) => col.filter((n) => n.todo).length;
+  const heads = KINDS.map((k, i) => `<text class="colh" x="${10 + i * COL_W}" y="16">${LABELS.kinds[k]} (${cols[i].length}${todoCount(cols[i]) ? `、${LABELS.attention} ${todoCount(cols[i])}` : ''})</text>`).join('');
   return `<svg class="graph" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${edges.map(line).join('')}${heads}${nodes.map(box).join('')}</svg>`;
 }
