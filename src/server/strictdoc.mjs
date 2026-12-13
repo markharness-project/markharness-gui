@@ -18,7 +18,7 @@ export async function readStrictdoc(root) {
     const j = JSON.parse(await readFile(join(dir, 'json', 'index.json'), 'utf8'));
     return { documents: j.DOCUMENTS.map((d) => ({ title: d.TITLE, nodes: (d.NODES ?? []).map(node) })) };
   } catch (e) {
-    return { error: String(e.message) };
+    return { error: e.message };
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
@@ -27,6 +27,6 @@ export async function readStrictdoc(root) {
 export function statementsByMid(sd) {
   const map = new Map();
   const walk = (n) => { if (n.type === 'requirement') map.set(n.mid, n.statement); else n.nodes?.forEach(walk); };
-  sd.documents?.forEach((d) => d.nodes.forEach(walk));
+  sd.documents.forEach((d) => d.nodes.forEach(walk));
   return map;
 }

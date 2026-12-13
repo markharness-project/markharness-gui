@@ -45,7 +45,7 @@ export function run(cmd, args, cwd) {
     p.stderr.setEncoding('utf8');
     p.stdout.on('data', (d) => (stdout += d));
     p.stderr.on('data', (d) => (stderr += d));
-    p.on('error', (e) => resolve({ exitCode: -1, stdout, stderr: String(e.message) }));
+    p.on('error', (e) => resolve({ exitCode: -1, stdout, stderr: e.message }));
     p.on('close', (code) => resolve({ exitCode: code, stdout, stderr }));
   });
 }
