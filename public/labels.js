@@ -1,5 +1,3 @@
-// 画面の用語・札の名前・確認できるかどうかを置く、唯一の表。
-// 「承認」に変えるなら TERM の1行だけ書き換える。
 export const TERM = '確認';
 
 export const LABELS = {
@@ -10,7 +8,6 @@ export const LABELS = {
   kinds: { requirement: '要求', feature: '機能', scenario: 'Scenario', binding: 'Binding' },
 };
 
-// reviewable: この札があれば markharness review を呼べる
 export const MARKS = {
   unreviewed: { label: `未${TERM}`, reviewable: true },
   suspect: { label: `要再${TERM}`, reviewable: true },

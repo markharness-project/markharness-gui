@@ -1,4 +1,4 @@
-// markharness status の出力のパース（純粋関数）と実行。行の形は markharness/src/cli.rs の print_report。
+// 行の形は markharness/src/cli.rs の print_report。
 import { spawn } from 'node:child_process';
 
 const MARKS = ['unreviewed', 'suspect', 'dangling', 'unguaranteed', 'binding_stale'];
@@ -16,7 +16,6 @@ function addMarks(entry, marks) {
   for (const m of marks) if (!entry.marks.some((e) => e.name === m.name && e.detail === m.detail)) entry.marks.push(m);
 }
 
-// featureUidById: UID が行に無い機能を、表示IDから引く
 export function parseStatus(raw, featureUidById = new Map()) {
   const report = { requirements: {}, elements: {}, missingRequirements: [], summary: null, raw };
   const touch = (uid, kind, marks) => {

@@ -1,20 +1,21 @@
-// 4列の SVG。焦点の要素の近傍だけを描く。
 import { LABELS } from './labels.js';
 import { esc } from './html.js';
 
 const KINDS = ['requirement', 'feature', 'scenario', 'binding'];
 const COL_W = 320, NODE_W = 280, ROW_H = 22;
 
-// 焦点が要求・機能・Scenario・Binding のどれでも、近傍は「関係する機能とその周り」にそろえる。
+function featuresAround(snap, focus) {
+  const feats = snap.features;
+  if (!focus) return feats.map((f) => f.uid);
+  if (feats.some((f) => f.uid === focus)) return [focus];
+  const s = snap.scenarios.find((x) => x.uid === focus);
+  if (s) return [s.feature];
+  return feats.filter((f) => f.satisfies.includes(focus)).map((f) => f.uid);
+}
+
 export function buildGraph(snap, focus) {
   const feats = snap.features, scns = snap.scenarios;
-  let featureUids = feats.map((f) => f.uid);
-  if (focus) {
-    const s = scns.find((x) => x.uid === focus);
-    featureUids = feats.some((f) => f.uid === focus) ? [focus]
-      : s ? [s.feature]
-      : feats.filter((f) => f.satisfies.includes(focus)).map((f) => f.uid);
-  }
+  const featureUids = featuresAround(snap, focus);
   const fs = feats.filter((f) => featureUids.includes(f.uid));
   const ss = scns.filter((s) => featureUids.includes(s.feature));
   const bs = snap.bindings.filter((b) => ss.some((s) => s.uid === b.case_uid));

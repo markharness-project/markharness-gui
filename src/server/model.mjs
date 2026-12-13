@@ -1,4 +1,4 @@
-// .markharness/ の YAML を要素にする。形は markharness/src/model.rs に合わせる。判定はしない。
+// 形は markharness/src/model.rs に合わせる。
 import { parse } from 'yaml';
 
 export function parseRequirement(text) {

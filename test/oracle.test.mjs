@@ -2,7 +2,7 @@ import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { cloneRepo, cleanup, cli, oracle, uidsWith, diff, BIN } from './helpers.mjs';
+import { cloneRepo, cleanup, cli, bulkReviewTargets, uidsWith, diff, BIN } from './helpers.mjs';
 import { buildSnapshot } from '../src/server/snapshot.mjs';
 
 after(cleanup);
@@ -12,15 +12,13 @@ test('完了条件4: GUI の unreviewed / suspect の UID 集合が、CLI の一
   const snap = await buildSnapshot({ project: a, bin: BIN });
   assert.ok(!snap.status.error, snap.status.error);
   for (const [name, flag] of [['unreviewed', '--all-unreviewed'], ['suspect', '--all-suspect']]) {
-    const gui = uidsWith(snap, name), want = oracle(flag);
+    const gui = uidsWith(snap, name), want = bulkReviewTargets(flag);
     assert.ok(want.size > 0, `${name} のオラクルが空`);
     assert.deepEqual(diff(gui, want), { onlyGui: [], onlyOracle: [] }, `${name} の差`);
   }
 });
 
-// 確認済みにしてから、機能の description、Scenario の results、要求の STATEMENT を変える。
-// unreviewed と suspect が少数ずつ混ざる状態で、clone したままでは出ない判定を試す。
-function mixedState(dir) {
+function reviewAllThenEditOneOfEach(dir) {
   cli(dir, 'review', '--all-unreviewed', '--by', 'prep');
   cli(dir, 'review', '--all-suspect', '--by', 'prep');
   const edit = (rel, fn) => writeFileSync(join(dir, rel), fn(readFileSync(join(dir, rel), 'utf8')));
@@ -33,11 +31,11 @@ function mixedState(dir) {
 }
 
 test('完了条件4: 確認と変更が混ざった状態でも、UID 集合が CLI の一括 review の対象と一致する', async () => {
-  const a = cloneRepo(mixedState);
+  const a = cloneRepo(reviewAllThenEditOneOfEach);
   const snap = await buildSnapshot({ project: a, bin: BIN });
   assert.ok(!snap.status.error, snap.status.error);
   for (const [name, flag] of [['unreviewed', '--all-unreviewed'], ['suspect', '--all-suspect']]) {
-    const gui = uidsWith(snap, name), want = oracle(flag, mixedState);
+    const gui = uidsWith(snap, name), want = bulkReviewTargets(flag, reviewAllThenEditOneOfEach);
     assert.ok(want.size > 0 && want.size < 20, `${name} のオラクルが想定外の大きさ: ${want.size}`);
     assert.deepEqual(diff(gui, want), { onlyGui: [], onlyOracle: [] }, `${name} の差`);
   }

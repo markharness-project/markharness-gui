@@ -1,4 +1,3 @@
-// strictdoc export の JSON を OS の一時ディレクトリに書いて読み、消す。対象プロジェクトには書かない。
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';

@@ -1,4 +1,3 @@
-// project / status / strictdoc を並列に呼んで Snapshot を組む。
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { readProject, revisionOf } from './project.mjs';

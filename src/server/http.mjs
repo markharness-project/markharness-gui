@@ -1,4 +1,3 @@
-// 経路、Host 検査、静的ファイル。
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
@@ -12,9 +11,9 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; ch
 
 export function createApp({ project, bin }) {
   let snapshot = null;
-  let queue = Promise.resolve(); // 組み直しと review は1つずつ
-  const serial = (fn) => (queue = queue.then(fn, fn));
-  const reload = () => serial(async () => (snapshot = await buildSnapshot({ project, bin })));
+  let queue = Promise.resolve();
+  const oneAtATime = (fn) => (queue = queue.then(fn, fn));
+  const reload = () => oneAtATime(async () => (snapshot = await buildSnapshot({ project, bin })));
   const server = createServer();
 
   const send = (res, code, body, type = 'application/json; charset=utf-8') => {
@@ -35,7 +34,7 @@ export function createApp({ project, bin }) {
           let body;
           try { body = JSON.parse(await readBody(req)); } catch { return send(res, 400, { error: 'bad json' }); }
           if (!/^[0-9A-Z]{26}$/.test(body.uid ?? '')) return send(res, 400, { error: 'bad uid' });
-          return send(res, ...(await serial(async () => {
+          return send(res, ...(await oneAtATime(async () => {
             if (revisionOf(project) !== body.revision) return [409, { error: '表示後にファイルが変わりました。再読み込みしてください。' }];
             const r = await run(bin, ['review', body.uid], project);
             snapshot = await buildSnapshot({ project, bin });
