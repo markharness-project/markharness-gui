@@ -80,6 +80,7 @@ document.addEventListener('click', async (ev) => {
   const { focus, sel } = route();
   if (ev.target.closest('[data-close]')) { location.hash = graphHash(focus, ''); return; }
   if (ev.target.closest('[data-focus-sel]')) { location.hash = graphHash(sel, sel); return; }
+  if (ev.target.closest('[data-unfocus]')) { location.hash = graphHash('', sel); return; }
   const a = ev.target.closest('.two a[href^="#/el/"]');
   if (a) {
     ev.preventDefault();

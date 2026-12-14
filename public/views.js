@@ -127,7 +127,7 @@ export function graph(snap, focus, sel) {
   const todoIn = (feature) => [feature.uid, ...snap.scenarios.filter((s) => s.feature === feature.uid).map((s) => s.uid)].filter((u) => reviewable(ix.marks(u))).length;
   const suffix = (e) => (e.kind === 'feature' && todoIn(e) ? `（${LABELS.attention} ${todoIn(e)}）` : '');
   const group = (kind) => `<optgroup label="${LABELS.kinds[kind]}">${[...ix.byUid.values()].filter((e) => e.kind === kind).map((e) => `<option value="${e.uid}"${e.uid === focus ? ' selected' : ''}>${esc(e.id)}${suffix(e)}</option>`).join('')}</optgroup>`;
-  return `<h1>関係グラフ</h1><p>焦点 <select id="focus"><option value="">（全体）</option>${['requirement', 'feature', 'scenario'].map(group).join('')}</select>
+  return `<h1>関係グラフ</h1><p>焦点 <select id="focus"><option value="">（全体）</option>${['requirement', 'feature', 'scenario'].map(group).join('')}</select>${focus ? ' <button data-unfocus>近傍を解除</button>' : ''}
     <span class="note">要素を選ぶと、その近傍だけを描きます。点線の枠と右端の札が${LABELS.attention}の要素です。押すと右に詳細を開き、そこで${LABELS.review}ことができます。開いている間は、その要素から上流（要求）と下流（Binding）へつながる要素を青で示し、つながらない要素を薄くします。</span></p>
     <div class="two${sel ? ' open' : ''}"><div class="gpane" data-testid="graph-pane">${graphSvg(snap, focus || null, sel)}</div>${sel ? panel(snap, sel, focus) : ''}</div>`;
 }

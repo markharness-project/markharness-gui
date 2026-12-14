@@ -170,6 +170,14 @@ test('完了条件 1〜6 をブラウザで通す', async ({ page }) => {
       await expect(page.locator(`svg.graph a[data-uid="${B}"]`)).toHaveAttribute('aria-current', 'true');
       await expect(title).toContainText(bName);
       await expect(page.getByRole('button', { name: 'この要素の近傍を表示' })).toHaveCount(0);
+
+      await page.getByRole('button', { name: '近傍を解除' }).click();
+      await expect(page.locator('#focus')).toHaveValue('');
+      await expect(page.locator('svg.graph a.focus')).toHaveCount(0);
+      await expect(page.locator('svg.graph a[data-kind=feature]')).toHaveCount(await page.locator('#focus optgroup[label="機能"] option').count());
+      await expect(page.locator(`svg.graph a[data-uid="${B}"]`)).toHaveAttribute('aria-current', 'true');
+      await expect(title).toContainText(bName);
+      await expect(page.getByRole('button', { name: '近傍を解除' })).toHaveCount(0);
     });
   } finally {
     await app.close();
