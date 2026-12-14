@@ -3,7 +3,9 @@ import { esc } from './html.js';
 import { recording } from './recording.js';
 
 const KINDS = ['requirement', 'feature', 'scenario', 'binding'];
-const COL_W = 320, NODE_W = 280, ROW_H = 22;
+const NODE_W = { requirement: 140, feature: 190, scenario: 280, binding: 190 };
+const GAP = 14, ROW_H = 22, CHAR_W = 280 / 38;
+const COL_X = KINDS.map((_, i) => 6 + KINDS.slice(0, i).reduce((x, k) => x + NODE_W[k] + GAP, 0));
 
 function featuresAround(snap, focus) {
   const feats = snap.features;
@@ -41,7 +43,7 @@ export function buildGraph(snap, focus) {
   return { nodes, edges };
 }
 
-export function graphSvg(snap, focus) {
+export function graphSvg(snap, focus, sel) {
   const { nodes, edges } = buildGraph(snap, focus);
   const pos = new Map();
   const cols = KINDS.map((k) => nodes.filter((n) => n.kind === k));
@@ -49,26 +51,28 @@ export function graphSvg(snap, focus) {
   const rank = (n) => pos.get(parentOf.get(n.id))?.y ?? 0;
   cols.forEach((col, ci) => {
     if (ci >= 2) col.sort((a, b) => rank(a) - rank(b));
-    col.forEach((n, ri) => pos.set(n.id, { x: 10 + ci * COL_W, y: 34 + ri * ROW_H }));
+    col.forEach((n, ri) => pos.set(n.id, { x: COL_X[ci], y: 34 + ri * ROW_H, w: NODE_W[n.kind] }));
   });
   const rows = Math.max(1, ...cols.map((c) => c.length));
-  const W = KINDS.length * COL_W, H = 44 + rows * ROW_H;
+  const W = COL_X.at(-1) + NODE_W.binding + 6, H = 44 + rows * ROW_H;
   const hot = (a, b) => focus && (a === focus || b === focus);
   const line = ([a, b]) => {
     const p = pos.get(a), q = pos.get(b);
     if (!p || !q) return '';
     const [l, r] = p.x < q.x ? [p, q] : [q, p];
-    return `<line class="${hot(a, b) ? 'hot' : ''}" x1="${l.x + NODE_W}" y1="${l.y + 8}" x2="${r.x}" y2="${r.y + 8}"/>`;
+    return `<line class="${hot(a, b) ? 'hot' : ''}" x1="${l.x + l.w}" y1="${l.y + 8}" x2="${r.x}" y2="${r.y + 8}"/>`;
   };
   const box = (n) => {
     const p = pos.get(n.id);
-    const room = n.todo ? 38 - n.todo.length * 2 - 1 : 38;
+    const fits = Math.floor(p.w / CHAR_W);
+    const room = n.todo ? fits - n.todo.length * 2 - 1 : fits;
     const text = n.label.length > room ? `${n.label.slice(0, room - 1)}…` : n.label;
-    const cls = [n.id === focus && 'focus', n.todo && 'todo'].filter(Boolean).join(' ');
-    const mark = n.todo ? `<text class="mark" x="${p.x + NODE_W - 6}" y="${p.y + 7}" text-anchor="end">${esc(n.todo)}</text>` : '';
-    return `<a href="#/el/${n.href}" class="${cls}" data-kind="${n.kind}" data-uid="${esc(n.id)}"${n.todo ? ` data-todo="${esc(n.todo)}"` : ''}><rect x="${p.x}" y="${p.y - 6}" width="${NODE_W}" height="18" rx="3"/><text x="${p.x + 6}" y="${p.y + 7}">${esc(text)}</text>${mark}<title>${esc(n.todo ? `${n.label}（${n.todo}）` : n.label)}</title></a>`;
+    const selected = sel && n.href === sel && n.kind !== 'binding';
+    const cls = [n.id === focus && 'focus', n.todo && 'todo', selected && 'sel'].filter(Boolean).join(' ');
+    const mark = n.todo ? `<text class="mark" x="${p.x + p.w - 6}" y="${p.y + 7}" text-anchor="end">${esc(n.todo)}</text>` : '';
+    return `<a href="#/el/${n.href}" class="${cls}" data-kind="${n.kind}" data-uid="${esc(n.id)}"${selected ? ' aria-current="true"' : ''}${n.todo ? ` data-todo="${esc(n.todo)}"` : ''}><rect x="${p.x}" y="${p.y - 6}" width="${p.w}" height="18" rx="3"/><text x="${p.x + 6}" y="${p.y + 7}">${esc(text)}</text>${mark}<title>${esc(n.todo ? `${n.label}（${n.todo}）` : n.label)}</title></a>`;
   };
   const todoCount = (col) => col.filter((n) => n.todo).length;
-  const heads = KINDS.map((k, i) => `<text class="colh" x="${10 + i * COL_W}" y="16">${LABELS.kinds[k]} (${cols[i].length}${todoCount(cols[i]) ? `、${LABELS.attention} ${todoCount(cols[i])}` : ''})</text>`).join('');
+  const heads = KINDS.map((k, i) => `<text class="colh" x="${COL_X[i]}" y="16">${LABELS.kinds[k]} (${cols[i].length}${todoCount(cols[i]) ? `、${LABELS.attention} ${todoCount(cols[i])}` : ''})</text>`).join('');
   return `<svg class="graph" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${edges.map(line).join('')}${heads}${nodes.map(box).join('')}</svg>`;
 }

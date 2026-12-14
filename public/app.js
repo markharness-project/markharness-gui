@@ -1,11 +1,13 @@
 import { LABELS } from './labels.js';
 import { topbar, knowledge, attention, detail, graph, strictdoc } from './views.js';
 import { recording } from './recording.js';
+import { buildGraph } from './graph.js';
 
 const $ = (id) => document.getElementById(id);
 let snap = null;
 let flash = '';
 let lastRecorded = '';
+let shown = { focus: null, sel: null };
 
 const ROUTES = [['#/', '知識'], ['#/attention', LABELS.attention], ['#/graph', '関係グラフ'], ['#/strictdoc', 'StrictDoc']];
 
@@ -14,18 +16,45 @@ async function call(path, body) {
   return { status: res.status, json: await res.json() };
 }
 
-function render() {
+const route = () => {
   const [path, query = ''] = (location.hash || '#/').split('?');
+  const q = new URLSearchParams(query);
+  return { path, focus: q.get('focus') ?? '', sel: q.get('sel') ?? '' };
+};
+const graphHash = (focus, sel) => `#/graph${focus || sel ? `?${new URLSearchParams(Object.entries({ focus, sel }).filter(([, v]) => v))}` : ''}`;
+const nodeIn = (root, uid) => root.querySelector(`svg.graph a[data-uid="${uid}"]`);
+
+function fitPanes() {
+  const two = document.querySelector('.two');
+  if (two) two.style.height = `${innerHeight - two.getBoundingClientRect().top - scrollY - 16}px`;
+}
+
+function render() {
+  const { path, focus, sel } = route();
   const progress = recording.size ? `${LABELS.recording} ${recording.size} 件` : lastRecorded;
   $('nav').innerHTML = ROUTES.map(([h, t]) => `<a href="${h}" class="${h === path ? 'on' : ''}">${t}</a>`).join('') + `<span class="note" data-testid="recording">${progress}</span>`;
   if (!snap) return;
   $('top').innerHTML = topbar(snap);
-  const focus = new URLSearchParams(query).get('focus') ?? '';
   const el = /^#\/el\/(.+)$/.exec(path);
-  const view = el ? detail(snap, el[1]) : path === '#/attention' ? attention(snap) : path === '#/graph' ? graph(snap, focus) : path === '#/strictdoc' ? strictdoc(snap) : knowledge(snap);
+  const onGraph = path === '#/graph';
+  const view = el ? detail(snap, el[1]) : path === '#/attention' ? attention(snap) : onGraph ? graph(snap, focus, sel) : path === '#/strictdoc' ? strictdoc(snap) : knowledge(snap);
   const open = [...$('main').querySelectorAll('details[open]')].map((d) => d.dataset.uid ?? d.dataset.doc);
+  const pane = $('main').querySelector('.gpane'), body = $('main').querySelector('.pbody');
+  const was = { left: pane?.scrollLeft ?? 0, top: pane?.scrollTop ?? 0, body: body?.scrollTop ?? 0, inPanel: !!document.activeElement?.closest('.panel') };
   $('main').innerHTML = `${flash}${view}`;
   for (const d of $('main').querySelectorAll('details')) if (open.includes(d.dataset.uid ?? d.dataset.doc)) d.open = true;
+  const prev = shown;
+  shown = onGraph ? { focus, sel: sel || null } : { focus: null, sel: null };
+  if (onGraph) {
+    fitPanes();
+    const p = $('main').querySelector('.gpane'), b = $('main').querySelector('.pbody');
+    if (pane && prev.focus === focus) { p.scrollLeft = was.left; p.scrollTop = was.top; }
+    if (b && shown.sel === prev.sel) b.scrollTop = was.body;
+    const target = !shown.sel ? prev.sel && nodeIn(p, prev.sel)
+      : !prev.sel || (shown.sel === prev.sel && was.inPanel) ? $('panel-title')
+      : nodeIn(p, shown.sel);
+    target?.focus({ preventScroll: true });
+  }
   $('main').dataset.ready = 'true';
 }
 
@@ -48,6 +77,16 @@ async function load(reload) {
 
 document.addEventListener('click', async (ev) => {
   if (ev.target.closest('[data-reload]')) { flash = ''; return load(true); }
+  const { focus, sel } = route();
+  if (ev.target.closest('[data-close]')) { location.hash = graphHash(focus, ''); return; }
+  const a = ev.target.closest('.two a[href^="#/el/"]');
+  if (a) {
+    ev.preventDefault();
+    const uid = a.getAttribute('href').slice('#/el/'.length);
+    const drawn = buildGraph(snap, focus || null).nodes.some((n) => n.href === uid);
+    if (uid !== sel) location.hash = graphHash(drawn ? focus : uid, uid);
+    return;
+  }
   const b = ev.target.closest('[data-review]');
   if (!b) return;
   const uid = b.dataset.review;
@@ -72,8 +111,15 @@ document.addEventListener('click', async (ev) => {
 });
 
 document.addEventListener('change', (ev) => {
-  if (ev.target.id === 'focus') location.hash = `#/graph${ev.target.value ? `?focus=${ev.target.value}` : ''}`;
+  if (ev.target.id === 'focus') location.hash = graphHash(ev.target.value, '');
 });
+
+document.addEventListener('keydown', (ev) => {
+  const { path, focus, sel } = route();
+  if (ev.key === 'Escape' && path === '#/graph' && sel) location.hash = graphHash(focus, '');
+});
+
+window.addEventListener('resize', fitPanes);
 
 window.addEventListener('hashchange', () => { flash = ''; render(); });
 render();

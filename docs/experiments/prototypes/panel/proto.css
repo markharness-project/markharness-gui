@@ -1,0 +1,23 @@
+.two { display: grid; grid-template-columns: 65fr 35fr; gap: 16px; }
+.two:not(.open) { grid-template-columns: 1fr; }
+.two:not(.open) .panel { display: none; }
+.gpane { overflow: auto; border: 1px solid var(--line); }
+.panel { display: flex; flex-direction: column; min-height: 0; border: 1px solid var(--line); }
+.ph { display: flex; gap: 8px; align-items: start; padding: 8px 12px; border-bottom: 1px solid var(--line); background: var(--panel); }
+.ph h1 { margin: 0; font-size: 16px; } .ph button { margin-left: auto; }
+.pbody { padding: 0 12px 12px; overflow: auto; min-height: 0; }
+svg.graph .sel rect { stroke-width: 3; fill: var(--bg); }
+
+/* 1. 幅の収め方 */
+[data-fit=scale] svg.graph { width: 100%; height: auto; max-width: none; }
+[data-fit=scroll] svg.graph { max-width: none; }
+[data-fit=narrow] svg.graph { max-width: none; }
+
+/* 3. ページの組み方 */
+[data-layout=fixed] body { overflow: hidden; }
+[data-layout=fixed] .two { height: var(--fill); }
+[data-layout=fixed] .gpane, [data-layout=fixed] .panel { height: 100%; }
+[data-layout=sticky] .two { align-items: start; }
+[data-layout=sticky] .gpane { position: sticky; top: var(--nav); max-height: calc(100vh - var(--nav) - 16px); }
+[data-layout=sticky] .ph { position: sticky; top: var(--nav); }
+[data-layout=sticky] .pbody { overflow: visible; }

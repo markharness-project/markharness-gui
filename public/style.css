@@ -44,3 +44,20 @@ select { font: inherit; max-width: 100%; }
 svg.graph .todo rect { stroke-dasharray: 5 3; stroke-width: 2; }
 svg.graph .todo.focus rect { stroke-width: 3; }
 svg.graph text.mark { font-weight: bold; font-family: inherit; }
+.two { display: grid; grid-template-columns: 65fr 35fr; gap: 16px; min-height: 240px; }
+.two:not(.open) { grid-template-columns: 1fr; }
+.gpane { overflow: auto; min-width: 0; border: 1px solid var(--line); }
+.gpane svg.graph { border: 0; max-width: none; }
+.panel { display: flex; flex-direction: column; min-height: 0; min-width: 0; border: 1px solid var(--line); }
+.ph { display: flex; gap: 8px; align-items: start; padding: 8px 12px; border-bottom: 1px solid var(--line); background: var(--panel); }
+.ph h2 { margin: 0; font-size: 16px; overflow-wrap: anywhere; }
+.ph button { margin-left: auto; flex: none; }
+.pbody { padding: 0 12px 12px; overflow: auto; min-height: 0; }
+svg.graph .sel rect { fill: var(--fg); stroke-width: 3; }
+svg.graph .sel text { fill: var(--bg); }
+@media (max-width: 899px) {
+  .two, .two:not(.open) { grid-template-columns: 1fr; height: auto !important; }
+  .gpane { max-height: 60vh; }
+  .pbody { max-height: 60vh; }
+}
+.pbody .uid, .pbody pre { overflow-wrap: anywhere; }

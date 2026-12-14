@@ -84,12 +84,11 @@ export function attention(snap) {
 const stepText = (s) => (typeof s === 'string' ? s : `手順 ${s.use}`);
 const list = (xs, f = esc) => (xs.length ? `<ol>${xs.map((x) => `<li><pre class="text">${f(x)}</pre></li>`).join('')}</ol>` : '<p class="note">なし</p>');
 
-export function detail(snap, uid) {
+function describe(snap, uid) {
   const ix = index(snap);
   const el = ix.byUid.get(uid);
-  if (!el) return `<h1>見つかりません</h1><p class="uid">${esc(uid)}</p>`;
+  if (!el) return { title: '見つかりません', uid: esc(uid), body: '' };
   const marks = ix.marks(uid);
-  const head = `<h1>${LABELS.kinds[el.kind]} ${esc(el.id)}</h1><div class="uid">${uid}</div>`;
   const markList = marks.length ? `<ul>${marks.map((m) => `<li>${tag(m)} ${esc(m.detail ?? '')}</li>`).join('')}</ul>` : '';
   const act = reviewable(marks) ? `<p>${button(uid, marks)} <span class="note">${LABELS.reviewNote}</span></p>` : '';
   let body = '';
@@ -110,16 +109,27 @@ export function detail(snap, uid) {
       <h2>Binding</h2>${b ? `<p>${esc(b.mode)}</p>${b.targets.map((t) => `<div class="uid">${esc(t.path)} # ${esc(t.keyword)}</div>`).join('')}` : '<p class="note">なし</p>'}
       ${el.reviewed ? `<h2>記録された${LABELS.review.replace('する', '')}</h2><p class="note">${esc(el.reviewed.by)}</p>` : ''}`;
   }
-  return `${head}${errors(snap)}<h2>状態</h2>${markList || '<p class="note">札なし</p>'}${act}${body}<h2>近傍のグラフ</h2><div class="scroll">${graphSvg(snap, uid)}</div>`;
+  return { title: `${LABELS.kinds[el.kind]} ${esc(el.id)}`, uid, body: `${errors(snap)}<h2>状態</h2>${markList || '<p class="note">札なし</p>'}${act}${body}` };
 }
 
-export function graph(snap, focus) {
+export function detail(snap, uid) {
+  const d = describe(snap, uid);
+  return `<h1>${d.title}</h1><div class="uid">${d.uid}</div>${d.body}${d.body && `<h2>近傍のグラフ</h2><div class="scroll">${graphSvg(snap, uid)}</div>`}`;
+}
+
+const panel = (snap, sel) => {
+  const d = describe(snap, sel);
+  return `<aside class="panel" aria-labelledby="panel-title"><header class="ph"><div><h2 id="panel-title" tabindex="-1" data-testid="panel-title">${d.title}</h2><div class="uid">${d.uid}</div></div><button data-close aria-label="詳細を閉じる">閉じる</button></header><div class="pbody" data-testid="panel-body">${d.body}</div></aside>`;
+};
+
+export function graph(snap, focus, sel) {
   const ix = index(snap);
   const todoIn = (feature) => [feature.uid, ...snap.scenarios.filter((s) => s.feature === feature.uid).map((s) => s.uid)].filter((u) => reviewable(ix.marks(u))).length;
   const suffix = (e) => (e.kind === 'feature' && todoIn(e) ? `（${LABELS.attention} ${todoIn(e)}）` : '');
   const group = (kind) => `<optgroup label="${LABELS.kinds[kind]}">${[...ix.byUid.values()].filter((e) => e.kind === kind).map((e) => `<option value="${e.uid}"${e.uid === focus ? ' selected' : ''}>${esc(e.id)}${suffix(e)}</option>`).join('')}</optgroup>`;
   return `<h1>関係グラフ</h1><p>焦点 <select id="focus"><option value="">（全体）</option>${['requirement', 'feature', 'scenario'].map(group).join('')}</select>
-    <span class="note">要素を選ぶと、その近傍だけを描きます。点線の枠と右端の札が${LABELS.attention}の要素です。押すと詳細を開き、そこで${LABELS.review}ことができます。</span></p><div class="scroll">${graphSvg(snap, focus || null)}</div>`;
+    <span class="note">要素を選ぶと、その近傍だけを描きます。点線の枠と右端の札が${LABELS.attention}の要素です。押すと右に詳細を開き、そこで${LABELS.review}ことができます。</span></p>
+    <div class="two${sel ? ' open' : ''}"><div class="gpane" data-testid="graph-pane">${graphSvg(snap, focus || null, sel)}</div>${sel ? panel(snap, sel) : ''}</div>`;
 }
 
 const sdNode = (n, ix, midToReq) => {
