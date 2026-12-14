@@ -61,3 +61,7 @@ svg.graph .sel text { fill: var(--bg); }
   .pbody { max-height: 60vh; }
 }
 .pbody .uid, .pbody pre { overflow-wrap: anywhere; }
+svg.graph .rel rect { stroke: var(--accent); stroke-width: 2; fill: #e6edfb; }
+svg.graph line.rel { stroke: var(--accent); stroke-width: 2; }
+svg.graph .dim, svg.graph line.dim { opacity: .3; }
+.ph button + button { margin-left: 0; }

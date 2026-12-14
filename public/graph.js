@@ -43,8 +43,21 @@ export function buildGraph(snap, focus) {
   return { nodes, edges };
 }
 
+function lineage(edges, start) {
+  const walk = (from, to) => {
+    const seen = new Set([start]);
+    for (const stack = [start]; stack.length;) {
+      const x = stack.pop();
+      for (const e of edges) if (e[from] === x && !seen.has(e[to])) { seen.add(e[to]); stack.push(e[to]); }
+    }
+    return seen;
+  };
+  return new Set([...walk(0, 1), ...walk(1, 0)]);
+}
+
 export function graphSvg(snap, focus, sel) {
   const { nodes, edges } = buildGraph(snap, focus);
+  const related = sel && nodes.some((n) => n.id === sel) ? lineage(edges, sel) : null;
   const pos = new Map();
   const cols = KINDS.map((k) => nodes.filter((n) => n.kind === k));
   const parentOf = new Map(edges.map(([a, b]) => [a, b]));
@@ -60,7 +73,8 @@ export function graphSvg(snap, focus, sel) {
     const p = pos.get(a), q = pos.get(b);
     if (!p || !q) return '';
     const [l, r] = p.x < q.x ? [p, q] : [q, p];
-    return `<line class="${hot(a, b) ? 'hot' : ''}" x1="${l.x + l.w}" y1="${l.y + 8}" x2="${r.x}" y2="${r.y + 8}"/>`;
+    const cls = [hot(a, b) && 'hot', related && (related.has(a) && related.has(b) ? 'rel' : 'dim')].filter(Boolean).join(' ');
+    return `<line class="${cls}" x1="${l.x + l.w}" y1="${l.y + 8}" x2="${r.x}" y2="${r.y + 8}"/>`;
   };
   const box = (n) => {
     const p = pos.get(n.id);
@@ -68,7 +82,8 @@ export function graphSvg(snap, focus, sel) {
     const room = n.todo ? fits - n.todo.length * 2 - 1 : fits;
     const text = n.label.length > room ? `${n.label.slice(0, room - 1)}…` : n.label;
     const selected = sel && n.href === sel && n.kind !== 'binding';
-    const cls = [n.id === focus && 'focus', n.todo && 'todo', selected && 'sel'].filter(Boolean).join(' ');
+    const relation = related && !selected && (related.has(n.id) ? 'rel' : 'dim');
+    const cls = [n.id === focus && 'focus', n.todo && 'todo', selected && 'sel', relation].filter(Boolean).join(' ');
     const mark = n.todo ? `<text class="mark" x="${p.x + p.w - 6}" y="${p.y + 7}" text-anchor="end">${esc(n.todo)}</text>` : '';
     return `<a href="#/el/${n.href}" class="${cls}" data-kind="${n.kind}" data-uid="${esc(n.id)}"${selected ? ' aria-current="true"' : ''}${n.todo ? ` data-todo="${esc(n.todo)}"` : ''}><rect x="${p.x}" y="${p.y - 6}" width="${p.w}" height="18" rx="3"/><text x="${p.x + 6}" y="${p.y + 7}">${esc(text)}</text>${mark}<title>${esc(n.todo ? `${n.label}（${n.todo}）` : n.label)}</title></a>`;
   };

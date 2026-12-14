@@ -79,6 +79,7 @@ document.addEventListener('click', async (ev) => {
   if (ev.target.closest('[data-reload]')) { flash = ''; return load(true); }
   const { focus, sel } = route();
   if (ev.target.closest('[data-close]')) { location.hash = graphHash(focus, ''); return; }
+  if (ev.target.closest('[data-focus-sel]')) { location.hash = graphHash(sel, sel); return; }
   const a = ev.target.closest('.two a[href^="#/el/"]');
   if (a) {
     ev.preventDefault();

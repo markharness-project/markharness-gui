@@ -157,6 +157,19 @@ test('完了条件 1〜6 をブラウザで通す', async ({ page }) => {
       const afterReview = await where();
       const bodyEnd = await page.locator('.pbody').evaluate((b) => b.scrollHeight - b.clientHeight);
       expect(afterReview).toEqual({ ...beforeReview, body: Math.min(beforeReview.body, bodyEnd) });
+
+      const classOf = (uid) => page.locator(`svg.graph a[data-uid="${uid}"]`).getAttribute('class');
+      expect(await classOf(A)).toContain('rel');
+      expect(await classOf(`b:${B}`)).toContain('rel');
+      const sibling = await page.locator(`svg.graph a[data-kind=scenario]:not([data-uid="${B}"])`).first().getAttribute('data-uid');
+      expect(await classOf(sibling)).toContain('dim');
+      await page.screenshot({ path: join(EVIDENCE, '8-graph-related.png') });
+
+      await page.getByRole('button', { name: 'この要素の近傍を表示' }).click();
+      await expect(page.locator('svg.graph a.focus')).toHaveAttribute('data-uid', B);
+      await expect(page.locator(`svg.graph a[data-uid="${B}"]`)).toHaveAttribute('aria-current', 'true');
+      await expect(title).toContainText(bName);
+      await expect(page.getByRole('button', { name: 'この要素の近傍を表示' })).toHaveCount(0);
     });
   } finally {
     await app.close();
