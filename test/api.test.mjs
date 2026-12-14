@@ -1,6 +1,6 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { request } from 'node:http';
 import { parse } from 'yaml';
@@ -63,4 +63,29 @@ test('完了条件5: API で review すると、CLI の status と git diff に�
     assert.deepEqual(restA, restB);
     assert.notDeepEqual(ra, rb);
   }
+});
+
+test('続けて押した確認は、表示したときの revision のままでも記録され、待っている分はまとめて記録される', async () => {
+  const uids = [...uidsWith(snap, 'unreviewed')].filter((u) => snap.scenarios.some((s) => s.uid === u)).slice(-3);
+  const started = Date.now();
+  const replies = await Promise.all(uids.map((uid) => review(uid, snap.revision).then((r) => r.json().then((j) => ({ status: r.status, j })))));
+  const elapsed = Date.now() - started;
+  for (const { status, j } of replies) { assert.equal(status, 200, j.error); assert.equal(j.exitCode, 0, j.stderr); }
+  const batches = new Set(replies.map(({ j }) => j.uids.join(',')));
+  assert.ok(batches.size <= 2, `review の呼び出しが ${batches.size} 回`);
+  assert.deepEqual([...new Set(replies.flatMap(({ j }) => j.uids))].sort(), [...uids].sort());
+  const st = cli(dir, 'status').stdout;
+  for (const uid of uids) assert.ok(st.split('\n').filter((l) => l.includes(uid)).every((l) => !l.includes('unreviewed')), uid);
+  console.log(`3 件の確認: ${elapsed} ms、review の呼び出し ${batches.size} 回`);
+});
+
+test('外でファイルを編集した後の確認は 409 で、何も記録しない', async () => {
+  const current = await (await call('/api/snapshot')).json();
+  const scn = current.scenarios.find((s) => uidsWith(current, 'unreviewed').has(s.uid));
+  const path = join(dir, scn.path);
+  writeFileSync(path, readFileSync(path, 'utf8').replace('results:\n', 'results:\n- 外で足した期待結果\n'));
+  const before = readFileSync(path, 'utf8');
+  const r = await review(scn.uid, current.revision);
+  assert.equal(r.status, 409);
+  assert.equal(readFileSync(path, 'utf8'), before);
 });

@@ -4,14 +4,14 @@ import { readProject, revisionOf } from './project.mjs';
 import { readStatus } from './status.mjs';
 import { readStrictdoc, statementsByMid } from './strictdoc.mjs';
 
-export async function buildSnapshot({ project, bin }) {
+export async function buildSnapshot({ project, bin, strictdoc: reuse }) {
   const revision = revisionOf(project);
   const p = readProject(project);
   const featureUidById = new Map(p.features.map((f) => [f.id, f.uid]));
   const usesStrictdoc = p.requirements.some((r) => r.body.mid) || existsSync(join(project, 'strictdoc_config.py'));
   const [status, strictdoc] = await Promise.all([
     readStatus(bin, project, featureUidById),
-    usesStrictdoc ? readStrictdoc(project) : null,
+    reuse !== undefined ? reuse : usesStrictdoc ? readStrictdoc(project) : null,
   ]);
   if (strictdoc?.documents) {
     const byMid = statementsByMid(strictdoc);

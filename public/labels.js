@@ -3,6 +3,7 @@ export const TERM = '確認';
 export const LABELS = {
   title: 'markharness-gui',
   review: `${TERM}する`,
+  recording: '記録待ち',
   attention: `${TERM}待ち`,
   reviewNote: `${TERM}者名は渡しません。CLI が git の user.name を使って記録します。`,
   kinds: { requirement: '要求', feature: '機能', scenario: 'Scenario', binding: 'Binding' },

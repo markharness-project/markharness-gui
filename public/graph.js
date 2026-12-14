@@ -1,5 +1,6 @@
 import { LABELS, MARKS } from './labels.js';
 import { esc } from './html.js';
+import { recording } from './recording.js';
 
 const KINDS = ['requirement', 'feature', 'scenario', 'binding'];
 const COL_W = 320, NODE_W = 280, ROW_H = 22;
@@ -14,7 +15,8 @@ function featuresAround(snap, focus) {
 }
 
 const todoOf = (snap, uid) =>
-  (snap.status.elements?.[uid]?.marks ?? []).filter((m) => MARKS[m.name]?.reviewable).map((m) => MARKS[m.name].label).join('・');
+  recording.has(uid) ? LABELS.recording
+  : (snap.status.elements?.[uid]?.marks ?? []).filter((m) => MARKS[m.name]?.reviewable).map((m) => MARKS[m.name].label).join('・');
 
 export function buildGraph(snap, focus) {
   const feats = snap.features, scns = snap.scenarios;

@@ -61,7 +61,10 @@ test('完了条件 1〜5 をブラウザで通す', async ({ page }) => {
       const row = page.locator('[data-list=unreviewed] li').filter({ hasText: 'Scenario' }).first();
       const uid = await row.getAttribute('data-uid');
       await row.getByRole('button', { name: '確認する' }).click();
+      await expect(page.locator(`[data-recording="${uid}"]`)).toBeVisible({ timeout: 1000 });
+      await expect(page.getByTestId('recording')).toHaveText('記録待ち 1 件', { timeout: 1000 });
       await expect(page.locator(`[data-list=unreviewed] li[data-uid="${uid}"]`)).toHaveCount(0);
+      await expect(page.getByTestId('recording')).toHaveText('直近 1 件を記録しました');
       await expect(page.getByTestId('count-unreviewed')).toHaveText(String(unreviewed.size - 1));
       await page.screenshot({ path: join(EVIDENCE, '5-after-review.png') });
       const after = cli(dir, 'status').stdout;

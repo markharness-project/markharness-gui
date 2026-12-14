@@ -1,6 +1,7 @@
 import { LABELS, MARKS, REQUIREMENT_TAGS } from './labels.js';
 import { esc } from './html.js';
 import { graphSvg } from './graph.js';
+import { recording } from './recording.js';
 
 export function index(snap) {
   const byUid = new Map();
@@ -16,7 +17,9 @@ const tag = (m) => `<span class="tag" data-mark="${m.name}" title="${esc(m.detai
 const tags = (marks) => marks.map(tag).join('');
 const link = (uid, text) => `<a href="#/el/${uid}">${esc(text)}</a>`;
 const reviewable = (marks) => marks.some((m) => MARKS[m.name]?.reviewable);
-const button = (uid, marks) => (reviewable(marks) ? `<button data-review="${uid}">${LABELS.review}</button>` : '');
+const button = (uid, marks) =>
+  recording.has(uid) ? `<span class="tag" data-recording="${uid}">${LABELS.recording}</span>`
+  : reviewable(marks) ? `<button data-review="${uid}">${LABELS.review}</button>` : '';
 const nameOf = (e) => e.id;
 
 export function topbar(snap, ctx) {

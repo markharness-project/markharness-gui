@@ -1,9 +1,11 @@
 import { LABELS } from './labels.js';
 import { topbar, knowledge, attention, detail, graph, strictdoc } from './views.js';
+import { recording } from './recording.js';
 
 const $ = (id) => document.getElementById(id);
 let snap = null;
 let flash = '';
+let lastRecorded = '';
 
 const ROUTES = [['#/', '知識'], ['#/attention', LABELS.attention], ['#/graph', '関係グラフ'], ['#/strictdoc', 'StrictDoc']];
 
@@ -14,18 +16,20 @@ async function call(path, body) {
 
 function render() {
   const [path, query = ''] = (location.hash || '#/').split('?');
-  $('nav').innerHTML = ROUTES.map(([h, t]) => `<a href="${h}" class="${h === path ? 'on' : ''}">${t}</a>`).join('');
+  const progress = recording.size ? `${LABELS.recording} ${recording.size} 件` : lastRecorded;
+  $('nav').innerHTML = ROUTES.map(([h, t]) => `<a href="${h}" class="${h === path ? 'on' : ''}">${t}</a>`).join('') + `<span class="note" data-testid="recording">${progress}</span>`;
   if (!snap) return;
   $('top').innerHTML = topbar(snap);
   const focus = new URLSearchParams(query).get('focus') ?? '';
   const el = /^#\/el\/(.+)$/.exec(path);
   const view = el ? detail(snap, el[1]) : path === '#/attention' ? attention(snap) : path === '#/graph' ? graph(snap, focus) : path === '#/strictdoc' ? strictdoc(snap) : knowledge(snap);
+  const open = [...$('main').querySelectorAll('details[open]')].map((d) => d.dataset.uid ?? d.dataset.doc);
   $('main').innerHTML = `${flash}${view}`;
+  for (const d of $('main').querySelectorAll('details')) if (open.includes(d.dataset.uid ?? d.dataset.doc)) d.open = true;
   $('main').dataset.ready = 'true';
 }
 
 const box = (cls) => (t) => `<div class="${cls}" data-testid="flash">${t.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}</div>`;
-const okBox = box('msg');
 const errBox = box('err');
 
 async function load(reload) {
@@ -46,20 +50,25 @@ document.addEventListener('click', async (ev) => {
   if (ev.target.closest('[data-reload]')) { flash = ''; return load(true); }
   const b = ev.target.closest('[data-review]');
   if (!b) return;
-  b.disabled = true;
-  b.textContent = '記録しています…';
-  $('main').insertAdjacentHTML('afterbegin', `<p class="loading">${LABELS.review}を記録し、状態を読み直しています（数秒かかります）。</p>`);
-  try {
-    const r = await call('/api/review', { uid: b.dataset.review, revision: snap.revision });
-    if (r.status === 200) {
-      snap = r.json.snapshot;
-      flash = (r.json.exitCode === 0 ? okBox : errBox)(`${LABELS.review}: 終了コード ${r.json.exitCode}\n${r.json.stdout}${r.json.stderr}`);
-    } else flash = errBox(`${LABELS.review}を記録しませんでした (${r.status})\n${r.json.error}`);
-  } catch (e) {
-    flash = errBox(`${LABELS.review}の結果を受け取れませんでした。サーバーが止まっていないか確かめ、再読み込みしてください。\n${e.message}`);
-  }
+  const uid = b.dataset.review;
+  recording.add(uid);
   render();
-  window.scrollTo(0, 0);
+  let failure = '';
+  try {
+    const r = await call('/api/review', { uid, revision: snap.revision });
+    if (r.status !== 200) failure = `${LABELS.review}を記録しませんでした (${r.status})\n${r.json.error}`;
+    else {
+      if (r.json.snapshot.loadedAt > snap.loadedAt) snap = r.json.snapshot;
+      if (r.json.exitCode !== 0) failure = `${LABELS.review}: 終了コード ${r.json.exitCode}\n${r.json.stdout}${r.json.stderr}`;
+      else lastRecorded = `直近 ${r.json.uids.length} 件を記録しました`;
+    }
+  } catch (e) {
+    failure = `${LABELS.review}の結果を受け取れませんでした。サーバーが止まっていないか確かめ、再読み込みしてください。\n${e.message}`;
+  }
+  recording.delete(uid);
+  if (failure) flash = errBox(failure);
+  render();
+  if (failure) window.scrollTo(0, 0);
 });
 
 document.addEventListener('change', (ev) => {
