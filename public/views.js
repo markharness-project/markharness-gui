@@ -2,6 +2,7 @@ import { LABELS, MARKS, REQUIREMENT_TAGS } from './labels.js';
 import { esc } from './html.js';
 import { graphSvg } from './graph.js';
 import { recording } from './recording.js';
+import { expandSteps } from './expand.js';
 
 export function index(snap) {
   const byUid = new Map();
@@ -81,7 +82,9 @@ export function attention(snap) {
   return `<h1>${LABELS.attention}</h1>${errors(snap)}<p class="note">${LABELS.reviewNote}</p>${groups.join('')}${statusRaw(snap)}`;
 }
 
-const stepText = (s) => (typeof s === 'string' ? s : `手順 ${s.use}`);
+const stepHtml = (s) =>
+  s.error ? `<span class="tag" data-step-error>展開できない</span> ${s.error.unknown ? `共通手順「${esc(s.error.unknown)}」が機能にありません` : 'use の名前が空です'}`
+  : `${esc(s.text)}${s.from ? ` <span class="note" data-procedure="${esc(s.from)}">（共通手順 ${esc(s.from)}）</span>` : ''}`;
 const list = (xs, f = esc) => (xs.length ? `<ol>${xs.map((x) => `<li><pre class="text">${f(x)}</pre></li>`).join('')}</ol>` : '<p class="note">なし</p>');
 
 function describe(snap, uid) {
@@ -105,7 +108,7 @@ function describe(snap, uid) {
   } else {
     const b = ix.binding.get(uid), f = ix.byUid.get(el.feature);
     body = `<p>${esc(el.title)} / 作成 ${esc(el.authored_by)} / <span class="uid">${esc(el.path)}</span></p><p>機能 ${f ? link(f.uid, f.id) : '（なし）'}</p>
-      <h2>手順</h2>${list(el.steps, stepText)}<h2>期待結果</h2>${list(el.results)}
+      <h2>手順</h2>${list(expandSteps(el.steps, f?.procedures), stepHtml)}<h2>期待結果</h2>${list(el.results)}
       <h2>Binding</h2>${b ? `<p>${esc(b.mode)}</p>${b.targets.map((t) => `<div class="uid">${esc(t.path)} # ${esc(t.keyword)}</div>`).join('')}` : '<p class="note">なし</p>'}
       ${el.reviewed ? `<h2>記録された${LABELS.review.replace('する', '')}</h2><p class="note">${esc(el.reviewed.by)}</p>` : ''}`;
   }
