@@ -7,7 +7,7 @@ import { createApp } from '../src/server/http.mjs';
 const EVIDENCE = join(import.meta.dirname, '..', 'docs', 'evidence');
 const count = (dir, sub) => readdirSync(join(dir, '.markharness', sub)).filter((f) => f.endsWith('.yml')).length;
 
-test('完了条件 1〜6 をブラウザで通す', async ({ page }) => {
+test('完了条件 1〜7 をブラウザで通す', async ({ page }) => {
   mkdirSync(EVIDENCE, { recursive: true });
   const dir = cloneRepo();
   const app = createApp({ project: dir, bin: BIN });
@@ -178,6 +178,23 @@ test('完了条件 1〜6 をブラウザで通す', async ({ page }) => {
       await expect(page.locator(`svg.graph a[data-uid="${B}"]`)).toHaveAttribute('aria-current', 'true');
       await expect(title).toContainText(bName);
       await expect(page.getByRole('button', { name: '近傍を解除' })).toHaveCount(0);
+    });
+
+    await test.step('7. 再読み込みは一度に1回だけ走る', async () => {
+      await page.goto(`${base}/#/attention`);
+      await expect(page.locator('main[data-ready=true]')).toBeVisible();
+      const reloads = [];
+      page.on('request', (r) => { if (r.url().endsWith('/api/reload')) reloads.push(r); });
+      const button = page.getByRole('button', { name: '再読み込み' });
+      await button.click();
+      await expect(button).toBeDisabled();
+      await button.click({ force: true });
+      await button.click({ force: true });
+      await expect(page.locator('main .loading')).toHaveCount(1);
+      await expect(page.locator('main[data-ready=true]')).toBeVisible();
+      await expect(button).toBeEnabled();
+      await expect(page.locator('main .loading')).toHaveCount(0);
+      expect(reloads).toHaveLength(1);
     });
   } finally {
     await app.close();

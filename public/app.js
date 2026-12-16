@@ -8,6 +8,7 @@ let snap = null;
 let flash = '';
 let lastRecorded = '';
 let shown = { focus: null, sel: null };
+let loading = false;
 
 const ROUTES = [['#/', '知識'], ['#/attention', LABELS.attention], ['#/graph', '関係グラフ'], ['#/strictdoc', 'StrictDoc']];
 
@@ -35,6 +36,7 @@ function render() {
   $('nav').innerHTML = ROUTES.map(([h, t]) => `<a href="${h}" class="${h === path ? 'on' : ''}">${t}</a>`).join('') + `<span class="note" data-testid="recording">${progress}</span>`;
   if (!snap) return;
   $('top').innerHTML = topbar(snap);
+  $('top').querySelector('[data-reload]').disabled = loading;
   const el = /^#\/el\/(.+)$/.exec(path);
   const onGraph = path === '#/graph';
   const view = el ? detail(snap, el[1]) : path === '#/attention' ? attention(snap) : onGraph ? graph(snap, focus, sel) : path === '#/strictdoc' ? strictdoc(snap) : knowledge(snap);
@@ -62,6 +64,10 @@ const box = (cls) => (t) => `<div class="${cls}" data-testid="flash">${t.replace
 const errBox = box('err');
 
 async function load(reload) {
+  if (loading) return;
+  loading = true;
+  const button = $('top').querySelector('[data-reload]');
+  if (button) button.disabled = true;
   $('main').dataset.ready = 'false';
   if (snap) $('main').insertAdjacentHTML('afterbegin', '<p class="loading">読み込み中です。</p>');
   try {
@@ -71,6 +77,9 @@ async function load(reload) {
   } catch (e) {
     $('main').innerHTML = errBox(`読み込みに失敗しました\n${e.message}`);
     return;
+  } finally {
+    loading = false;
+    $('top').querySelector('[data-reload]')?.removeAttribute('disabled');
   }
   render();
 }
