@@ -7,39 +7,28 @@ import { createApp } from '../src/server/http.mjs';
 const EVIDENCE = join(import.meta.dirname, '..', 'docs', 'evidence');
 const count = (dir, sub) => readdirSync(join(dir, '.markharness', sub)).filter((f) => f.endsWith('.yml')).length;
 
-test('完了条件 1〜7 をブラウザで通す', async ({ page }) => {
+test('完了条件をブラウザで通す', async ({ page }) => {
   mkdirSync(EVIDENCE, { recursive: true });
   const dir = cloneRepo();
   const app = createApp({ project: dir, bin: BIN });
   const base = `http://127.0.0.1:${await app.listen(0)}`;
   try {
-    await test.step('1. 知識', async () => {
+    await test.step('1. 最初の画面と件数', async () => {
       const features = readdirSync(join(dir, '.markharness', 'features'), { withFileTypes: true }).filter((e) => e.isDirectory());
       const scenarios = features.reduce((n, d) => n + readdirSync(join(dir, '.markharness', 'features', d.name)).filter((f) => f.endsWith('.yml') && f !== 'feature.yml').length, 0);
-      const want = { requirement: count(dir, 'requirements'), feature: features.length, scenario: scenarios, binding: count(dir, 'bindings') };
       await page.goto(`${base}/#/`);
-      await expect(page.locator('main[data-ready=true] [data-count=requirement]')).toBeVisible();
-      for (const [k, n] of Object.entries(want)) await expect(page.locator(`[data-count=${k}]`)).toHaveText(String(n));
-      const uids = (sel) => page.$$eval(sel, (els) => new Set(els.map((e) => e.dataset.uid)).size);
-      expect([await uids('.req'), await uids('.ftr'), await uids('.scn'), await uids('.bnd')]).toEqual([want.requirement, want.feature, want.scenario, want.binding]);
-      await page.locator('.req').first().locator('> summary').click();
-      await page.locator('.req').first().locator('.ftr > summary').first().click();
-      await page.screenshot({ path: join(EVIDENCE, '1-knowledge.png') });
-    });
-
-    await test.step('2. StrictDoc', async () => {
-      await page.goto(`${base}/#/strictdoc`);
-      const l2 = page.locator('summary', { hasText: 'markharness High-Level Requirements (L2)' });
-      await expect(l2).toBeVisible();
-      await l2.click();
-      await expect(page.locator('.doc[open] .card.linked').first()).toBeVisible();
-      await page.screenshot({ path: join(EVIDENCE, '2-strictdoc.png') });
+      await expect(page.locator('main[data-ready=true] h1')).toHaveText('確認待ち');
+      await expect(page.locator('#nav a')).toHaveText(['確認待ち', '関係グラフ']);
+      await expect(page.locator('#nav a.on')).toHaveText('確認待ち');
+      await expect(page.locator('#top .notes')).toContainText(`要求 ${count(dir, 'requirements')}・機能 ${features.length}・Scenario ${scenarios}・Binding ${count(dir, 'bindings')}`);
     });
 
     await test.step('3. グラフ', async () => {
       await page.goto(`${base}/#/graph`);
-      const option = (await page.locator('#focus option').allTextContents()).find((o) => o.startsWith('feature-review'));
-      const todo = Number(/確認待ち (\d+)/.exec(option)[1]);
+      await expect(page.locator('#focus option').first()).toBeAttached();
+      const todoOf = (o) => Number(/確認待ち (\d+)/.exec(o)?.[1] ?? 0);
+      const option = (await page.locator('#focus optgroup[label="機能"] option').allTextContents()).sort((x, y) => todoOf(y) - todoOf(x))[0];
+      const todo = todoOf(option);
       await page.locator('#focus').selectOption({ label: option });
       await expect(page.locator('svg.graph a[data-todo]')).toHaveCount(todo);
       for (const k of ['requirement', 'feature', 'scenario', 'binding']) await expect(page.locator(`svg.graph a[data-kind=${k}]`).first()).toBeVisible();

@@ -5,12 +5,15 @@ import { join } from 'node:path';
 
 export const REPO = process.env.MARKHARNESS_REPO ?? 'C:/Users/papa/work/markharness';
 export const BIN = process.env.MARKHARNESS_BIN ?? join(REPO, 'target/release/markharness.exe');
+// テストのデータは、この版の .markharness/ に固定する。本物のリポジトリで確認が進んでも、確認待ちが残る版。
+export const DATA_REV = process.env.MARKHARNESS_DATA_REV ?? 'd04a442';
 const UID = '[0-9A-Z]{26}';
 
 const made = [];
 export function cloneRepo(prepare = () => {}) {
   const dir = mkdtempSync(join(tmpdir(), 'mhgui-clone-'));
   execFileSync('git', ['clone', '--quiet', REPO, dir]);
+  execFileSync('git', ['checkout', '--quiet', DATA_REV], { cwd: dir });
   made.push(dir);
   prepare(dir);
   return dir;

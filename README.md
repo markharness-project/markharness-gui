@@ -22,7 +22,7 @@ npm start -- --project <markharness のプロジェクトのパス> [--markharne
 
 ## テスト
 
-どちらも、実際の `markharness` リポジトリを OS の一時ディレクトリに `git clone` して使い、元のリポジトリには書きません。`markharness` の場所を変えるときは `MARKHARNESS_REPO`（リポジトリ）と `MARKHARNESS_BIN`（実行ファイル）を設定します。
+どちらも、実際の `markharness` リポジトリを OS の一時ディレクトリに `git clone` して使い、元のリポジトリには書きません。`markharness` の場所を変えるときは `MARKHARNESS_REPO`（リポジトリ）と `MARKHARNESS_BIN`（実行ファイル）を設定します。複製したリポジトリは、確認待ちが残っている版（既定は `d04a442`）に固定します。本物のリポジトリで確認が進んでもテストが変わらないようにするためで、`MARKHARNESS_DATA_REV` で版を変えられます。
 
 ```
 npm test        # node:test。status のパーサーの単体、CLI オラクルとの突き合わせ、HTTP API

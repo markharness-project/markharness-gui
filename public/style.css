@@ -20,17 +20,11 @@ button:disabled { opacity: .5; cursor: wait; }
 .tag { display: inline-block; font-size: 11px; line-height: 16px; padding: 0 6px; margin-left: 4px; border: 1px solid var(--fg); border-radius: 3px; white-space: nowrap; }
 .err { border: 2px solid var(--fg); background: var(--panel); padding: 8px 12px; white-space: pre-wrap; font-family: var(--mono); font-size: 12px; margin: 8px 0; }
 .loading { color: var(--muted); }
-.counts { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
-.counts b { font-size: 18px; }
 details { margin: 2px 0; } summary { cursor: pointer; }
-.tree details details { margin-left: 20px; }
-.row { padding: 2px 0; } .indent { margin-left: 20px; }
 .attn li { padding: 4px 0; border-bottom: 1px solid var(--line); list-style: none; }
 .attn ul { padding: 0; }
 pre.text, .stmt { white-space: pre-wrap; font: inherit; margin: 4px 0; }
 pre.raw { background: var(--panel); border: 1px solid var(--line); padding: 8px; overflow: auto; max-height: 360px; font: 12px var(--mono); }
-.card { border: 1px solid var(--line); padding: 6px 12px; margin: 6px 0; }
-.card.linked { border-left: 4px solid var(--fg); }
 .note { font-size: 12px; color: var(--muted); }
 svg.graph { border: 1px solid var(--line); background: var(--bg); max-width: 100%; }
 svg.graph text { font: 11px var(--mono); fill: var(--fg); }

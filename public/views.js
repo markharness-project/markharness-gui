@@ -43,33 +43,6 @@ function errors(snap) {
 
 const statusRaw = (snap) => (snap.status.raw ? `<details><summary>status の出力（原文）</summary><pre class="raw">${esc(snap.status.raw)}</pre></details>` : '');
 
-function scenarioRow(s, ix) {
-  const b = ix.binding.get(s.uid);
-  const bt = b ? `<div class="indent note bnd" data-uid="${s.uid}">Binding ${esc(b.mode)}${b.targets.map((t) => ` ${esc(t.path)}#${esc(t.keyword)}`).join(',')}</div>` : '<div class="indent note">Binding なし</div>';
-  return `<div class="row scn" data-uid="${s.uid}">${link(s.uid, s.id)} <span class="note">${esc(s.title)}</span>${tags(ix.marks(s.uid))}${bt}</div>`;
-}
-
-function featureBlock(f, snap, ix) {
-  const scns = snap.scenarios.filter((s) => s.feature === f.uid);
-  return `<details class="ftr" data-uid="${f.uid}"><summary>${LABELS.kinds.feature} ${link(f.uid, f.id)} <span class="note">${esc(f.title)}</span>${tags(ix.marks(f.uid))}</summary>${scns.map((s) => scenarioRow(s, ix)).join('')}</details>`;
-}
-
-export function knowledge(snap) {
-  const ix = index(snap);
-  const reqUids = new Set(snap.requirements.map((r) => r.uid));
-  const loose = snap.features.filter((f) => !f.satisfies.some((u) => reqUids.has(u)));
-  const reqs = snap.requirements.map((r) => {
-    const feats = snap.features.filter((f) => f.satisfies.includes(r.uid));
-    const rt = (snap.status.requirements?.[r.id] ?? []).map((t) => `<span class="tag">${esc(REQUIREMENT_TAGS[t] ?? t)}</span>`).join('');
-    return `<details class="req" data-uid="${r.uid}"><summary>${LABELS.kinds.requirement} ${link(r.uid, r.id)}${rt} <span class="note">${esc((r.body.statement ?? '').split('\n').find((l) => l.trim()) ?? '')}</span></summary>${feats.map((f) => featureBlock(f, snap, ix)).join('') || '<div class="note indent">機能なし</div>'}</details>`;
-  });
-  const counts = [['requirement', snap.requirements.length], ['feature', snap.features.length], ['scenario', snap.scenarios.length], ['binding', snap.bindings.length]]
-    .map(([k, n]) => `<span>${LABELS.kinds[k]} <b data-count="${k}">${n}</b></span>`).join('');
-  return `<h1>知識</h1>${errors(snap)}<div class="counts">${counts}</div>
-    <p class="note">要求の下に機能、機能の下に Scenario と Binding を並べます。同じ機能と Scenario は、満たす要求ごとに繰り返し出ます。</p>
-    <div class="tree">${reqs.join('')}${loose.length ? `<h2>要求に紐づかない機能</h2>${loose.map((f) => featureBlock(f, snap, ix)).join('')}` : ''}</div>`;
-}
-
 export function attention(snap) {
   const ix = index(snap);
   const groups = ['suspect', 'unreviewed'].map((name) => {
@@ -133,21 +106,4 @@ export function graph(snap, focus, sel) {
   return `<h1>関係グラフ</h1><p>焦点 <select id="focus"><option value="">（全体）</option>${['requirement', 'feature', 'scenario'].map(group).join('')}</select>${focus ? ' <button data-unfocus>近傍を解除</button>' : ''}
     <span class="note">要素を選ぶと、その近傍だけを描きます。点線の枠と右端の札が${LABELS.attention}の要素です。押すと右に詳細を開き、そこで${LABELS.review}ことができます。開いている間は、その要素から上流（要求）と下流（Binding）へつながる要素を青で示し、つながらない要素を薄くします。</span></p>
     <div class="two${sel ? ' open' : ''}"><div class="gpane" data-testid="graph-pane">${graphSvg(snap, focus || null, sel)}</div>${sel ? panel(snap, sel, focus) : ''}</div>`;
-}
-
-const sdNode = (n, ix, midToReq) => {
-  if (n.type === 'section') return `<h3>${esc(n.title)}</h3>${n.nodes.map((c) => sdNode(c, ix, midToReq)).join('')}`;
-  if (n.type === 'text') return `<pre class="text stmt">${esc(n.statement)}</pre>`;
-  const r = midToReq.get(n.mid);
-  const t = r ? `<span class="tag">markharness: ${link(r.uid, r.id)}</span>${tags(ix.marks(r.uid))}` : '';
-  return `<div class="card${r ? ' linked' : ''}"><b>${esc(n.title)}</b> <span class="uid">${esc(n.uid ?? '')}</span>${t}<pre class="text stmt">${esc(n.statement)}</pre></div>`;
-};
-
-export function strictdoc(snap) {
-  const sd = snap.strictdoc;
-  if (sd === null) return '<h1>StrictDoc</h1><p>このプロジェクトは StrictDoc を使っていません。</p>';
-  if (sd.error) return `<h1>StrictDoc</h1><div class="err">${esc(sd.error)}</div>`;
-  const ix = index(snap);
-  const midToReq = new Map(snap.requirements.filter((r) => r.body.mid).map((r) => [r.body.mid, r]));
-  return `<h1>StrictDoc</h1><p class="note">export の JSON をそのまま描いています。RST の書式は整形しません。</p>${sd.documents.map((d, i) => `<details class="doc" data-doc="${i}"><summary><b>${esc(d.title)}</b></summary>${d.nodes.map((n) => sdNode(n, ix, midToReq)).join('')}</details>`).join('')}`;
 }

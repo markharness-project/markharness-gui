@@ -1,5 +1,5 @@
 import { LABELS } from './labels.js';
-import { topbar, knowledge, attention, detail, graph, strictdoc } from './views.js';
+import { topbar, attention, detail, graph } from './views.js';
 import { recording } from './recording.js';
 import { buildGraph } from './graph.js';
 
@@ -10,7 +10,7 @@ let lastRecorded = '';
 let shown = { focus: null, sel: null };
 let loading = false;
 
-const ROUTES = [['#/', '知識'], ['#/attention', LABELS.attention], ['#/graph', '関係グラフ'], ['#/strictdoc', 'StrictDoc']];
+const ROUTES = [['#/attention', LABELS.attention], ['#/graph', '関係グラフ']];
 
 async function call(path, body) {
   const res = await fetch(path, body === undefined ? {} : { method: 'POST', headers: { 'X-Markharness-Gui': '1', 'content-type': 'application/json' }, body: JSON.stringify(body) });
@@ -18,9 +18,9 @@ async function call(path, body) {
 }
 
 const route = () => {
-  const [path, query = ''] = (location.hash || '#/').split('?');
+  const [hash, query = ''] = (location.hash || '#/').split('?');
   const q = new URLSearchParams(query);
-  return { path, focus: q.get('focus') ?? '', sel: q.get('sel') ?? '' };
+  return { path: hash === '#/' ? '#/attention' : hash, focus: q.get('focus') ?? '', sel: q.get('sel') ?? '' };
 };
 const graphHash = (focus, sel) => `#/graph${focus || sel ? `?${new URLSearchParams(Object.entries({ focus, sel }).filter(([, v]) => v))}` : ''}`;
 const nodeIn = (root, uid) => root.querySelector(`svg.graph a[data-uid="${uid}"]`);
@@ -39,12 +39,12 @@ function render() {
   $('top').querySelector('[data-reload]').disabled = loading;
   const el = /^#\/el\/(.+)$/.exec(path);
   const onGraph = path === '#/graph';
-  const view = el ? detail(snap, el[1]) : path === '#/attention' ? attention(snap) : onGraph ? graph(snap, focus, sel) : path === '#/strictdoc' ? strictdoc(snap) : knowledge(snap);
-  const open = [...$('main').querySelectorAll('details[open]')].map((d) => d.dataset.uid ?? d.dataset.doc);
+  const view = el ? detail(snap, el[1]) : onGraph ? graph(snap, focus, sel) : attention(snap);
+  const open = [...$('main').querySelectorAll('details[open]')].map((d) => d.dataset.uid);
   const pane = $('main').querySelector('.gpane'), body = $('main').querySelector('.pbody');
   const was = { left: pane?.scrollLeft ?? 0, top: pane?.scrollTop ?? 0, body: body?.scrollTop ?? 0, inPanel: !!document.activeElement?.closest('.panel') };
   $('main').innerHTML = `${flash}${view}`;
-  for (const d of $('main').querySelectorAll('details')) if (open.includes(d.dataset.uid ?? d.dataset.doc)) d.open = true;
+  for (const d of $('main').querySelectorAll('details')) if (open.includes(d.dataset.uid)) d.open = true;
   const prev = shown;
   shown = onGraph ? { focus, sel: sel || null } : { focus: null, sel: null };
   if (onGraph) {

@@ -83,11 +83,11 @@ type MarkName = 'unreviewed'|'suspect'|'dangling'|'unguaranteed'|'binding_stale'
 
 ハッシュで切り替える1ページ。上部に、対象プロジェクト、読み込んだ時刻、再読み込み、出所の注記。
 
-- `#/` 知識: 要求の一覧。要求の下に機能、機能の下に Scenario、その横に Binding。各要素に status の札。
-- `#/attention` 確認待ち: unreviewed と suspect の一覧と件数（UID で重複を除く）。行ごとに「確認する」。
-- `#/el/<UID>` 詳細: 要素の内容、上下の関係、近傍のグラフ、status の札、「確認する」。
-- `#/graph` 関係グラフ: 4列の SVG。焦点の要素を選ぶと、その近傍だけを描く。
-- `#/strictdoc` StrictDoc: export JSON の文書。markharness の要求に対応する項目に札と遷移を付ける。
+- `#/`（`#/attention`）確認待ち: 最初に開く画面。unreviewed と suspect の一覧と件数（UID で重複を除く）。行ごとに「確認する」。残りの件数を見るダッシュボードとして使う。
+- `#/graph` 関係グラフ: 4列の SVG。焦点の要素を選ぶと、その近傍だけを描く。ノードを押すと、右のパネルに詳細を開く（`?focus=` と `?sel=`）。
+- `#/el/<UID>` 詳細: 要素の内容、上下の関係、近傍のグラフ、status の札、「確認する」。確認待ちの一覧から開く。
+
+2026-12-18 に、知識（要求からの木）と StrictDoc（export の文書）の画面を外した。確認の作業は関係グラフと確認待ちで足り、知識は関係グラフの「（全体）」と重なり、StrictDoc の文書は `strictdoc server` で読める。必要になったら git の履歴から戻す。StrictDoc の export は、要求の本文を引くために今も読む。
 
 ## 利用者が決めたこと（2026-12-14）
 
