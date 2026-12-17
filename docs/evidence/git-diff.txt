@@ -1,16 +1,16 @@
- M .markharness/features/requirement-management/accepted-requirement-without-feature-is-unsatisfied.yml
+ M .markharness/features/report/report-21.yml
 
-diff --git a/.markharness/features/requirement-management/accepted-requirement-without-feature-is-unsatisfied.yml b/.markharness/features/requirement-management/accepted-requirement-without-feature-is-unsatisfied.yml
-index cb5cfb4..f892a06 100644
---- a/.markharness/features/requirement-management/accepted-requirement-without-feature-is-unsatisfied.yml
-+++ b/.markharness/features/requirement-management/accepted-requirement-without-feature-is-unsatisfied.yml
-@@ -8,3 +8,9 @@ steps:
- results:
- - 要求が unsatisfied になる
- - CI が停止する(終了コード1)
+diff --git a/.markharness/features/report/report-21.yml b/.markharness/features/report/report-21.yml
+index 3e2770e..5dfc9a5 100644
+--- a/.markharness/features/report/report-21.yml
++++ b/.markharness/features/report/report-21.yml
+@@ -18,3 +18,9 @@ results:
+ - レポート 21 の欄 2 が表示される
+ - レポート 21 の欄 3 が表示される
+ - レポート 21 の欄 4 が表示される
 +reviewed:
-+  by: M.Yusuke
-+  case_revision: 6357228e5231690e5df65847b4656e50435ec49c5500003e5981d0739c521909
-+  feature_uid: 01M9ASS3P97P3P8FJP98A9XPWQ
-+  feature_description: 156170a7e6cc614fec55236d36c8fd5b39f31ae6b28a6743e574e63f765925a8
++  by: gui-test
++  case_revision: 6c7cea729fb56b5ac3df1b3e9d3a1d3374fb61d0c16d5cbddcce6483d21e6a51
++  feature_uid: 01MA2SJ25DQ0374W17G4STDYJ9
++  feature_description: 8442b1af790bb24074a7c1cabd58985e6f5520b0867b037730abd7be01cb938d
 +  authored_by: ai

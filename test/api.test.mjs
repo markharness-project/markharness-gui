@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { request } from 'node:http';
 import { parse } from 'yaml';
-import { cloneRepo, cleanup, cli, git, uidsWith, BIN } from './helpers.mjs';
+import { makeProject, cleanup, cli, git, uidsWith, statusRow, BIN } from './helpers.mjs';
 import { createApp } from '../src/server/http.mjs';
 
 let dir, app, base, port, snap;
@@ -12,7 +12,7 @@ const call = (path, { method = 'GET', headers = {}, body } = {}) =>
   fetch(base + path, { method, headers: { ...(method === 'POST' ? { 'X-Markharness-Gui': '1' } : {}), ...headers }, body: body && JSON.stringify(body) });
 
 before(async () => {
-  dir = cloneRepo();
+  dir = makeProject();
   app = createApp({ project: dir, bin: BIN });
   port = await app.listen(0);
   base = `http://127.0.0.1:${port}`;
@@ -52,8 +52,8 @@ test('完了条件5: API で review すると、CLI の status と git diff に�
     assert.notEqual(revision, snap.revision);
     const mine = Object.entries(j.snapshot.status.elements).find(([u]) => u === el.uid)?.[1].marks.map((m) => m.name) ?? [];
     assert.ok(!mine.includes('unreviewed') && !mine.includes('suspect'), `GUI: ${mine}`);
-    const lines = cli(dir, 'status').stdout.split('\n').filter((l) => l.includes(el.uid));
-    assert.ok(lines.every((l) => !/unreviewed|suspect/.test(l)), `CLI: ${lines.join('\n')}`);
+    const row = statusRow(cli(dir, 'status').stdout, el.uid) ?? '';
+    assert.ok(!/unreviewed|suspect/.test(row), `CLI: ${row}`);
   }
   assert.deepEqual(files(), [scn.path, feat.path].sort());
   for (const el of [scn, feat]) {
@@ -75,7 +75,7 @@ test('続けて押した確認は、表示したときの revision のままで�
   assert.ok(batches.size <= 2, `review の呼び出しが ${batches.size} 回`);
   assert.deepEqual([...new Set(replies.flatMap(({ j }) => j.uids))].sort(), [...uids].sort());
   const st = cli(dir, 'status').stdout;
-  for (const uid of uids) assert.ok(st.split('\n').filter((l) => l.includes(uid)).every((l) => !l.includes('unreviewed')), uid);
+  for (const uid of uids) assert.ok(!(statusRow(st, uid) ?? '').includes('unreviewed'), uid);
   console.log(`3 件の確認: ${elapsed} ms、review の呼び出し ${batches.size} 回`);
 });
 

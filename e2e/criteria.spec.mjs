@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { readdirSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { cloneRepo, cleanup, cli, git, bulkReviewTargets, BIN } from '../test/helpers.mjs';
+import { makeProject, cleanup, cli, git, bulkReviewTargets, statusRow, BIN } from '../test/helpers.mjs';
 import { createApp } from '../src/server/http.mjs';
 
 const EVIDENCE = join(import.meta.dirname, '..', 'docs', 'evidence');
@@ -9,7 +9,7 @@ const count = (dir, sub) => readdirSync(join(dir, '.markharness', sub)).filter((
 
 test('完了条件をブラウザで通す', async ({ page }) => {
   mkdirSync(EVIDENCE, { recursive: true });
-  const dir = cloneRepo();
+  const dir = makeProject();
   const app = createApp({ project: dir, bin: BIN });
   const base = `http://127.0.0.1:${await app.listen(0)}`;
   try {
@@ -58,8 +58,8 @@ test('完了条件をブラウザで通す', async ({ page }) => {
       await page.screenshot({ path: join(EVIDENCE, '5-after-review.png') });
       const after = cli(dir, 'status').stdout;
       writeFileSync(join(EVIDENCE, 'status-after.txt'), after);
-      expect(before.split('\n').filter((l) => l.includes(uid)).every((l) => l.includes('unreviewed'))).toBe(true);
-      expect(after.split('\n').filter((l) => l.includes(uid)).every((l) => !l.includes('unreviewed'))).toBe(true);
+      expect(statusRow(before, uid)).toContain('unreviewed');
+      expect(statusRow(after, uid) ?? '').not.toContain('unreviewed');
       const changed = git(dir, 'status', '--porcelain').trim().split('\n');
       expect(changed).toHaveLength(1);
       const diff = git(dir, 'diff');

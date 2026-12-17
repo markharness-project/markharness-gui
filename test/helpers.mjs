@@ -1,24 +1,12 @@
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { stringify } from 'yaml';
+import { readProject } from '../src/server/project.mjs';
 
-export const REPO = process.env.MARKHARNESS_REPO ?? 'C:/Users/papa/work/markharness';
-export const BIN = process.env.MARKHARNESS_BIN ?? join(REPO, 'target/release/markharness.exe');
-// テストのデータは、この版の .markharness/ に固定する。本物のリポジトリで確認が進んでも、確認待ちが残る版。
-export const DATA_REV = process.env.MARKHARNESS_DATA_REV ?? 'd04a442';
+export const BIN = process.env.MARKHARNESS_BIN ?? 'markharness';
 const UID = '[0-9A-Z]{26}';
-
-const made = [];
-export function cloneRepo(prepare = () => {}) {
-  const dir = mkdtempSync(join(tmpdir(), 'mhgui-clone-'));
-  execFileSync('git', ['clone', '--quiet', REPO, dir]);
-  execFileSync('git', ['checkout', '--quiet', DATA_REV], { cwd: dir });
-  made.push(dir);
-  prepare(dir);
-  return dir;
-}
-export const cleanup = () => made.splice(0).forEach((d) => rmSync(d, { recursive: true, force: true, maxRetries: 3 }));
 
 export const cli = (dir, ...args) => {
   const r = spawnSync(BIN, args, { cwd: dir, encoding: 'utf8' });
@@ -26,14 +14,102 @@ export const cli = (dir, ...args) => {
 };
 export const git = (dir, ...args) => execFileSync('git', args, { cwd: dir, encoding: 'utf8' });
 
+const must = (dir, ...args) => {
+  const r = cli(dir, ...args);
+  if (r.exitCode !== 0) throw new Error(`markharness ${args.join(' ')}: 終了コード ${r.exitCode}\n${r.stdout}${r.stderr}`);
+  return r;
+};
+export function apply(dir, input) {
+  writeFileSync(join(dir, 'input.yml'), stringify(input));
+  must(dir, 'apply', 'input.yml');
+  rmSync(join(dir, 'input.yml'));
+}
+export const uidOf = (dir, id) => {
+  const p = readProject(dir);
+  return [...p.requirements, ...p.features, ...p.scenarios].find((e) => e.id === id).uid;
+};
+
+const reportScenario = (i) => {
+  const n = String(i).padStart(2, '0');
+  const conditions = Array.from({ length: 8 }, (_, k) => `条件 ${k + 1} を選ぶ`);
+  const results = Array.from({ length: 4 }, (_, k) => `レポート ${n} の欄 ${k + 1} が表示される`);
+  return { id: `report-${n}`, title: `レポート ${n}`, authored_by: 'ai', steps: [{ use: 'prepare-data' }, ...conditions, `レポート ${n} を出す`], results };
+};
+
+// テストのデータ。宣言を markharness のコマンドに通して作る。
+// - login: 共通手順を使う Scenario。要求の本文を確認の後に変えたので、機能は要再確認。login-ng と logout には Binding が無い。
+// - report: グラフが縦にスクロールする数の、パネルが縦にスクロールする長さの Scenario。21〜40 は確認の後に足したので、未確認。report-02 の Binding は手動、ほかは自動。
+function buildFixture(dir) {
+  git(dir, 'init', '--quiet');
+  git(dir, 'config', 'user.name', 'gui-test');
+  git(dir, 'config', 'user.email', 'gui-test@example.invalid');
+  must(dir, 'init');
+  apply(dir, {
+    requirements: [
+      { id: 'req-login', status: 'accepted', origin: 'fixture', statement: '利用者はログインできる。\n' },
+      { id: 'req-report', status: 'accepted', origin: 'fixture', statement: '利用者はレポートを出せる。\n' },
+    ],
+    features: [
+      {
+        id: 'login', title: 'ログイン', authored_by: 'human', description: 'ログインの仕様\n', satisfies: ['req-login'],
+        procedures: { 'open-app': ['アプリを開く', 'ログイン画面を表示する'] },
+        scenarios: [
+          { id: 'login-ok', title: '正しいパスワード', authored_by: 'ai', steps: [{ use: 'open-app' }, '正しいパスワードを入れる'], results: ['ホーム画面が出る'] },
+          { id: 'login-ng', title: '誤ったパスワード', authored_by: 'ai', steps: [{ use: 'open-app' }, '誤ったパスワードを入れる'], results: ['エラーが出る'] },
+          { id: 'logout', title: 'ログアウト', authored_by: 'human', steps: [{ use: 'open-app' }, '正しいパスワードを入れる', 'ログアウトする'], results: ['ログイン画面に戻る'] },
+        ],
+      },
+      {
+        id: 'report', title: 'レポート', authored_by: 'human', description: 'レポートの仕様\n', satisfies: ['req-report'],
+        procedures: { 'prepare-data': ['データを用意する'] },
+        scenarios: Array.from({ length: 20 }, (_, i) => reportScenario(i + 1)),
+      },
+    ],
+  });
+  must(dir, 'review', '--all-unreviewed', '--by', 'fixture');
+  apply(dir, { features: [{ uid: uidOf(dir, 'report'), scenarios: Array.from({ length: 20 }, (_, i) => reportScenario(i + 21)) }] });
+  apply(dir, { requirements: [{ uid: uidOf(dir, 'req-login'), statement: '利用者はパスワードでログインできる。\n' }] });
+  const reports = readProject(dir).scenarios.filter((s) => s.id.startsWith('report-'));
+  mkdirSync(join(dir, 'tests'));
+  writeFileSync(join(dir, 'tests', 'login.test.js'), "test('login-ok', () => {});\n");
+  writeFileSync(join(dir, 'tests', 'report.test.js'), reports.map((s) => `test('${s.id}', () => {});\n`).join(''));
+  git(dir, 'add', '-A');
+  git(dir, 'commit', '--quiet', '-m', 'tests');
+  must(dir, 'bind', uidOf(dir, 'login-ok'), '--mode', 'automated', '--target', 'tests/login.test.js#login-ok');
+  for (const s of reports) {
+    if (s.id === 'report-02') must(dir, 'bind', s.uid, '--mode', 'manual');
+    else must(dir, 'bind', s.uid, '--mode', 'automated', '--target', `tests/report.test.js#${s.id}`);
+  }
+  must(dir, 'build');
+  git(dir, 'add', '-A');
+  git(dir, 'commit', '--quiet', '-m', 'fixture');
+}
+
+let fixture = null;
+const made = [];
+const tempDir = () => { const d = mkdtempSync(join(tmpdir(), 'mhgui-')); made.push(d); return d; };
+
+// UID は apply のたびに変わるので、データは1回だけ作り、テストには複製を渡す。
+export function makeProject(prepare = () => {}) {
+  if (!fixture) { fixture = tempDir(); buildFixture(fixture); }
+  const dir = tempDir();
+  cpSync(fixture, dir, { recursive: true });
+  prepare(dir);
+  return dir;
+}
+export const cleanup = () => { fixture = null; made.splice(0).forEach((d) => rmSync(d, { recursive: true, force: true, maxRetries: 3 })); };
+
 export function bulkReviewTargets(flag, prepare) {
-  const dir = cloneRepo(prepare);
+  const dir = makeProject(prepare);
   const r = cli(dir, 'review', flag, '--by', 'oracle');
   const uids = new Set();
   for (const l of r.stdout.split(/\r?\n/)) { const m = new RegExp(`^reviewed \\S+ \\((${UID})\\)`).exec(l); if (m) uids.add(m[1]); }
   for (const l of r.stderr.split(/\r?\n/)) { const m = new RegExp(`^skipped (${UID}):`).exec(l); if (m) uids.add(m[1]); }
   return uids;
 }
+
+// status の出力で、その要素自身の行。札が無い要素は並ばないので undefined。
+export const statusRow = (stdout, uid) => stdout.split('\n').find((l) => l.includes(`[${uid}]`));
 
 export const uidsWith = (snap, name) =>
   new Set(Object.entries(snap.status.elements).filter(([, e]) => e.marks.some((m) => m.name === name)).map(([u]) => u));

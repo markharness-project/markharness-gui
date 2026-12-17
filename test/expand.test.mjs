@@ -1,9 +1,9 @@
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
-import { cloneRepo, cleanup, cli } from './helpers.mjs';
+import { makeProject, cleanup } from './helpers.mjs';
 import { readProject } from '../src/server/project.mjs';
 import { expandSteps } from '../public/expand.js';
 
@@ -27,33 +27,8 @@ test('展開できない use は、その場で理由を持つ', () => {
   assert.deepEqual(out.map((s) => s.error ?? null), [{ unknown: 'other' }, { empty: true }, { empty: true }, null, null]);
 });
 
-// 複製の各機能で、2つ以上の Scenario が同じ文で書いている手順を共通手順にし、その行を use に書き換える。
-function useProcedures(dir) {
-  const before = readProject(dir);
-  for (const f of before.features) {
-    const scns = before.scenarios.filter((s) => s.feature === f.uid);
-    const count = new Map();
-    for (const t of scns.flatMap((s) => s.steps)) if (typeof t === 'string') count.set(t, (count.get(t) ?? 0) + 1);
-    const shared = [...count].filter(([, n]) => n >= 2).map(([t], i) => [`shared-${i}`, t]);
-    if (!shared.length) continue;
-    const ff = join(dir, f.path);
-    const body = readFileSync(ff, 'utf8').replace(/\n*$/, '\n');
-    writeFileSync(ff, `${body}procedures:\n${shared.map(([name, t]) => `  ${name}:\n    - ${JSON.stringify(t)}\n`).join('')}`);
-    for (const s of scns) {
-      const file = join(dir, s.path);
-      const lines = readFileSync(file, 'utf8').split('\n').map((l) => {
-        const hit = shared.find(([, t]) => l === `- ${t}`);
-        return hit ? `- use: ${hit[0]}` : l;
-      });
-      writeFileSync(file, lines.join('\n'));
-    }
-  }
-}
-
-test('本物のデータで、GUI の展開が markharness の生成物（generated/）とすべて一致する', (t) => {
-  const dir = cloneRepo(useProcedures);
-  const build = cli(dir, 'build');
-  assert.equal(build.exitCode, 0, build.stdout + build.stderr);
+test('GUI の展開が markharness の生成物（generated/）とすべて一致する', (t) => {
+  const dir = makeProject();
   const project = readProject(dir);
   const procs = new Map(project.features.map((f) => [f.uid, f.procedures]));
   const generated = readdirSync(join(dir, '.markharness', 'generated')).filter((f) => /^[0-9A-Z]{26}\.yml$/.test(f));
