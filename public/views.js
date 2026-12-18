@@ -103,9 +103,11 @@ function crumbs(snap, sel) {
   const scenario = snap.scenarios.find((s) => s.uid === sel);
   const feature = snap.features.find((f) => f.uid === (scenario?.feature ?? sel));
   const reqs = feature ? snap.requirements.filter((r) => feature.satisfies.includes(r.uid)) : snap.requirements.filter((r) => r.uid === sel);
-  const go = (e) => `<button data-goto="${e.uid}">${esc(e.id)}</button>`;
+  const go = (e) => `<button data-goto="${e.uid}" title="${esc(e.id)}">${esc(e.id)}</button>`;
+  // 要求が2件以上なら件数に畳み、押したときだけ一覧を重ねて開く。行を1行に保ち、グラフを押し下げない。
+  const folded = `<button class="fold" popovertarget="crumb-reqs">${LABELS.kinds.requirement} ${reqs.length}件 ▾</button><div id="crumb-reqs" class="crumb-list" popover>${reqs.map(go).join('')}</div>`;
   return [
-    reqs.length && `${LABELS.kinds.requirement} ${reqs.map(go).join('、')}`,
+    reqs.length && (reqs.length === 1 ? `${LABELS.kinds.requirement} ${go(reqs[0])}` : folded),
     feature && `${LABELS.kinds.feature} ${go(feature)}`,
     scenario && `${LABELS.kinds.scenario} ${go(scenario)}`,
   ].filter(Boolean).join(' › ');

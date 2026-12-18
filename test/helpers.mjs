@@ -38,7 +38,7 @@ const reportScenario = (i) => {
 
 // テストのデータ。宣言を markharness のコマンドに通して作る。
 // - login: 共通手順を使う Scenario。要求の本文を確認の後に変えたので、機能は要再確認。login-ng と logout には Binding が無い。
-// - report: グラフが縦にスクロールする数の、パネルが縦にスクロールする長さの Scenario。21〜40 は確認の後に足したので、未確認。report-02 の Binding は手動、ほかは自動。
+// - report: Scenario の数は、関係グラフが縦にスクロールするだけある。Scenario は長く、パネルの本文が縦にスクロールする。2つの要求を満たすので、関係グラフで要求が重なる。21〜40 は確認の後に足したので、未確認。report-02 の Binding は手動、ほかは自動。
 function buildFixture(dir) {
   git(dir, 'init', '--quiet');
   git(dir, 'config', 'user.name', 'gui-test');
@@ -48,6 +48,7 @@ function buildFixture(dir) {
     requirements: [
       { id: 'req-login', status: 'accepted', origin: 'fixture', statement: '利用者はログインできる。\n' },
       { id: 'req-report', status: 'accepted', origin: 'fixture', statement: '利用者はレポートを出せる。\n' },
+      { id: 'req-audit', status: 'accepted', origin: 'fixture', statement: '出したレポートは監査できる。\n' },
     ],
     features: [
       {
@@ -60,7 +61,7 @@ function buildFixture(dir) {
         ],
       },
       {
-        id: 'report', title: 'レポート', authored_by: 'human', description: 'レポートの仕様\n', satisfies: ['req-report'],
+        id: 'report', title: 'レポート', authored_by: 'human', description: 'レポートの仕様\n', satisfies: ['req-report', 'req-audit'],
         procedures: { 'prepare-data': ['データを用意する'] },
         scenarios: Array.from({ length: 20 }, (_, i) => reportScenario(i + 1)),
       },

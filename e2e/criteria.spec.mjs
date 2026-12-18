@@ -173,14 +173,24 @@ test('完了条件をブラウザで通す', async ({ page }) => {
       await page.goto(`${base}/#/graph`);
       await expect(page.locator('main[data-ready=true] svg.graph')).toBeVisible();
       const crumbs = page.getByTestId('crumbs');
-      await expect(crumbs).toHaveText('');
+      await expect(crumbs).toHaveText('', { useInnerText: true });
       const gridTop = () => page.locator('.two').evaluate((e) => e.getBoundingClientRect().top);
       const unselectedTop = await gridTop();
       const node = (name) => page.locator('svg.graph a[data-kind]').filter({ has: page.locator('title', { hasText: new RegExp(`^${name}(（|$)`) }) });
       const scenario = await node('report-30').getAttribute('data-uid');
       await page.evaluate((uid) => { location.hash = `#/graph?sel=${uid}`; }, scenario);
-      await expect(crumbs).toHaveText('要求 req-report › 機能 report › Scenario report-30');
+      await expect(crumbs).toHaveText('要求 2件 ▾ › 機能 report › Scenario report-30', { useInnerText: true });
       expect(await gridTop()).toBe(unselectedTop);
+      const list = page.locator('#crumb-reqs');
+      await expect(list).toBeHidden();
+      await crumbs.getByRole('button', { name: '要求 2件 ▾' }).click();
+      await expect(list).toBeVisible();
+      expect(await gridTop()).toBe(unselectedTop);
+      await expect(list.getByRole('button')).toHaveText(['req-audit', 'req-report']);
+      await page.screenshot({ path: join(EVIDENCE, '9-graph-crumbs.png') });
+      await page.keyboard.press('Escape');
+      await expect(list).toBeHidden();
+      await expect(page.locator(`svg.graph a[data-uid="${scenario}"]`)).toHaveAttribute('aria-current', 'true');
 
       const inPane = (name) => node(name).locator('rect').evaluate((r) => {
         const b = r.getBoundingClientRect(), p = document.querySelector('.gpane').getBoundingClientRect();
@@ -192,20 +202,28 @@ test('完了条件をブラウザで通す', async ({ page }) => {
       await expect.poll(() => inPane('report')).toBe(true);
       await expect(node('report')).toHaveClass(/flash/);
       await expect(page.locator(`svg.graph a[data-uid="${scenario}"]`)).toHaveAttribute('aria-current', 'true');
-      await expect(crumbs).toHaveText('要求 req-report › 機能 report › Scenario report-30');
-      await page.screenshot({ path: join(EVIDENCE, '9-graph-crumbs.png') });
+      await expect(crumbs).toHaveText('要求 2件 ▾ › 機能 report › Scenario report-30', { useInnerText: true });
 
       await crumbs.getByRole('button', { name: 'report-30' }).click();
       await expect.poll(() => inPane('report-30')).toBe(true);
+      await page.evaluate(() => { const g = document.querySelector('.gpane'); g.scrollTop = g.scrollHeight; });
+      await crumbs.getByRole('button', { name: '要求 2件 ▾' }).click();
+      await list.getByRole('button', { name: 'req-report' }).click();
+      await expect(list).toBeHidden();
+      await expect.poll(() => inPane('req-report')).toBe(true);
+      await expect(node('req-report')).toHaveClass(/flash/);
 
       const feature = await node('report').getAttribute('data-uid');
       await page.evaluate((uid) => { location.hash = `#/graph?sel=${uid}`; }, feature);
-      await expect(crumbs).toHaveText('要求 req-report › 機能 report');
+      await expect(crumbs).toHaveText('要求 2件 ▾ › 機能 report', { useInnerText: true });
+      const login = await node('login').getAttribute('data-uid');
+      await page.evaluate((uid) => { location.hash = `#/graph?sel=${uid}`; }, login);
+      await expect(crumbs).toHaveText('要求 req-login › 機能 login', { useInnerText: true });
       const requirement = await node('req-report').getAttribute('data-uid');
       await page.evaluate((uid) => { location.hash = `#/graph?sel=${uid}`; }, requirement);
-      await expect(crumbs).toHaveText('要求 req-report');
+      await expect(crumbs).toHaveText('要求 req-report', { useInnerText: true });
       await page.keyboard.press('Escape');
-      await expect(crumbs).toHaveText('');
+      await expect(crumbs).toHaveText('', { useInnerText: true });
     });
 
     await test.step('7. 再読み込みは一度に1回だけ走る', async () => {

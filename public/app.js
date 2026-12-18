@@ -103,7 +103,7 @@ document.addEventListener('click', async (ev) => {
   if (ev.target.closest('[data-focus-sel]')) { location.hash = graphHash(sel, sel); return; }
   if (ev.target.closest('[data-unfocus]')) { location.hash = graphHash('', sel); return; }
   const goto = ev.target.closest('[data-goto]');
-  if (goto) { showNode(goto.dataset.goto); return; }
+  if (goto) { goto.closest('[popover]')?.hidePopover(); showNode(goto.dataset.goto); return; }
   const a = ev.target.closest('.two a[href^="#/el/"]');
   if (a) {
     ev.preventDefault();
@@ -141,7 +141,8 @@ document.addEventListener('change', (ev) => {
 
 document.addEventListener('keydown', (ev) => {
   const { path, focus, sel } = route();
-  if (ev.key === 'Escape' && path === '#/graph' && sel) location.hash = graphHash(focus, '');
+  // 開いている要求の一覧があれば、Esc はその一覧だけを閉じる（閉じるのはブラウザ）。
+  if (ev.key === 'Escape' && path === '#/graph' && sel && !document.querySelector(':popover-open')) location.hash = graphHash(focus, '');
 });
 
 window.addEventListener('resize', fitPanes);
