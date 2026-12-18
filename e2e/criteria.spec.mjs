@@ -169,6 +169,45 @@ test('完了条件をブラウザで通す', async ({ page }) => {
       await expect(page.getByRole('button', { name: '近傍を解除' })).toHaveCount(0);
     });
 
+    await test.step('8. 選んだ要素の上流をパンくずに出し、押すとそのノードまでスクロールする', async () => {
+      await page.goto(`${base}/#/graph`);
+      await expect(page.locator('main[data-ready=true] svg.graph')).toBeVisible();
+      const crumbs = page.getByTestId('crumbs');
+      await expect(crumbs).toHaveText('');
+      const gridTop = () => page.locator('.two').evaluate((e) => e.getBoundingClientRect().top);
+      const unselectedTop = await gridTop();
+      const node = (name) => page.locator('svg.graph a[data-kind]').filter({ has: page.locator('title', { hasText: new RegExp(`^${name}(（|$)`) }) });
+      const scenario = await node('report-30').getAttribute('data-uid');
+      await page.evaluate((uid) => { location.hash = `#/graph?sel=${uid}`; }, scenario);
+      await expect(crumbs).toHaveText('要求 req-report › 機能 report › Scenario report-30');
+      expect(await gridTop()).toBe(unselectedTop);
+
+      const inPane = (name) => node(name).locator('rect').evaluate((r) => {
+        const b = r.getBoundingClientRect(), p = document.querySelector('.gpane').getBoundingClientRect();
+        return b.top >= p.top && b.bottom <= p.bottom;
+      });
+      await page.evaluate(() => { const g = document.querySelector('.gpane'); g.scrollTop = g.scrollHeight; });
+      expect(await inPane('report')).toBe(false);
+      await crumbs.getByRole('button', { name: 'report', exact: true }).click();
+      await expect.poll(() => inPane('report')).toBe(true);
+      await expect(node('report')).toHaveClass(/flash/);
+      await expect(page.locator(`svg.graph a[data-uid="${scenario}"]`)).toHaveAttribute('aria-current', 'true');
+      await expect(crumbs).toHaveText('要求 req-report › 機能 report › Scenario report-30');
+      await page.screenshot({ path: join(EVIDENCE, '9-graph-crumbs.png') });
+
+      await crumbs.getByRole('button', { name: 'report-30' }).click();
+      await expect.poll(() => inPane('report-30')).toBe(true);
+
+      const feature = await node('report').getAttribute('data-uid');
+      await page.evaluate((uid) => { location.hash = `#/graph?sel=${uid}`; }, feature);
+      await expect(crumbs).toHaveText('要求 req-report › 機能 report');
+      const requirement = await node('req-report').getAttribute('data-uid');
+      await page.evaluate((uid) => { location.hash = `#/graph?sel=${uid}`; }, requirement);
+      await expect(crumbs).toHaveText('要求 req-report');
+      await page.keyboard.press('Escape');
+      await expect(crumbs).toHaveText('');
+    });
+
     await test.step('7. 再読み込みは一度に1回だけ走る', async () => {
       await page.goto(`${base}/#/attention`);
       await expect(page.locator('main[data-ready=true]')).toBeVisible();

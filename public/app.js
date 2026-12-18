@@ -84,12 +84,26 @@ async function load(reload) {
   render();
 }
 
+// パンくずから押したノードを、グラフの真ん中までスクロールして光らせる。選択は変えない。
+function showNode(uid) {
+  const pane = $('main').querySelector('.gpane'), node = pane?.querySelector(`svg.graph a[data-uid="${uid}"]`);
+  if (!node) return;
+  const r = node.getBoundingClientRect(), p = pane.getBoundingClientRect();
+  const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  pane.scrollBy({ top: r.top + r.height / 2 - (p.top + p.height / 2), left: Math.min(0, r.left - p.left) + Math.max(0, r.right - p.right), behavior: smooth ? 'smooth' : 'auto' });
+  node.classList.remove('flash');
+  node.getBoundingClientRect();
+  node.classList.add('flash');
+}
+
 document.addEventListener('click', async (ev) => {
   if (ev.target.closest('[data-reload]')) { flash = ''; return load(true); }
   const { focus, sel } = route();
   if (ev.target.closest('[data-close]')) { location.hash = graphHash(focus, ''); return; }
   if (ev.target.closest('[data-focus-sel]')) { location.hash = graphHash(sel, sel); return; }
   if (ev.target.closest('[data-unfocus]')) { location.hash = graphHash('', sel); return; }
+  const goto = ev.target.closest('[data-goto]');
+  if (goto) { showNode(goto.dataset.goto); return; }
   const a = ev.target.closest('.two a[href^="#/el/"]');
   if (a) {
     ev.preventDefault();

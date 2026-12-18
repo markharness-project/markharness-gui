@@ -98,6 +98,19 @@ const panel = (snap, sel, focus) => {
   return `<aside class="panel" aria-labelledby="panel-title"><header class="ph"><div><h2 id="panel-title" tabindex="-1" data-testid="panel-title">${d.title}</h2><div class="uid">${d.uid}</div></div>${focus === sel ? '' : '<button data-focus-sel>この要素の近傍を表示</button>'}<button data-close aria-label="詳細を閉じる">閉じる</button></header><div class="pbody" data-testid="panel-body">${d.body}</div></aside>`;
 };
 
+// 選んだ要素から上流へたどった、要求・機能・Scenario の並び。選んでいなければ空。
+function crumbs(snap, sel) {
+  const scenario = snap.scenarios.find((s) => s.uid === sel);
+  const feature = snap.features.find((f) => f.uid === (scenario?.feature ?? sel));
+  const reqs = feature ? snap.requirements.filter((r) => feature.satisfies.includes(r.uid)) : snap.requirements.filter((r) => r.uid === sel);
+  const go = (e) => `<button data-goto="${e.uid}">${esc(e.id)}</button>`;
+  return [
+    reqs.length && `${LABELS.kinds.requirement} ${reqs.map(go).join('、')}`,
+    feature && `${LABELS.kinds.feature} ${go(feature)}`,
+    scenario && `${LABELS.kinds.scenario} ${go(scenario)}`,
+  ].filter(Boolean).join(' › ');
+}
+
 export function graph(snap, focus, sel) {
   const ix = index(snap);
   const todoIn = (feature) => [feature.uid, ...snap.scenarios.filter((s) => s.feature === feature.uid).map((s) => s.uid)].filter((u) => reviewable(ix.marks(u))).length;
@@ -105,5 +118,6 @@ export function graph(snap, focus, sel) {
   const group = (kind) => `<optgroup label="${LABELS.kinds[kind]}">${[...ix.byUid.values()].filter((e) => e.kind === kind).map((e) => `<option value="${e.uid}"${e.uid === focus ? ' selected' : ''}>${esc(e.id)}${suffix(e)}</option>`).join('')}</optgroup>`;
   return `<h1>関係グラフ</h1><p>焦点 <select id="focus"><option value="">（全体）</option>${['requirement', 'feature', 'scenario'].map(group).join('')}</select>${focus ? ' <button data-unfocus>近傍を解除</button>' : ''}
     <span class="note">要素を選ぶと、その近傍だけを描きます。点線の枠と右端の札が${LABELS.attention}の要素です。押すと右に詳細を開き、そこで${LABELS.review}ことができます。開いている間は、その要素から上流（要求）と下流（Binding）へつながる要素を青で示し、つながらない要素を薄くします。</span></p>
+    <nav class="crumbs" aria-label="選んだ要素の上流" data-testid="crumbs">${sel ? crumbs(snap, sel) : ''}</nav>
     <div class="two${sel ? ' open' : ''}"><div class="gpane" data-testid="graph-pane">${graphSvg(snap, focus || null, sel)}</div>${sel ? panel(snap, sel, focus) : ''}</div>`;
 }

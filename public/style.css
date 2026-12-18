@@ -42,6 +42,11 @@ svg.graph text.mark { font-weight: bold; font-family: inherit; }
 .two:not(.open) { grid-template-columns: 1fr; }
 .gpane { overflow: auto; min-width: 0; border: 1px solid var(--line); }
 .gpane svg.graph { border: 0; max-width: none; }
+.crumbs { min-height: 1.6em; margin: 0 0 6px; font-size: 13px; }
+.crumbs button { border: 0; background: none; padding: 0; font: 12px var(--mono); color: var(--accent); text-decoration: underline; cursor: pointer; }
+svg.graph a.flash rect { animation: flash .9s ease-out; }
+@keyframes flash { from { stroke: var(--accent); stroke-width: 5; } }
+@media (prefers-reduced-motion: reduce) { svg.graph a.flash rect { animation: none; } }
 .panel { display: flex; flex-direction: column; min-height: 0; min-width: 0; border: 1px solid var(--line); }
 .ph { display: flex; gap: 8px; align-items: start; padding: 8px 12px; border-bottom: 1px solid var(--line); background: var(--panel); }
 .ph h2 { margin: 0; font-size: 16px; overflow-wrap: anywhere; }
