@@ -1,17 +1,15 @@
-import { LABELS, MARKS, REQUIREMENT_TAGS } from './labels.js';
+import { LABELS, MARKS } from './labels.js';
 import { esc } from './html.js';
 import { graphSvg } from './graph.js';
 import { recording } from './recording.js';
-import { expandSteps } from './expand.js';
 
 export function index(snap) {
   const byUid = new Map();
   for (const r of snap.requirements) byUid.set(r.uid, { kind: 'requirement', ...r });
   for (const f of snap.features) byUid.set(f.uid, { kind: 'feature', ...f });
   for (const s of snap.scenarios) byUid.set(s.uid, { kind: 'scenario', ...s });
-  const binding = new Map(snap.bindings.map((b) => [b.case_uid, b]));
-  const marks = (uid) => snap.status.elements?.[uid]?.marks ?? [];
-  return { byUid, binding, marks };
+  const marks = (uid) => snap.marks[uid] ?? [];
+  return { byUid, marks };
 }
 
 const tag = (m) => `<span class="tag" data-mark="${m.name}" title="${esc(m.detail ?? m.name)}">${esc(MARKS[m.name]?.label ?? m.name)}</span>`;
@@ -24,40 +22,33 @@ const button = (uid, marks) =>
 const nameOf = (e) => e.id;
 
 export function topbar(snap, ctx) {
-  const st = snap.status, sd = snap.strictdoc;
-  const statusNote = st.error ? `status: 失敗 (終了コード ${st.exitCode})` : `status: 取得済み (${st.summary?.listed ?? 0}/${st.summary?.requirements ?? 0} 件の要求を一覧)`;
-  const sdNote = sd === null ? 'StrictDoc: 使用なし' : sd.error ? 'StrictDoc: 失敗' : `StrictDoc: ${sd.documents.length} 文書`;
+  const statusNote = snap.failure ? `status --json: 失敗 (終了コード ${snap.failure.exitCode})` : snap.errors.length ? `status --json: 構造エラー ${snap.errors.length} 件` : 'status --json: 取得済み';
   return `<strong>${LABELS.title}</strong><span class="path" data-testid="project">${esc(snap.project)}</span>
     <span>読み込み ${esc(new Date(snap.loadedAt).toLocaleString('ja-JP'))}</span>
     <button data-reload>再読み込み</button>
-    <span class="notes">${statusNote} / .markharness: 要求 ${snap.requirements.length}・機能 ${snap.features.length}・Scenario ${snap.scenarios.length}・Binding ${snap.bindings.length}${snap.loadErrors.length ? `（読めない ${snap.loadErrors.length} 件）` : ''} / ${sdNote}</span>`;
+    <span class="notes">${statusNote} / 要求 ${snap.requirements.length}・機能 ${snap.features.length}・Scenario ${snap.scenarios.length}・Binding ${snap.scenarios.filter((s) => s.binding).length}</span>`;
 }
 
 function errors(snap) {
   const out = [];
-  if (snap.status.error) out.push(`<div class="err" data-testid="status-error">markharness status が失敗しました（終了コード ${snap.status.exitCode}）\n${esc(snap.status.error)}</div>`);
-  if (snap.strictdoc?.error) out.push(`<div class="err">StrictDoc の export が失敗しました\n${esc(snap.strictdoc.error)}</div>`);
-  for (const e of snap.loadErrors) out.push(`<div class="err">読めない YAML: ${esc(e)}</div>`);
+  if (snap.failure) out.push(`<div class="err" data-testid="status-error">markharness status --json が失敗しました（終了コード ${snap.failure.exitCode}）\n${esc(snap.failure.message)}</div>`);
+  for (const e of snap.errors) out.push(`<div class="err" data-testid="status-error">構造エラー: ${esc(e.path)}\n${esc(e.message)}</div>`);
   return out.join('');
 }
-
-const statusRaw = (snap) => (snap.status.raw ? `<details><summary>status の出力（原文）</summary><pre class="raw">${esc(snap.status.raw)}</pre></details>` : '');
 
 export function attention(snap) {
   const ix = index(snap);
   const groups = ['suspect', 'unreviewed'].map((name) => {
-    const items = Object.entries(snap.status.elements ?? {}).filter(([, e]) => e.marks.some((m) => m.name === name))
-      .map(([uid, e]) => ({ uid, ...e, el: ix.byUid.get(uid) })).filter((x) => x.el)
-      .sort((a, b) => a.kind.localeCompare(b.kind) || a.el.id.localeCompare(b.el.id));
-    const rows = items.map((x) => `<li data-uid="${x.uid}">${LABELS.kinds[x.kind]} ${link(x.uid, nameOf(x.el))} <span class="note">${esc(x.el.title)}</span>${tags(x.marks)} ${button(x.uid, x.marks)}</li>`).join('');
+    const items = Object.entries(snap.marks).filter(([, marks]) => marks.some((m) => m.name === name))
+      .map(([uid, marks]) => ({ uid, marks, el: ix.byUid.get(uid) }))
+      .sort((a, b) => a.el.kind.localeCompare(b.el.kind) || a.el.id.localeCompare(b.el.id));
+    const rows = items.map((x) => `<li data-uid="${x.uid}">${LABELS.kinds[x.el.kind]} ${link(x.uid, nameOf(x.el))} <span class="note">${esc(x.el.title)}</span>${tags(x.marks)} ${button(x.uid, x.marks)}</li>`).join('');
     return `<h2>${MARKS[name].label} <span data-testid="count-${name}">${items.length}</span> 件</h2><ul class="attn" data-list="${name}">${rows || '<li class="note">なし</li>'}</ul>`;
   });
-  return `<h1>${LABELS.attention}</h1>${errors(snap)}<p class="note">${LABELS.reviewNote}</p>${groups.join('')}${statusRaw(snap)}`;
+  return `<h1>${LABELS.attention}</h1>${errors(snap)}<p class="note">${LABELS.reviewNote}</p>${groups.join('')}`;
 }
 
-const stepHtml = (s) =>
-  s.error ? `<span class="tag" data-step-error>展開できない</span> ${s.error.unknown ? `共通手順「${esc(s.error.unknown)}」が機能にありません` : 'use の名前が空です'}`
-  : `${esc(s.text)}${s.from ? ` <span class="note" data-procedure="${esc(s.from)}">（共通手順 ${esc(s.from)}）</span>` : ''}`;
+const stepHtml = (s) => `${esc(s.text)}${s.procedure ? ` <span class="note" data-procedure="${esc(s.procedure)}">（共通手順 ${esc(s.procedure)}）</span>` : ''}`;
 const list = (xs, f = esc) => (xs.length ? `<ol>${xs.map((x) => `<li><pre class="text">${f(x)}</pre></li>`).join('')}</ol>` : '<p class="note">なし</p>');
 
 function describe(snap, uid) {
@@ -70,8 +61,8 @@ function describe(snap, uid) {
   let body = '';
   if (el.kind === 'requirement') {
     const feats = snap.features.filter((f) => f.satisfies.includes(uid));
-    body = `<p>状態 ${esc(el.status)} / 由来 ${esc(el.origin)}</p><h2>本文</h2><pre class="text stmt">${esc(el.body.statement ?? `（StrictDoc の ${el.body.mid} から取得できません）`)}</pre>
-      ${el.unknowns.length ? `<h2>未解決の疑問</h2>${list(el.unknowns)}` : ''}<h2>この要求を満たす機能</h2>${feats.map((f) => `<div>${link(f.uid, f.id)}${tags(ix.marks(f.uid))}</div>`).join('') || '<p class="note">なし</p>'}${(snap.status.requirements?.[el.id] ?? []).map((t) => `<span class="tag">${esc(REQUIREMENT_TAGS[t] ?? t)}</span>`).join('')}`;
+    body = `<p>状態 ${esc(el.status)} / 由来 ${esc(el.origin)}${el.source ? ` / StrictDoc ${esc(el.source.mid)}` : ''}</p><h2>本文</h2><pre class="text stmt">${esc(el.statement)}</pre>
+      ${el.unknowns.length ? `<h2>未解決の疑問</h2>${list(el.unknowns)}` : ''}<h2>この要求を満たす機能</h2>${feats.map((f) => `<div>${link(f.uid, f.id)}${tags(ix.marks(f.uid))}</div>`).join('') || '<p class="note">なし</p>'}`;
   } else if (el.kind === 'feature') {
     const scns = snap.scenarios.filter((s) => s.feature === uid);
     body = `<p>${esc(el.title)} / 作成 ${esc(el.authored_by)} / <span class="uid">${esc(el.path)}</span></p><h2>説明</h2><pre class="text">${esc(el.description)}</pre>
@@ -79,10 +70,10 @@ function describe(snap, uid) {
       <h2>Scenario</h2>${scns.map((s) => `<div>${link(s.uid, s.id)}${tags(ix.marks(s.uid))}</div>`).join('') || '<p class="note">なし</p>'}
       ${el.reviewed ? `<h2>記録された${LABELS.review.replace('する', '')}</h2><p class="note">${esc(el.reviewed.by)}</p>` : ''}`;
   } else {
-    const b = ix.binding.get(uid), f = ix.byUid.get(el.feature);
+    const b = el.binding, f = ix.byUid.get(el.feature);
     body = `<p>${esc(el.title)} / 作成 ${esc(el.authored_by)} / <span class="uid">${esc(el.path)}</span></p><p>機能 ${f ? link(f.uid, f.id) : '（なし）'}</p>
-      <h2>手順</h2>${list(expandSteps(el.steps, f?.procedures), stepHtml)}<h2>期待結果</h2>${list(el.results)}
-      <h2>Binding</h2>${b ? `<p>${esc(b.mode)}</p>${b.targets.map((t) => `<div class="uid">${esc(t.path)} # ${esc(t.keyword)}</div>`).join('')}` : '<p class="note">なし</p>'}
+      <h2>手順</h2>${list(el.expanded_steps, stepHtml)}<h2>期待結果</h2>${list(el.results)}
+      <h2>Binding</h2>${b ? `<p>${esc(b.mode)}</p>${(b.targets ?? []).map((t) => `<div class="uid">${esc(t.path)} # ${esc(t.keyword)}</div>`).join('')}` : '<p class="note">なし</p>'}
       ${el.reviewed ? `<h2>記録された${LABELS.review.replace('する', '')}</h2><p class="note">${esc(el.reviewed.by)}</p>` : ''}`;
   }
   return { title: `${LABELS.kinds[el.kind]} ${esc(el.id)}`, uid, body: `${errors(snap)}<h2>状態</h2>${markList || '<p class="note">札なし</p>'}${act}${body}` };

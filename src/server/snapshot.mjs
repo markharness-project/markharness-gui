@@ -1,22 +1,12 @@
-import { existsSync } from 'node:fs';
-import { join } from 'node:path';
-import { readProject, revisionOf } from './project.mjs';
-import { readStatus } from './status.mjs';
-import { readStrictdoc, statementsByMid } from './strictdoc.mjs';
+import { revisionOf } from './project.mjs';
+import { readStatus, marksOf } from './status.mjs';
 
-export async function buildSnapshot({ project, bin, strictdoc: reuse }) {
+const EMPTY = { requirements: [], features: [], scenarios: [] };
+
+export async function buildSnapshot({ project, bin }) {
   const revision = revisionOf(project);
-  const p = readProject(project);
-  const featureUidById = new Map(p.features.map((f) => [f.id, f.uid]));
-  const usesStrictdoc = p.requirements.some((r) => r.body.mid) || existsSync(join(project, 'strictdoc_config.py'));
-  const [status, strictdoc] = await Promise.all([
-    readStatus(bin, project, featureUidById),
-    reuse !== undefined ? reuse : usesStrictdoc ? readStrictdoc(project) : null,
-  ]);
-  if (strictdoc?.documents) {
-    const byMid = statementsByMid(strictdoc);
-    for (const r of p.requirements) if (r.body.mid) r.body.statement = byMid.get(r.body.mid) ?? null;
-  }
-  const { loadErrors, ...rest } = p;
-  return { project, loadedAt: new Date().toISOString(), revision, ...rest, status, strictdoc, loadErrors };
+  const { json, failure } = await readStatus(bin, project);
+  const { errors = [], ...elements } = json ?? {};
+  const body = errors.length || failure ? EMPTY : elements;
+  return { project, loadedAt: new Date().toISOString(), revision, ...body, marks: marksOf(body), errors, failure: failure ?? null };
 }

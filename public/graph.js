@@ -18,14 +18,14 @@ function featuresAround(snap, focus) {
 
 const todoOf = (snap, uid) =>
   recording.has(uid) ? LABELS.recording
-  : (snap.status.elements?.[uid]?.marks ?? []).filter((m) => MARKS[m.name]?.reviewable).map((m) => MARKS[m.name].label).join('・');
+  : (snap.marks[uid] ?? []).filter((m) => MARKS[m.name]?.reviewable).map((m) => MARKS[m.name].label).join('・');
 
 export function buildGraph(snap, focus) {
   const feats = snap.features, scns = snap.scenarios;
   const featureUids = featuresAround(snap, focus);
   const fs = feats.filter((f) => featureUids.includes(f.uid));
   const ss = scns.filter((s) => featureUids.includes(s.feature));
-  const bs = snap.bindings.filter((b) => ss.some((s) => s.uid === b.case_uid));
+  const bs = ss.filter((s) => s.binding).map((s) => s.binding);
   const reqUids = new Set(fs.flatMap((f) => f.satisfies));
   if (focus) reqUids.add(focus);
   const rs = snap.requirements.filter((r) => reqUids.has(r.uid));
@@ -33,7 +33,7 @@ export function buildGraph(snap, focus) {
     ...rs.map((r) => ({ kind: 'requirement', id: r.uid, label: r.id, href: r.uid })),
     ...fs.map((f) => ({ kind: 'feature', id: f.uid, label: f.id, href: f.uid, todo: todoOf(snap, f.uid) })),
     ...ss.map((s) => ({ kind: 'scenario', id: s.uid, label: s.id, href: s.uid, todo: todoOf(snap, s.uid) })),
-    ...bs.map((b) => ({ kind: 'binding', id: `b:${b.case_uid}`, label: `${b.mode}: ${b.targets[0]?.path ?? '手動'}`, href: b.case_uid })),
+    ...bs.map((b) => ({ kind: 'binding', id: `b:${b.case_uid}`, label: `${b.mode}: ${b.targets?.[0].path ?? '手動'}`, href: b.case_uid })),
   ];
   const edges = [
     ...fs.flatMap((f) => f.satisfies.filter((u) => reqUids.has(u)).map((u) => [f.uid, u])),

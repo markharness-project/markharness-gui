@@ -50,7 +50,7 @@ test('完了条件5: API で review すると、CLI の status と git diff に�
     assert.equal(j.exitCode, 0, j.stderr);
     revision = j.snapshot.revision;
     assert.notEqual(revision, snap.revision);
-    const mine = Object.entries(j.snapshot.status.elements).find(([u]) => u === el.uid)?.[1].marks.map((m) => m.name) ?? [];
+    const mine = (j.snapshot.marks[el.uid] ?? []).map((m) => m.name);
     assert.ok(!mine.includes('unreviewed') && !mine.includes('suspect'), `GUI: ${mine}`);
     const row = statusRow(cli(dir, 'status').stdout, el.uid) ?? '';
     assert.ok(!/unreviewed|suspect/.test(row), `CLI: ${row}`);

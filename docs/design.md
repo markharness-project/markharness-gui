@@ -5,26 +5,23 @@ markharness のテスト知識（Requirement → Feature → Scenario → Bindin
 ## 不変の約束
 
 1. GUI は `.markharness/` に書かない。書き込みは `markharness review <UID>` を子プロセスで呼ぶことだけ。
-2. 判定状態（unreviewed、suspect、dangling、unguaranteed、binding_stale、unsatisfied、accepted_with_unknowns）は、`markharness status` の標準出力だけから取る。GUI は判定を計算しない。
-3. 要素の内容（本文、手順、期待結果、関係）は、`.markharness/` の YAML を `markharness/src/model.rs` の定義どおりに読む。
-4. 対象プロジェクトの中に、何も書かない。StrictDoc の export は OS の一時ディレクトリに書き、読んだら消す。
-5. 確認は「人が見た内容」の記録である。画面に出した時点の `revision` と今の `revision` が違えば、記録せず 409 を返す。
+2. 判定状態と、要素の内容（要求の本文、展開後の手順、期待結果、関係、Binding）は、`markharness status --json` の出力だけから取る。GUI は判定を計算せず、YAML も StrictDoc も読まない。出力の形は markharness の `spec/Formatting.md` の「status --json の出力」で決まる。
+3. 対象プロジェクトの中に、何も書かない。
+4. 確認は「人が見た内容」の記録である。画面に出した時点の `revision` と今の `revision` が違えば、記録せず 409 を返す。
 
 ## 構成
 
-Node 24 の標準 `http` と素の ES モジュール。実行時の依存は `yaml` だけ。build の手順は無い。
+Node 24 の標準 `http` と素の ES モジュール。実行時の依存は無い（`yaml` はテストのデータを作るときだけ使う）。build の手順は無い。
 
 ```
 bin/markharness-gui.mjs       引数を読み、サーバーを起動する（境界: 引数の検証はここだけ）
 src/server/
-  model.mjs                   YAML → 要素（model.rs に合わせる。純粋関数）
-  project.mjs                 .markharness/ を読む（fs の殻）と revision の計算
-  status.mjs                  status 出力のパース（純粋関数）と実行
-  strictdoc.mjs               export JSON を一時ディレクトリに書いて読む
-  snapshot.mjs                上の3つを並列に呼んで Snapshot を組む
+  project.mjs                 revision の計算
+  status.mjs                  status --json の実行と、判定状態から札を作る処理（純粋関数）
+  snapshot.mjs                上の2つから Snapshot を組む
   http.mjs                    経路、Host 検査、静的ファイル
 public/                       index.html、app.js、views、graph、labels、style.css
-test/                         node:test（パーサーの単体、CLI オラクルとの結合）
+test/                         node:test（札を作る処理の単体、CLI オラクルとの結合）
 e2e/                          Playwright（完了条件1〜5とスクリーンショット）
 ```
 
@@ -36,38 +33,24 @@ type Snapshot = {
   project: string                       // 絶対パス
   loadedAt: string
   revision: string                      // .markharness/（generated を除く）と *.sdoc の内容の sha256
-  requirements: Requirement[]           // { uid, id, status, origin, body: {statement} | {mid, statement|null}, unknowns }
-  features: Feature[]                   // { uid, id, title, authored_by, description, satisfies: Uid[], procedures, reviewed|null, path }
-  scenarios: Scenario[]                 // { uid, id, title, feature: Uid, authored_by, steps, results, reviewed|null, path }
-  bindings: Binding[]                   // { case_uid, mode: 'manual'|'automated', targets: {path, keyword}[] }
-  status: StatusReport | { error: string, exitCode: number }
-  strictdoc: { documents: SdDocument[] } | { error: string } | null   // null = StrictDoc を使っていない
-  loadErrors: string[]                  // 読めなかった YAML。画面にそのまま出す
+  requirements: Requirement[]           // status --json の requirements をそのまま。statement は StrictDoc から引いた本文を含む
+  features: Feature[]                   // status --json の features をそのまま
+  scenarios: Scenario[]                 // status --json の scenarios をそのまま。expanded_steps と binding を持つ
+  marks: Record<Uid, Mark[]>            // 要素ごとの札。states から作る
+  errors: { path: string, message: string }[]       // 構造エラー（終了コード 1）。このとき要素は空
+  failure: { exitCode: number, message: string } | null   // 終了コード 2 などの失敗。標準エラーをそのまま入れる
 }
-type StatusReport = {
-  requirements: Record<string, string[]>          // 表示ID → 札（unsatisfied、accepted_with_unknowns）
-  elements: Record<Uid, { kind: 'feature'|'scenario', marks: Mark[] }>   // UID で重複を除く
-  missingRequirements: Uid[]
-  summary: { listed: number, requirements: number, manual: number, scenarios: number }
-  raw: string                                     // 画面の「status の出力」に原文で出す
-}
-type Mark = { name: MarkName, detail: string | null }   // 'unreviewed (…)' の括弧の中が detail
-type MarkName = 'unreviewed'|'suspect'|'dangling'|'unguaranteed'|'binding_stale'
+type Mark = { name: MarkName, detail: string | null }   // detail は、原因を日本語にした説明
+type MarkName = 'unreviewed'|'suspect'|'dangling'|'unguaranteed'|'binding_stale'|'unsatisfied'|'accepted_with_unknowns'
 ```
 
 札の名前、画面の文言、確認できるかどうかは、`public/labels.js` の1つの表に置く。条件分岐を画面ごとに書かない。
 
-### status 出力のパース
+### 判定状態から札を作る
 
-行の形は `markharness/src/cli.rs` の `print_report` で決まる。
+`states` の1つ1つが、札の1つの原因になる。同じ状態の原因が複数あれば（たとえば2つの要求の本文が変わった機能の `suspect`）、札は1つにまとめ、説明を「、」で並べる。説明に出す UID は表示 ID に直す。存在しない要求は、UID の後に「（存在しない）」と書く。
 
-- 要求: `<id>` または `<id> [<札>, …]`
-- 存在しない要求: `(missing requirement <UID>)`
-- 機能: `  feature <id>[ [<UID>]][: <marks>]`。UID は確認できるときだけ出る。出ないときは表示IDから UID を引く。
-- Scenario: `    scenario <id> (<undeclared|manual|automated>) [<UID>][: <marks>]`
-- marks は `, ` で区切るが、括弧の中にも `, ` と `; ` がある。区切りは「`, ` の後に既知の札の名前が続く位置」だけとする。
-- 末尾: `Listed N of M requirements.` と `Manual verification: X of Y scenarios.`
-- 終了コード 2 は失敗。stderr を `status.error` にそのまま入れる。
+手動の Binding の `targets` は `null` である（ファイルに書けない項目なので、値が無い）。画面では、検証先なしとして扱う。
 
 ## HTTP
 
@@ -87,7 +70,7 @@ type MarkName = 'unreviewed'|'suspect'|'dangling'|'unguaranteed'|'binding_stale'
 - `#/graph` 関係グラフ: 4列の SVG。焦点の要素を選ぶと、その近傍だけを描く。ノードを押すと、右のパネルに詳細を開く（`?focus=` と `?sel=`）。選んでいる間は、グラフの上の1行に、選んだ要素から上流の要求・機能・Scenario を並べる（パンくず）。名前を押すと、選択は変えずに、グラフをそのノードまでスクロールして光らせる。要求が2件以上なら「要求 2件 ▾」に畳み、押したときだけ一覧をグラフの上に重ねて開く。一覧が開いている間、Esc は一覧だけを閉じる。行は折り返さず、収まらない分は末尾を「…」で切る。選んでいないときは、この行を空けておく。行が出入りしてグラフが上下に動かないようにするため。
 - `#/el/<UID>` 詳細: 要素の内容、上下の関係、近傍のグラフ、status の札、「確認する」。確認待ちの一覧から開く。
 
-2026-12-18 に、知識（要求からの木）と StrictDoc（export の文書）の画面を外した。確認の作業は関係グラフと確認待ちで足り、知識は関係グラフの「（全体）」と重なり、StrictDoc の文書は `strictdoc server` で読める。必要になったら git の履歴から戻す。StrictDoc の export は、要求の本文を引くために今も読む。
+2026-12-18 に、知識（要求からの木）と StrictDoc（export の文書）の画面を外した。確認の作業は関係グラフと確認待ちで足り、知識は関係グラフの「（全体）」と重なり、StrictDoc の文書は `strictdoc server` で読める。必要になったら git の履歴から戻す。2026-12-20 に、要求の本文も `status --json` から取るようにし、GUI は StrictDoc を呼ばなくなった。
 
 ## 利用者が決めたこと（2026-12-14）
 

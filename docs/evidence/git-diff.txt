@@ -1,16 +1,22 @@
  M .markharness/features/report/report-21.yml
 
 diff --git a/.markharness/features/report/report-21.yml b/.markharness/features/report/report-21.yml
-index d8c3d8f..1bd2d0c 100644
+index 472771e..0c62042 100644
 --- a/.markharness/features/report/report-21.yml
 +++ b/.markharness/features/report/report-21.yml
-@@ -18,3 +18,9 @@ results:
+@@ -18,3 +18,15 @@ results:
  - レポート 21 の欄 2 が表示される
  - レポート 21 の欄 3 が表示される
  - レポート 21 の欄 4 が表示される
 +reviewed:
 +  by: gui-test
 +  case_revision: 6c7cea729fb56b5ac3df1b3e9d3a1d3374fb61d0c16d5cbddcce6483d21e6a51
-+  feature_uid: 01MA3QFMZ9Y4E2776KD2J2SAR9
++  feature_uid: 01MA819KWT2JWQ03SE382MR0M9
 +  feature_description: 8442b1af790bb24074a7c1cabd58985e6f5520b0867b037730abd7be01cb938d
 +  authored_by: ai
++  binding:
++    mode: automated
++    targets:
++    - path: tests/report.test.js
++      keyword: report-21
++      fingerprint: d12f81443ebc3e0e897147c5a63f22f0cc6454c9014fd6b10aebb8ce1a233613

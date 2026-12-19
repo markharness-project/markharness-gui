@@ -8,7 +8,7 @@ after(cleanup);
 test('完了条件4: GUI の unreviewed / suspect の UID 集合が、CLI の一括 review の対象と一致する', async () => {
   const a = makeProject();
   const snap = await buildSnapshot({ project: a, bin: BIN });
-  assert.ok(!snap.status.error, snap.status.error);
+  assert.ok(!snap.failure && !snap.errors.length, JSON.stringify(snap.failure ?? snap.errors));
   for (const [name, flag] of [['unreviewed', '--all-unreviewed'], ['suspect', '--all-suspect']]) {
     const gui = uidsWith(snap, name), want = bulkReviewTargets(flag);
     assert.ok(want.size > 0, `${name} のオラクルが空`);
@@ -31,7 +31,7 @@ function reviewAllThenEditOneOfEach(dir) {
 test('完了条件4: 確認と変更が混ざった状態でも、UID 集合が CLI の一括 review の対象と一致する', async () => {
   const a = makeProject(reviewAllThenEditOneOfEach);
   const snap = await buildSnapshot({ project: a, bin: BIN });
-  assert.ok(!snap.status.error, snap.status.error);
+  assert.ok(!snap.failure && !snap.errors.length, JSON.stringify(snap.failure ?? snap.errors));
   for (const [name, flag] of [['unreviewed', '--all-unreviewed'], ['suspect', '--all-suspect']]) {
     const gui = uidsWith(snap, name), want = bulkReviewTargets(flag, reviewAllThenEditOneOfEach);
     assert.ok(want.size > 0 && want.size < 20, `${name} のオラクルが想定外の大きさ: ${want.size}`);

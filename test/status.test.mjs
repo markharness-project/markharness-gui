@@ -1,38 +1,44 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { parseStatus, parseMarks } from '../src/server/status.mjs';
+import { marksOf } from '../src/server/status.mjs';
 
-const fixture = (n) => readFileSync(new URL(`./fixtures/${n}`, import.meta.url), 'utf8');
-const withMark = (r, name) => Object.entries(r.elements).filter(([, e]) => e.marks.some((m) => m.name === name));
+const R1 = '01AAAAAAAAAAAAAAAAAAAAAAR1', R2 = '01AAAAAAAAAAAAAAAAAAAAAAR2', F = '01AAAAAAAAAAAAAAAAAAAAAAAF', S = '01AAAAAAAAAAAAAAAAAAAAAAAS';
+const GONE = '01AAAAAAAAAAAAAAAAAAAAGONE';
+const json = {
+  requirements: [
+    { uid: R1, id: 'req-a', states: [{ state: 'accepted_with_unknowns' }] },
+    { uid: R2, id: 'req-b', states: [] },
+  ],
+  features: [{
+    uid: F, id: 'feat', states: [
+      { state: 'suspect', requirement: R1 }, { state: 'suspect', requirement: R2 },
+      { state: 'dangling', requirement: GONE },
+      { state: 'unguaranteed', reason: 'undeclared', scenario: S },
+    ],
+  }],
+  scenarios: [{
+    uid: S, id: 'scn', states: [
+      { state: 'unreviewed', reason: 'verification', path: null, reviewed: 'undeclared', now: 'automated' },
+      { state: 'unreviewed', reason: 'content', path: 'tests/a.js', reviewed: null, now: null },
+      { state: 'binding_stale', path: 'tests/a.js', keyword: 'k', reason: 'keyword_not_found' },
+    ],
+  }],
+};
 
-test('clone: 174 unreviewed と 3 suspect を UID の重複なしで数える', () => {
-  const r = parseStatus(fixture('status-clone.txt'));
-  assert.equal(withMark(r, 'unreviewed').filter(([, e]) => e.kind === 'scenario').length, 174);
-  assert.equal(withMark(r, 'suspect').length, 3);
-  assert.deepEqual(r.summary, { listed: 76, requirements: 76, manual: 2, scenarios: 174 });
+test('同じ状態の原因は1つの札にまとめ、UID は表示 ID にして説明に並べる', () => {
+  const m = marksOf(json);
+  assert.deepEqual(m[F], [
+    { name: 'suspect', detail: '要求 req-a の本文が、確認時と違う、要求 req-b の本文が、確認時と違う' },
+    { name: 'dangling', detail: `要求 ${GONE}（存在しない） が rejected か、存在しない` },
+    { name: 'unguaranteed', detail: 'Scenario scn に検証手段の宣言が無い' },
+  ]);
+  assert.deepEqual(m[S].map((x) => x.name), ['unreviewed', 'binding_stale']);
+  assert.equal(m[S][0].detail, '検証手段の種別が、確認時の undeclared から automated に変わった、検証先 tests/a.js の内容が、確認時と違う');
+  assert.equal(m[S][1].detail, 'tests/a.js#k: キーワードが見つからない');
 });
 
-test('UID の無い機能行は表示IDから引く', () => {
-  const r = parseStatus(fixture('status-marks.txt'), new Map([['feature-review', 'F'.repeat(26)]]));
-  assert.ok(r.elements['F'.repeat(26)].marks.some((m) => m.name === 'unguaranteed'));
-});
-
-test('札の分割は、既知の札の名前が続く ", " だけ', () => {
-  const marks = parseMarks('unreviewed, binding_stale (a.rs#fn f(: fingerprint differs; b.rs#fn g(: x, y), unguaranteed (no scenario)');
-  assert.deepEqual(marks.map((m) => m.name), ['unreviewed', 'binding_stale', 'unguaranteed']);
-  assert.equal(marks[1].detail, 'a.rs#fn f(: fingerprint differs; b.rs#fn g(: x, y');
-});
-
-test('marks fixture: dangling、unguaranteed、binding_stale を拾う', () => {
-  const r = parseStatus(fixture('status-marks.txt'));
-  for (const n of ['dangling', 'unguaranteed', 'binding_stale']) assert.ok(withMark(r, n).length > 0, n);
-  const stale = withMark(r, 'binding_stale')[0][1].marks.find((m) => m.name === 'binding_stale');
-  assert.match(stale.detail, /fingerprint differs/);
-});
-
-test('mutated fixture もパースできる', () => {
-  const r = parseStatus(fixture('status-mutated.txt'));
-  assert.ok(withMark(r, 'suspect').length > 0);
-  assert.equal(r.summary.requirements, 76);
+test('札の無い要素も、空の札の配列を持つ', () => {
+  const m = marksOf(json);
+  assert.deepEqual(m[R2], []);
+  assert.deepEqual(m[R1], [{ name: 'accepted_with_unknowns', detail: null }]);
 });

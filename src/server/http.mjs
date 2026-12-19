@@ -14,10 +14,9 @@ export function createApp({ project, bin }) {
   let queue = Promise.resolve();
   const oneAtATime = (fn) => (queue = queue.then(fn, fn));
   // 表示した内容から、この GUI 自身の review だけでたどり着いた revision の集合。外での編集が入ると作り直す。
-  // 集合の中の revision はどれも StrictDoc のファイルが同じなので、組み直しで StrictDoc の結果を使い回せる。
   let ownLineage = new Set();
-  const rebuild = async (strictdoc) => {
-    snapshot = await buildSnapshot({ project, bin, strictdoc });
+  const rebuild = async () => {
+    snapshot = await buildSnapshot({ project, bin });
     if (!ownLineage.has(snapshot.revision)) ownLineage = new Set([snapshot.revision]);
     return snapshot;
   };
@@ -34,7 +33,7 @@ export function createApp({ project, bin }) {
     const uids = [...new Set(accepted.map((w) => w.uid))];
     const r = await run(bin, ['review', ...uids], project);
     ownLineage.add(revisionOf(project));
-    await rebuild(snapshot.strictdoc);
+    await rebuild();
     for (const w of accepted) w.reply([200, { ...r, uids, snapshot }]);
   });
   const review = (uid, revision) => new Promise((reply) => { waiting.push({ uid, revision, reply }); recordWaiting(); });

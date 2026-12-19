@@ -15,9 +15,6 @@ export const MARKS = {
   dangling: { label: '宙づり', reviewable: false },
   unguaranteed: { label: '保証なし', reviewable: false },
   binding_stale: { label: 'Binding 古い', reviewable: false },
-};
-
-export const REQUIREMENT_TAGS = {
-  unsatisfied: '未充足',
-  accepted_with_unknowns: '未解決の疑問あり',
+  unsatisfied: { label: '未充足', reviewable: false },
+  accepted_with_unknowns: { label: '未解決の疑問あり', reviewable: false },
 };

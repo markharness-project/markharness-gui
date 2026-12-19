@@ -1,41 +1,8 @@
-import { readdirSync, readFileSync, existsSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, relative, sep } from 'node:path';
-import { parseRequirement, parseFeature, parseScenario, parseBinding } from './model.mjs';
 
-const ymls = (dir) => (existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.yml')).sort() : []);
 const posix = (p) => p.split(sep).join('/');
-
-export function readProject(root) {
-  const base = join(root, '.markharness');
-  const loadErrors = [];
-  const out = { requirements: [], features: [], scenarios: [], bindings: [], loadErrors };
-  const load = (file, fn) => {
-    try { return fn(readFileSync(file, 'utf8'), posix(relative(root, file))); }
-    catch (e) { loadErrors.push(`${posix(relative(root, file))}: ${e.message}`); return null; }
-  };
-  for (const f of ymls(join(base, 'requirements'))) {
-    const r = load(join(base, 'requirements', f), (t) => parseRequirement(t));
-    if (r) out.requirements.push(r);
-  }
-  const featureDirs = existsSync(join(base, 'features')) ? readdirSync(join(base, 'features'), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort() : [];
-  const uidById = new Map();
-  for (const d of featureDirs) {
-    const f = load(join(base, 'features', d, 'feature.yml'), parseFeature);
-    if (f) { out.features.push(f); uidById.set(f.id, f.uid); }
-  }
-  for (const d of featureDirs) {
-    for (const f of ymls(join(base, 'features', d)).filter((n) => n !== 'feature.yml')) {
-      const s = load(join(base, 'features', d, f), (t, p) => parseScenario(t, p, uidById, d));
-      if (s) out.scenarios.push(s);
-    }
-  }
-  for (const f of ymls(join(base, 'bindings'))) {
-    const b = load(join(base, 'bindings', f), parseBinding);
-    if (b) out.bindings.push(b);
-  }
-  return out;
-}
 
 function* revisionInputs(dir, root) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {

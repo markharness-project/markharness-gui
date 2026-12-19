@@ -1,40 +1,5 @@
-// 行の形は markharness/src/cli.rs の print_report。
+// 出力の形は markharness の spec/Formatting.md の「status --json の出力」。
 import { spawn } from 'node:child_process';
-
-const MARKS = ['unreviewed', 'suspect', 'dangling', 'unguaranteed', 'binding_stale'];
-const SPLIT = new RegExp(`, (?=(?:${MARKS.join('|')})(?: \\(|$))`);
-const UID = '[0-9A-Z]{26}';
-
-export function parseMarks(text) {
-  return text.split(SPLIT).map((m) => {
-    const x = /^(\w+)(?: \((.*)\))?$/s.exec(m);
-    return { name: x[1], detail: x[2] ?? null };
-  });
-}
-
-function addMarks(entry, marks) {
-  for (const m of marks) if (!entry.marks.some((e) => e.name === m.name && e.detail === m.detail)) entry.marks.push(m);
-}
-
-export function parseStatus(raw, featureUidById = new Map()) {
-  const report = { requirements: {}, elements: {}, missingRequirements: [], summary: null, raw };
-  const touch = (uid, kind, marks) => {
-    const e = (report.elements[uid] ??= { kind, marks: [] });
-    addMarks(e, marks);
-  };
-  for (const line of raw.split(/\r?\n/)) {
-    let m;
-    if ((m = /^\(missing requirement (\S+)\)$/.exec(line))) report.missingRequirements.push(m[1]);
-    else if ((m = /^Listed (\d+) of (\d+) requirements\.$/.exec(line))) report.summary = { ...report.summary, listed: +m[1], requirements: +m[2] };
-    else if ((m = /^Manual verification: (\d+) of (\d+) scenarios\.$/.exec(line))) report.summary = { ...report.summary, manual: +m[1], scenarios: +m[2] };
-    else if ((m = new RegExp(`^  feature (\\S+?)(?: \\[(${UID})\\])?(?:: (.*))?$`).exec(line))) {
-      const uid = m[2] ?? featureUidById.get(m[1]);
-      if (uid) touch(uid, 'feature', m[3] ? parseMarks(m[3]) : []);
-    } else if ((m = new RegExp(`^    scenario (\\S+) \\((\\w+)\\) \\[(${UID})\\](?:: (.*))?$`).exec(line))) touch(m[3], 'scenario', m[4] ? parseMarks(m[4]) : []);
-    else if ((m = /^(\S+)(?: \[(.*)\])?$/.exec(line))) report.requirements[m[1]] = m[2] ? m[2].split(', ') : [];
-  }
-  return report;
-}
 
 export function run(cmd, args, cwd) {
   return new Promise((resolve) => {
@@ -49,8 +14,50 @@ export function run(cmd, args, cwd) {
   });
 }
 
-export async function readStatus(bin, root, featureUidById) {
-  const r = await run(bin, ['status'], root);
-  if (r.exitCode !== 0 && r.exitCode !== 1) return { error: r.stderr || r.stdout, exitCode: r.exitCode };
-  return parseStatus(r.stdout, featureUidById);
+// 終了コード 0 は要素、1 は構造エラー、それ以外は失敗（標準出力は空で、理由は標準エラー）。
+export async function readStatus(bin, root) {
+  const r = await run(bin, ['status', '--json'], root);
+  if (r.exitCode === 0 || r.exitCode === 1) {
+    try { return { json: JSON.parse(r.stdout) }; } catch {}
+  }
+  return { failure: { exitCode: r.exitCode, message: r.stderr || r.stdout } };
+}
+
+const UNREVIEWED = {
+  not_reviewed: () => '確認したことがない',
+  case_revision: () => '展開後の手順か期待結果が、確認時と違う',
+  feature: () => '所属する機能が、確認時と違う',
+  authored_by: () => 'authored_by が、確認時と違う',
+  verification: (s) => `検証手段の種別が、確認時の ${s.reviewed} から ${s.now} に変わった`,
+  targets: () => '検証先が、確認時と違う',
+  content: (s) => `検証先 ${s.path} の内容が、確認時と違う`,
+};
+
+// 判定状態の1つを、札の説明の文にする。id は UID を表示 ID に直す。
+function detailOf(s, id) {
+  if (s.state === 'suspect' && s.requirement) return `要求 ${id(s.requirement)} の本文が、確認時と違う`;
+  if (s.state === 'dangling') return `要求 ${id(s.requirement)} が rejected か、存在しない`;
+  if (s.state === 'unguaranteed') return s.reason === 'no_scenario' ? 'Scenario が無い' : `Scenario ${id(s.scenario)} に検証手段の宣言が無い`;
+  if (s.state === 'unreviewed' && s.reason) return UNREVIEWED[s.reason]?.(s) ?? s.reason;
+  if (s.state === 'binding_stale') return `${s.path}#${s.keyword}: ${s.reason === 'not_regular_file' ? 'ファイルが無い' : 'キーワードが見つからない'}`;
+  return null;
+}
+
+// UID ごとの札。同じ状態の原因が複数あれば、1つの札にまとめ、説明を並べる。
+export function marksOf(json) {
+  const all = [...json.requirements, ...json.features, ...json.scenarios];
+  const ids = new Map(all.map((e) => [e.uid, e.id]));
+  const id = (uid) => ids.get(uid) ?? `${uid}（存在しない）`;
+  const out = {};
+  for (const e of all) {
+    const marks = [];
+    for (const s of e.states) {
+      const detail = detailOf(s, id);
+      const m = marks.find((x) => x.name === s.state);
+      if (!m) marks.push({ name: s.state, detail });
+      else if (detail) m.detail = m.detail ? `${m.detail}、${detail}` : detail;
+    }
+    out[e.uid] = marks;
+  }
+  return out;
 }

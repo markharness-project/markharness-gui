@@ -3,7 +3,6 @@ import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { stringify } from 'yaml';
-import { readProject } from '../src/server/project.mjs';
 
 export const BIN = process.env.MARKHARNESS_BIN ?? 'markharness';
 const UID = '[0-9A-Z]{26}';
@@ -24,10 +23,8 @@ export function apply(dir, input) {
   must(dir, 'apply', 'input.yml');
   rmSync(join(dir, 'input.yml'));
 }
-export const uidOf = (dir, id) => {
-  const p = readProject(dir);
-  return [...p.requirements, ...p.features, ...p.scenarios].find((e) => e.id === id).uid;
-};
+const elements = (dir) => { const j = JSON.parse(must(dir, 'status', '--json').stdout); return [...j.requirements, ...j.features, ...j.scenarios]; };
+export const uidOf = (dir, id) => elements(dir).find((e) => e.id === id).uid;
 
 const reportScenario = (i) => {
   const n = String(i).padStart(2, '0');
@@ -39,6 +36,7 @@ const reportScenario = (i) => {
 // テストのデータ。宣言を markharness のコマンドに通して作る。
 // - login: 共通手順を使う Scenario。要求の本文を確認の後に変えたので、機能は要再確認。login-ng と logout には Binding が無い。
 // - report: Scenario の数は、関係グラフが縦にスクロールするだけある。Scenario は長く、パネルの本文が縦にスクロールする。2つの要求を満たすので、関係グラフで要求が重なる。21〜40 は確認の後に足したので、未確認。report-02 の Binding は手動、ほかは自動。
+// Binding は確認の前に宣言する。確認の後に宣言すると、検証手段が確認時と違うので、その Scenario は未確認になる。
 function buildFixture(dir) {
   git(dir, 'init', '--quiet');
   git(dir, 'config', 'user.name', 'gui-test');
@@ -67,20 +65,21 @@ function buildFixture(dir) {
       },
     ],
   });
-  must(dir, 'review', '--all-unreviewed', '--by', 'fixture');
-  apply(dir, { features: [{ uid: uidOf(dir, 'report'), scenarios: Array.from({ length: 20 }, (_, i) => reportScenario(i + 21)) }] });
-  apply(dir, { requirements: [{ uid: uidOf(dir, 'req-login'), statement: '利用者はパスワードでログインできる。\n' }] });
-  const reports = readProject(dir).scenarios.filter((s) => s.id.startsWith('report-'));
   mkdirSync(join(dir, 'tests'));
   writeFileSync(join(dir, 'tests', 'login.test.js'), "test('login-ok', () => {});\n");
-  writeFileSync(join(dir, 'tests', 'report.test.js'), reports.map((s) => `test('${s.id}', () => {});\n`).join(''));
-  git(dir, 'add', '-A');
-  git(dir, 'commit', '--quiet', '-m', 'tests');
+  writeFileSync(join(dir, 'tests', 'report.test.js'), Array.from({ length: 40 }, (_, i) => `test('report-${String(i + 1).padStart(2, '0')}', () => {});\n`).join(''));
+  const bindReports = () => {
+    for (const s of elements(dir).filter((e) => /^report-/.test(e.id) && !e.binding)) {
+      if (s.id === 'report-02') must(dir, 'bind', s.uid, '--mode', 'manual');
+      else must(dir, 'bind', s.uid, '--mode', 'automated', '--target', `tests/report.test.js#${s.id}`);
+    }
+  };
   must(dir, 'bind', uidOf(dir, 'login-ok'), '--mode', 'automated', '--target', 'tests/login.test.js#login-ok');
-  for (const s of reports) {
-    if (s.id === 'report-02') must(dir, 'bind', s.uid, '--mode', 'manual');
-    else must(dir, 'bind', s.uid, '--mode', 'automated', '--target', `tests/report.test.js#${s.id}`);
-  }
+  bindReports();
+  must(dir, 'review', '--all-unreviewed', '--by', 'fixture');
+  apply(dir, { features: [{ uid: uidOf(dir, 'report'), scenarios: Array.from({ length: 20 }, (_, i) => reportScenario(i + 21)) }] });
+  bindReports();
+  apply(dir, { requirements: [{ uid: uidOf(dir, 'req-login'), statement: '利用者はパスワードでログインできる。\n' }] });
   must(dir, 'build');
   git(dir, 'add', '-A');
   git(dir, 'commit', '--quiet', '-m', 'fixture');
@@ -113,7 +112,7 @@ export function bulkReviewTargets(flag, prepare) {
 export const statusRow = (stdout, uid) => stdout.split('\n').find((l) => l.includes(`[${uid}]`));
 
 export const uidsWith = (snap, name) =>
-  new Set(Object.entries(snap.status.elements).filter(([, e]) => e.marks.some((m) => m.name === name)).map(([u]) => u));
+  new Set(Object.entries(snap.marks).filter(([, marks]) => marks.some((m) => m.name === name)).map(([u]) => u));
 
 export function diff(a, b) {
   return { onlyGui: [...a].filter((x) => !b.has(x)), onlyOracle: [...b].filter((x) => !a.has(x)) };
