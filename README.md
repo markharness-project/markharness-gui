@@ -18,6 +18,10 @@ npm start -- --project <markharness のプロジェクトのパス> [--markharne
 
 表示された URL（`http://127.0.0.1:4173/`）をブラウザで開きます。`127.0.0.1` だけで待ち受けます。読み込みのたびに `markharness status --json` を1回呼びます。プロジェクトが StrictDoc を使うと、数秒かかります。
 
+最初の画面は確認待ちです。要素ごとに、最後に確認したときの内容と今の内容の差分が出ます。見た要素に「Viewed」の印を付け、「Viewed の n 件を確認する」を押すと、印を付けた要素だけを記録します。確認したときの内容は、過去の版を OS の一時ディレクトリに取り出して `markharness status --json` を呼んで求めるので、最初の1件は数秒から数十秒かかります。
+
+Viewed の印はブラウザの localStorage に置きます。サーバーを起動し直しても残ります。localStorage はアドレスごとに分かれるので、`127.0.0.1` で付けた印は `localhost` で開くと見えません。同じアドレスで開いてください。
+
 画面の用語は `public/labels.js` の表にあります。「確認」を「承認」にするには、その表の `TERM` を書き換えます。
 
 ## テスト
@@ -25,6 +29,6 @@ npm start -- --project <markharness のプロジェクトのパス> [--markharne
 どちらも、テスト用の小さなプロジェクトを OS の一時ディレクトリに作って使います。作り方は `test/helpers.mjs` の `buildFixture` にあります。要求・機能・Scenario の宣言を `markharness` の `init`・`apply`・`bind`・`review`・`build` に通して作るので、確認待ちや要再確認の状態も `markharness` 自身が作ります。ほかのリポジトリのデータは使いません。必要なのは `markharness` の実行ファイルと git だけです。実行ファイルは `PATH` から探します。別の場所にあるときは `MARKHARNESS_BIN` で指します。
 
 ```
-npm test        # node:test。判定状態から札を作る処理の単体、CLI オラクルとの突き合わせ、HTTP API
-npm run e2e     # Playwright（システムの Chrome を使う）。完了条件1〜5。docs/evidence/ にスクリーンショットを書く
+npm test        # node:test。判定状態から札を作る処理の単体、CLI オラクルとの突き合わせ、差分の基準、HTTP API
+npm run e2e     # Playwright（システムの Chrome を使う）。完了条件1〜5 と、確認待ちの端の場合。docs/evidence/ にスクリーンショットを書く
 ```

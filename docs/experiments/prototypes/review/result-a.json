@@ -1,0 +1,769 @@
+{
+ "head": "1b48677",
+ "nowMs": 5144,
+ "rows": [
+  {
+   "id": "status-json",
+   "uid": "01MA2WFEA6JK5NXE4B2SS8811R",
+   "states": [
+    {
+     "state": "unreviewed"
+    },
+    {
+     "state": "suspect",
+     "requirement": "01M9ASS3P8HDRZT8RV9RWGJXV1"
+    },
+    {
+     "state": "unguaranteed",
+     "reason": "undeclared",
+     "scenario": "01MABYM12RRX93Y11AVKKXB79J"
+    }
+   ],
+   "kind": "found",
+   "base": "1917c29",
+   "ahead": 50,
+   "firstTouch": "fb7d48e",
+   "fields": {
+    "description": "6416545a12ee395c0897f1f1e89a1e3e5d9c4025",
+    "satisfies": "6416545a12ee395c0897f1f1e89a1e3e5d9c4025",
+    "authored_by": "6416545a12ee395c0897f1f1e89a1e3e5d9c4025",
+    "statement:01M9ASS3P8HDRZT8RV9RWGJXV1": "6416545a12ee395c0897f1f1e89a1e3e5d9c4025"
+   },
+   "tried": [
+    "1917c29(x)",
+    "ed952be(x)",
+    "6416545"
+   ],
+   "values": {
+    "description": {
+     "before": "外の道具は、`status --json` を実行する。\n`status --json` は、要求・機能・Scenario を、判定状態の有無にかかわらず、すべて1件ずつ JSON で出す。\n各要素には、保存したファイルの項目、判定に使った内容(要求の本文、展開後の手順、現在の fingerprint)、判定状態が入る。\n判定状態は、理由を決まった語の項目として持つ。\n構造エラーがあれば、要素の代わりに、構造エラーを JSON で出す。\n",
+     "after": "外の道具は、`status --json` を実行する。\n`status --json` は、要求・機能・Scenario を、判定状態の有無にかかわらず、すべて1件ずつ JSON で出す。\n各要素には、保存したファイルの項目、判定に使った内容(要求の本文、展開後の手順、現在の fingerprint)、判定状態が入る。\n判定状態は、理由を決まった語の項目として持つ。\n構造エラーがあれば、要素の代わりに、構造エラーを JSON で出す。\n出力は、構造エラーのときも含めて、形の版を持つ。\n"
+    },
+    "satisfies": {
+     "before": [
+      "01M9ASS3P8HDRZT8RV9RWGJXV1"
+     ],
+     "after": [
+      "01M9ASS3P8HDRZT8RV9RWGJXV1"
+     ]
+    },
+    "authored_by": {
+     "before": "ai",
+     "after": "ai"
+    },
+    "statement:01M9ASS3P8HDRZT8RV9RWGJXV1": {
+     "before": "``status --json`` は、要素と判定状態を、JSONで標準出力に出すこと。出力は次を満たし、形は ``spec/Formatting.md`` の「status --json の出力」に従うこと。\n\n- 要求、Feature、Scenario を、判定状態の有無にかかわらず、すべて1件ずつ出す。Bindingは、それが検証するScenarioの中に出す。\n- 各要素は、保存したファイルの項目、判定に使った値、判定状態を持つ。判定に使った値は、要求の本文( ``source`` を持つ要求では、MIDで引いたSTATEMENT)、Scenarioの展開後の手順、現在のfingerprintである。\n- 要素間の関係は、UIDで表す。\n- 判定状態は、理由を、決まった語の項目として持つ。\n- 構造エラーがあるときは、要素を出さず、構造エラーごとに、ファイルのパスとメッセージを出す。\n\n``--json`` は、 ``--fail-on`` の終了コードと、構造エラーのときの終了コードを変えないこと。\n",
+     "after": "``status --json`` は、要素と判定状態を、JSONで標準出力に出すこと。出力は次を満たし、形は ``spec/Formatting.md`` の「status --json の出力」に従うこと。\n\n- 要求、Feature、Scenario を、判定状態の有無にかかわらず、すべて1件ずつ出す。Bindingは、それが検証するScenarioの中に出す。\n- 各要素は、保存したファイルの項目、判定に使った値、判定状態を持つ。判定に使った値は、要求の本文( ``source`` を持つ要求では、MIDで引いたSTATEMENT)、Scenarioの展開後の手順、現在のfingerprintである。\n- 要素間の関係は、UIDで表す。\n- 判定状態は、理由を、決まった語の項目として持つ。\n- 構造エラーがあるときは、要素を出さず、構造エラーごとに、ファイルのパスとメッセージを出す。\n- 出力の形の版を、整数で出す。構造エラーがあるときも出す。\n\n``--json`` は、 ``--fail-on`` の終了コードと、構造エラーのときの終了コードを変えないこと。\n"
+    }
+   },
+   "result": {
+    "description": {
+     "at": "6416545",
+     "changed": true,
+     "headMinus1Same": true
+    },
+    "satisfies": {
+     "at": "6416545",
+     "changed": false,
+     "headMinus1Same": true
+    },
+    "authored_by": {
+     "at": "6416545",
+     "changed": false,
+     "headMinus1Same": true
+    },
+    "statement:01M9ASS3P8HDRZT8RV9RWGJXV1": {
+     "at": "6416545",
+     "changed": true,
+     "headMinus1Same": false
+    }
+   },
+   "commitsTouching": 11
+  },
+  {
+   "id": "json-binding-stale-is-given-per-target",
+   "uid": "01MA2WFEA7R7NSW3N9EGTJTJH6",
+   "states": [
+    {
+     "state": "suspect"
+    }
+   ],
+   "kind": "found",
+   "base": "b9872a8",
+   "ahead": 18,
+   "firstTouch": "062ffe8",
+   "fields": {
+    "feature_description": "b9872a8c4a0638245d819139b56c73807bab27b4"
+   },
+   "tried": [
+    "b9872a8"
+   ],
+   "values": {
+    "feature_description": {
+     "before": "外の道具は、`status --json` を実行する。\n`status --json` は、要求・機能・Scenario を、判定状態の有無にかかわらず、すべて1件ずつ JSON で出す。\n各要素には、保存したファイルの項目、判定に使った内容(要求の本文、展開後の手順、現在の fingerprint)、判定状態が入る。\n判定状態は、理由を決まった語の項目として持つ。\n構造エラーがあれば、要素の代わりに、構造エラーを JSON で出す。\n",
+     "after": "外の道具は、`status --json` を実行する。\n`status --json` は、要求・機能・Scenario を、判定状態の有無にかかわらず、すべて1件ずつ JSON で出す。\n各要素には、保存したファイルの項目、判定に使った内容(要求の本文、展開後の手順、現在の fingerprint)、判定状態が入る。\n判定状態は、理由を決まった語の項目として持つ。\n構造エラーがあれば、要素の代わりに、構造エラーを JSON で出す。\n出力は、構造エラーのときも含めて、形の版を持つ。\n"
+    }
+   },
+   "result": {
+    "feature_description": {
+     "at": "b9872a8",
+     "changed": true,
+     "headMinus1Same": true
+    }
+   },
+   "commitsTouching": 10
+  },
+  {
+   "id": "json-carries-format-version",
+   "kind": "new",
+   "values": {
+    "steps": [
+     "構造エラーの無い要求ファイルを置く",
+     "status --json を実行する"
+    ],
+    "results": [
+     "出力の最上位の format_version は 0 である"
+    ]
+   },
+   "states": [
+    {
+     "state": "unreviewed",
+     "reason": "not_reviewed",
+     "path": null,
+     "reviewed": null,
+     "now": null
+    }
+   ]
+  },
+  {
+   "id": "json-current-binding-of-missing-target-is-null",
+   "uid": "01MA7ZTNQYZ5SQ0ZHFV1XPKR3D",
+   "states": [
+    {
+     "state": "suspect"
+    }
+   ],
+   "kind": "found",
+   "base": "b9872a8",
+   "ahead": 18,
+   "firstTouch": "062ffe8",
+   "fields": {
+    "feature_description": "b9872a8c4a0638245d819139b56c73807bab27b4"
+   },
+   "tried": [
+    "b9872a8"
+   ],
+   "values": {
+    "feature_description": {
+     "before": "外の道具は、`status --json` を実行する。\n`status --json` は、要求・機能・Scenario を、判定状態の有無にかかわらず、すべて1件ずつ JSON で出す。\n各要素には、保存したファイルの項目、判定に使った内容(要求の本文、展開後の手順、現在の fingerprint)、判定状態が入る。\n判定状態は、理由を決まった語の項目として持つ。\n構造エラーがあれば、要素の代わりに、構造エラーを JSON で出す。\n",
+     "after": "外の道具は、`status --json` を実行する。\n`status --json` は、要求・機能・Scenario を、判定状態の有無にかかわらず、すべて1件ずつ JSON で出す。\n各要素には、保存したファイルの項目、判定に使った内容(要求の本文、展開後の手順、現在の fingerprint)、判定状態が入る。\n判定状態は、理由を決まった語の項目として持つ。\n構造エラーがあれば、要素の代わりに、構造エラーを JSON で出す。\n出力は、構造エラーのときも含めて、形の版を持つ。\n"
+    }
+   },
+   "result": {
+    "feature_description": {
+     "at": "b9872a8",
+     "changed": true,
+     "headMinus1Same": true
+    }
+   },
+   "commitsTouching": 10
+  },
+  {
+   "id": "json-current-matches-reviewed-after-review",
+   "uid": "01MA2WFEA722ZF3HDWFJY3PF98",
+   "states": [
+    {
+     "state": "suspect"
+    }
+   ],
+   "kind": "found",
+   "base": "b9872a8",
+   "ahead": 18,
+   "firstTouch": "062ffe8",
+   "fields": {
+    "feature_description": "b9872a8c4a0638245d819139b56c73807bab27b4"
+   },
+   "tried": [
+    "b9872a8"
+   ],
+   "values": {
+    "feature_description": {
+     "before": "外の道具は、`status --json` を実行する。\n`status --json` は、要求・機能・Scenario を、判定状態の有無にかかわらず、すべて1件ずつ JSON で出す。\n各要素には、保存したファイルの項目、判定に使った内容(要求の本文、展開後の手順、現在の fingerprint)、判定状態が入る。\n判定状態は、理由を決まった語の項目として持つ。\n構造エラーがあれば、要素の代わりに、構造エラーを JSON で出す。\n",
+     "after": "外の道具は、`status --json` を実行する。\n`status --json` は、要求・機能・Scenario を、判定状態の有無にかかわらず、すべて1件ずつ JSON で出す。\n各要素には、保存したファイルの項目、判定に使った内容(要求の本文、展開後の手順、現在の fingerprint)、判定状態が入る。\n判定状態は、理由を決まった語の項目として持つ。\n構造エラーがあれば、要素の代わりに、構造エラーを JSON で出す。\n出力は、構造エラーのときも含めて、形の版を持つ。\n"
+    }
+   },
+   "result": {
+    "feature_description": {
+     "at": "b9872a8",
+     "changed": true,
+     "headMinus1Same": true
+    }
+   },
+   "commitsTouching": 10
+  },
+  {
+   "id": "json-current-shows-what-changed",
+   "uid": "01MA2WFEA7QDX19HHHYWVPG0RF",
+   "states": [
+    {
+     "state": "suspect"
+    }
+   ],
+   "kind": "found",
+   "base": "b9872a8",
+   "ahead": 18,
+   "firstTouch": "062ffe8",
+   "fields": {
+    "feature_description": "b9872a8c4a0638245d819139b56c73807bab27b4"
+   },
+   "tried": [
+    "b9872a8"
+   ],
+   "values": {
+    "feature_description": {
+     "before": "外の道具は、`status --json` を実行する。\n`status --json` は、要求・機能・Scenario を、判定状態の有無にかかわらず、すべて1件ずつ JSON で出す。\n各要素には、保存したファイルの項目、判定に使った内容(要求の本文、展開後の手順、現在の fingerprint)、判定状態が入る。\n判定状態は、理由を決まった語の項目として持つ。\n構造エラーがあれば、要素の代わりに、構造エラーを JSON で出す。\n",
+     "after": "外の道具は、`status --json` を実行する。\n`status --json` は、要求・機能・Scenario を、判定状態の有無にかかわらず、すべて1件ずつ JSON で出す。\n各要素には、保存したファイルの項目、判定に使った内容(要求の本文、展開後の手順、現在の fingerprint)、判定状態が入る。\n判定状態は、理由を決まった語の項目として持つ。\n構造エラーがあれば、要素の代わりに、構造エラーを JSON で出す。\n出力は、構造エラーのときも含めて、形の版を持つ。\n"
+    }
+   },
+   "result": {
+    "feature_description": {
+     "at": "b9872a8",
+     "changed": true,
+     "headMinus1Same": true
+    }
+   },
+   "commitsTouching": 10
+  },
+  {
+   "id": "json-dangling-points-to-missing-requirement",
+   "uid": "01MA2WFEA79THJA47HM8K0GKR7",
+   "states": [
+    {
+     "state": "suspect"
+    }
+   ],
+   "kind": "found",
+   "base": "b9872a8",
+   "ahead": 18,
+   "firstTouch": "062ffe8",
+   "fields": {
+    "feature_description": "b9872a8c4a0638245d819139b56c73807bab27b4"
+   },
+   "tried": [
+    "b9872a8"
+   ],
+   "values": {
+    "feature_description": {
+     "before": "外の道具は、`status --json` を実行する。\n`status --json` は、要求・機能・Scenario を、判定状態の有無にかかわらず、すべて1件ずつ JSON で出す。\n各要素には、保存したファイルの項目、判定に使った内容(要求の本文、展開後の手順、現在の fingerprint)、判定状態が入る。\n判定状態は、理由を決まった語の項目として持つ。\n構造エラーがあれば、要素の代わりに、構造エラーを JSON で出す。\n",
+     "after": "外の道具は、`status --json` を実行する。\n`status --json` は、要求・機能・Scenario を、判定状態の有無にかかわらず、すべて1件ずつ JSON で出す。\n各要素には、保存したファイルの項目、判定に使った内容(要求の本文、展開後の手順、現在の fingerprint)、判定状態が入る。\n判定状態は、理由を決まった語の項目として持つ。\n構造エラーがあれば、要素の代わりに、構造エラーを JSON で出す。\n出力は、構造エラーのときも含めて、形の版を持つ。\n"
+    }
+   },
+   "result": {
+    "feature_description": {
+     "at": "b9872a8",
+     "changed": true,
+     "headMinus1Same": true
+    }
+   },
+   "commitsTouching": 10
+  },
+  {
+   "id": "json-elements-are-ordered-by-path",
+   "uid": "01MA2WFEA72FG9BCMSTR35K3F3",
+   "states": [
+    {
+     "state": "suspect"
+    }
+   ],
+   "kind": "found",
+   "base": "b9872a8",
+   "ahead": 18,
+   "firstTouch": "062ffe8",
+   "fields": {
+    "feature_description": "b9872a8c4a0638245d819139b56c73807bab27b4"
+   },
+   "tried": [
+    "b9872a8"
+   ],
+   "values": {
+    "feature_description": {
+     "before": "外の道具は、`status --json` を実行する。\n`status --json` は、要求・機能・Scenario を、判定状態の有無にかかわらず、すべて1件ずつ JSON で出す。\n各要素には、保存したファイルの項目、判定に使った内容(要求の本文、展開後の手順、現在の fingerprint)、判定状態が入る。\n判定状態は、理由を決まった語の項目として持つ。\n構造エラーがあれば、要素の代わりに、構造エラーを JSON で出す。\n",
+     "after": "外の道具は、`status --json` を実行する。\n`status --json` は、要求・機能・Scenario を、判定状態の有無にかかわらず、すべて1件ずつ JSON で出す。\n各要素には、保存したファイルの項目、判定に使った内容(要求の本文、展開後の手順、現在の fingerprint)、判定状態が入る。\n判定状態は、理由を決まった語の項目として持つ。\n構造エラーがあれば、要素の代わりに、構造エラーを JSON で出す。\n出力は、構造エラーのときも含めて、形の版を持つ。\n"
+    }
+   },
+   "result": {
+    "feature_description": {
+     "at": "b9872a8",
+     "changed": true,
+     "headMinus1Same": true
+    }
+   },
+   "commitsTouching": 10
+  },
+  {
+   "id": "json-fail-on-keeps-exit-code",
+   "uid": "01MA2WFEA8K3MCC9GRQ2JWYZHW",
+   "states": [
+    {
+     "state": "suspect"
+    }
+   ],
+   "kind": "found",
+   "base": "b9872a8",
+   "ahead": 18,
+   "firstTouch": "062ffe8",
+   "fields": {
+    "feature_description": "b9872a8c4a0638245d819139b56c73807bab27b4"
+   },
+   "tried": [
+    "b9872a8"
+   ],
+   "values": {
+    "feature_description": {
+     "before": "外の道具は、`status --json` を実行する。\n`status --json` は、要求・機能・Scenario を、判定状態の有無にかかわらず、すべて1件ずつ JSON で出す。\n各要素には、保存したファイルの項目、判定に使った内容(要求の本文、展開後の手順、現在の fingerprint)、判定状態が入る。\n判定状態は、理由を決まった語の項目として持つ。\n構造エラーがあれば、要素の代わりに、構造エラーを JSON で出す。\n",
+     "after": "外の道具は、`status --json` を実行する。\n`status --json` は、要求・機能・Scenario を、判定状態の有無にかかわらず、すべて1件ずつ JSON で出す。\n各要素には、保存したファイルの項目、判定に使った内容(要求の本文、展開後の手順、現在の fingerprint)、判定状態が入る。\n判定状態は、理由を決まった語の項目として持つ。\n構造エラーがあれば、要素の代わりに、構造エラーを JSON で出す。\n出力は、構造エラーのときも含めて、形の版を持つ。\n"
+    }
+   },
+   "result": {
+    "feature_description": {
+     "at": "b9872a8",
+     "changed": true,
+     "headMinus1Same": true
+    }
+   },
+   "commitsTouching": 10
+  },
+  {
+   "id": "json-lists-each-element-once",
+   "uid": "01MA2WFEA7ZX3D2QV2D7TWRZPP",
+   "states": [
+    {
+     "state": "suspect"
+    }
+   ],
+   "kind": "found",
+   "base": "b9872a8",
+   "ahead": 18,
+   "firstTouch": "062ffe8",
+   "fields": {
+    "feature_description": "b9872a8c4a0638245d819139b56c73807bab27b4"
+   },
+   "tried": [
+    "b9872a8"
+   ],
+   "values": {
+    "feature_description": {
+     "before": "外の道具は、`status --json` を実行する。\n`status --json` は、要求・機能・Scenario を、判定状態の有無にかかわらず、すべて1件ずつ JSON で出す。\n各要素には、保存したファイルの項目、判定に使った内容(要求の本文、展開後の手順、現在の fingerprint)、判定状態が入る。\n判定状態は、理由を決まった語の項目として持つ。\n構造エラーがあれば、要素の代わりに、構造エラーを JSON で出す。\n",
+     "after": "外の道具は、`status --json` を実行する。\n`status --json` は、要求・機能・Scenario を、判定状態の有無にかかわらず、すべて1件ずつ JSON で出す。\n各要素には、保存したファイルの項目、判定に使った内容(要求の本文、展開後の手順、現在の fingerprint)、判定状態が入る。\n判定状態は、理由を決まった語の項目として持つ。\n構造エラーがあれば、要素の代わりに、構造エラーを JSON で出す。\n出力は、構造エラーのときも含めて、形の版を持つ。\n"
+    }
+   },
+   "result": {
+    "feature_description": {
+     "at": "b9872a8",
+     "changed": true,
+     "headMinus1Same": true
+    }
+   },
+   "commitsTouching": 10
+  },
+  {
+   "id": "json-lists-elements-without-states",
+   "uid": "01MA2WFEA77S9WBQ51W3P6C9H0",
+   "states": [
+    {
+     "state": "suspect"
+    }
+   ],
+   "kind": "found",
+   "base": "b9872a8",
+   "ahead": 18,
+   "firstTouch": "062ffe8",
+   "fields": {
+    "feature_description": "b9872a8c4a0638245d819139b56c73807bab27b4"
+   },
+   "tried": [
+    "b9872a8"
+   ],
+   "values": {
+    "feature_description": {
+     "before": "外の道具は、`status --json` を実行する。\n`status --json` は、要求・機能・Scenario を、判定状態の有無にかかわらず、すべて1件ずつ JSON で出す。\n各要素には、保存したファイルの項目、判定に使った内容(要求の本文、展開後の手順、現在の fingerprint)、判定状態が入る。\n判定状態は、理由を決まった語の項目として持つ。\n構造エラーがあれば、要素の代わりに、構造エラーを JSON で出す。\n",
+     "after": "外の道具は、`status --json` を実行する。\n`status --json` は、要求・機能・Scenario を、判定状態の有無にかかわらず、すべて1件ずつ JSON で出す。\n各要素には、保存したファイルの項目、判定に使った内容(要求の本文、展開後の手順、現在の fingerprint)、判定状態が入る。\n判定状態は、理由を決まった語の項目として持つ。\n構造エラーがあれば、要素の代わりに、構造エラーを JSON で出す。\n出力は、構造エラーのときも含めて、形の版を持つ。\n"
+    }
+   },
+   "result": {
+    "feature_description": {
+     "at": "b9872a8",
+     "changed": true,
+     "headMinus1Same": true
+    }
+   },
+   "commitsTouching": 10
+  },
+  {
+   "id": "json-read-failure-outputs-nothing",
+   "uid": "01MA2WFEA8K0FS9JA1DTMHEMZ5",
+   "states": [
+    {
+     "state": "suspect"
+    }
+   ],
+   "kind": "found",
+   "base": "b9872a8",
+   "ahead": 18,
+   "firstTouch": "062ffe8",
+   "fields": {
+    "feature_description": "b9872a8c4a0638245d819139b56c73807bab27b4"
+   },
+   "tried": [
+    "b9872a8"
+   ],
+   "values": {
+    "feature_description": {
+     "before": "外の道具は、`status --json` を実行する。\n`status --json` は、要求・機能・Scenario を、判定状態の有無にかかわらず、すべて1件ずつ JSON で出す。\n各要素には、保存したファイルの項目、判定に使った内容(要求の本文、展開後の手順、現在の fingerprint)、判定状態が入る。\n判定状態は、理由を決まった語の項目として持つ。\n構造エラーがあれば、要素の代わりに、構造エラーを JSON で出す。\n",
+     "after": "外の道具は、`status --json` を実行する。\n`status --json` は、要求・機能・Scenario を、判定状態の有無にかかわらず、すべて1件ずつ JSON で出す。\n各要素には、保存したファイルの項目、判定に使った内容(要求の本文、展開後の手順、現在の fingerprint)、判定状態が入る。\n判定状態は、理由を決まった語の項目として持つ。\n構造エラーがあれば、要素の代わりに、構造エラーを JSON で出す。\n出力は、構造エラーのときも含めて、形の版を持つ。\n"
+    }
+   },
+   "result": {
+    "feature_description": {
+     "at": "b9872a8",
+     "changed": true,
+     "headMinus1Same": true
+    }
+   },
+   "commitsTouching": 10
+  },
+  {
+   "id": "json-requirement-carries-its-states",
+   "uid": "01MA2WFEA7JSRZ8YWAKE2BCGBF",
+   "states": [
+    {
+     "state": "suspect"
+    }
+   ],
+   "kind": "found",
+   "base": "b9872a8",
+   "ahead": 18,
+   "firstTouch": "062ffe8",
+   "fields": {
+    "feature_description": "b9872a8c4a0638245d819139b56c73807bab27b4"
+   },
+   "tried": [
+    "b9872a8"
+   ],
+   "values": {
+    "feature_description": {
+     "before": "外の道具は、`status --json` を実行する。\n`status --json` は、要求・機能・Scenario を、判定状態の有無にかかわらず、すべて1件ずつ JSON で出す。\n各要素には、保存したファイルの項目、判定に使った内容(要求の本文、展開後の手順、現在の fingerprint)、判定状態が入る。\n判定状態は、理由を決まった語の項目として持つ。\n構造エラーがあれば、要素の代わりに、構造エラーを JSON で出す。\n",
+     "after": "外の道具は、`status --json` を実行する。\n`status --json` は、要求・機能・Scenario を、判定状態の有無にかかわらず、すべて1件ずつ JSON で出す。\n各要素には、保存したファイルの項目、判定に使った内容(要求の本文、展開後の手順、現在の fingerprint)、判定状態が入る。\n判定状態は、理由を決まった語の項目として持つ。\n構造エラーがあれば、要素の代わりに、構造エラーを JSON で出す。\n出力は、構造エラーのときも含めて、形の版を持つ。\n"
+    }
+   },
+   "result": {
+    "feature_description": {
+     "at": "b9872a8",
+     "changed": true,
+     "headMinus1Same": true
+    }
+   },
+   "commitsTouching": 10
+  },
+  {
+   "id": "json-requirement-carries-strictdoc-statement",
+   "uid": "01MA2WFEA772MK7S2VZ3EW96TG",
+   "states": [
+    {
+     "state": "suspect"
+    }
+   ],
+   "kind": "found",
+   "base": "b9872a8",
+   "ahead": 18,
+   "firstTouch": "062ffe8",
+   "fields": {
+    "feature_description": "b9872a8c4a0638245d819139b56c73807bab27b4"
+   },
+   "tried": [
+    "b9872a8"
+   ],
+   "values": {
+    "feature_description": {
+     "before": "外の道具は、`status --json` を実行する。\n`status --json` は、要求・機能・Scenario を、判定状態の有無にかかわらず、すべて1件ずつ JSON で出す。\n各要素には、保存したファイルの項目、判定に使った内容(要求の本文、展開後の手順、現在の fingerprint)、判定状態が入る。\n判定状態は、理由を決まった語の項目として持つ。\n構造エラーがあれば、要素の代わりに、構造エラーを JSON で出す。\n",
+     "after": "外の道具は、`status --json` を実行する。\n`status --json` は、要求・機能・Scenario を、判定状態の有無にかかわらず、すべて1件ずつ JSON で出す。\n各要素には、保存したファイルの項目、判定に使った内容(要求の本文、展開後の手順、現在の fingerprint)、判定状態が入る。\n判定状態は、理由を決まった語の項目として持つ。\n構造エラーがあれば、要素の代わりに、構造エラーを JSON で出す。\n出力は、構造エラーのときも含めて、形の版を持つ。\n"
+    }
+   },
+   "result": {
+    "feature_description": {
+     "at": "b9872a8",
+     "changed": true,
+     "headMinus1Same": true
+    }
+   },
+   "commitsTouching": 10
+  },
+  {
+   "id": "json-scenario-carries-expanded-steps",
+   "uid": "01MA2WFEA72QN5G1NWEVXM4SMY",
+   "states": [
+    {
+     "state": "suspect"
+    }
+   ],
+   "kind": "found",
+   "base": "b9872a8",
+   "ahead": 18,
+   "firstTouch": "062ffe8",
+   "fields": {
+    "feature_description": "b9872a8c4a0638245d819139b56c73807bab27b4"
+   },
+   "tried": [
+    "b9872a8"
+   ],
+   "values": {
+    "feature_description": {
+     "before": "外の道具は、`status --json` を実行する。\n`status --json` は、要求・機能・Scenario を、判定状態の有無にかかわらず、すべて1件ずつ JSON で出す。\n各要素には、保存したファイルの項目、判定に使った内容(要求の本文、展開後の手順、現在の fingerprint)、判定状態が入る。\n判定状態は、理由を決まった語の項目として持つ。\n構造エラーがあれば、要素の代わりに、構造エラーを JSON で出す。\n",
+     "after": "外の道具は、`status --json` を実行する。\n`status --json` は、要求・機能・Scenario を、判定状態の有無にかかわらず、すべて1件ずつ JSON で出す。\n各要素には、保存したファイルの項目、判定に使った内容(要求の本文、展開後の手順、現在の fingerprint)、判定状態が入る。\n判定状態は、理由を決まった語の項目として持つ。\n構造エラーがあれば、要素の代わりに、構造エラーを JSON で出す。\n出力は、構造エラーのときも含めて、形の版を持つ。\n"
+    }
+   },
+   "result": {
+    "feature_description": {
+     "at": "b9872a8",
+     "changed": true,
+     "headMinus1Same": true
+    }
+   },
+   "commitsTouching": 10
+  },
+  {
+   "id": "json-structure-error-is-output-as-errors",
+   "uid": "01MA2WFEA83HRJFBQ4RC9TY5NB",
+   "states": [
+    {
+     "state": "unreviewed",
+     "reason": "case_revision",
+     "path": null,
+     "reviewed": null,
+     "now": null
+    },
+    {
+     "state": "suspect"
+    }
+   ],
+   "kind": "found",
+   "base": "b9872a8",
+   "ahead": 18,
+   "firstTouch": "062ffe8",
+   "fields": {
+    "steps": "b9872a8c4a0638245d819139b56c73807bab27b4",
+    "results": "b9872a8c4a0638245d819139b56c73807bab27b4",
+    "feature_description": "b9872a8c4a0638245d819139b56c73807bab27b4"
+   },
+   "tried": [
+    "b9872a8"
+   ],
+   "values": {
+    "steps": {
+     "before": [
+      "未知のフィールドを持つ要求ファイルと、MID が StrictDoc に無い要求ファイルを置く",
+      "status --json を実行する"
+     ],
+     "after": [
+      "未知のフィールドを持つ要求ファイルと、MID が StrictDoc に無い要求ファイルを置く",
+      "status --json を実行する"
+     ]
+    },
+    "results": {
+     "before": [
+      "出力は errors だけを持ち、requirements、features、scenarios を持たない",
+      "errors に、2つのファイルの path と、それぞれのメッセージが出る",
+      "終了コードは1である"
+     ],
+     "after": [
+      "出力は errors と format_version だけを持ち、requirements、features、scenarios を持たない",
+      "format_version は 0 である",
+      "errors に、2つのファイルの path と、それぞれのメッセージが出る",
+      "終了コードは1である"
+     ]
+    },
+    "feature_description": {
+     "before": "外の道具は、`status --json` を実行する。\n`status --json` は、要求・機能・Scenario を、判定状態の有無にかかわらず、すべて1件ずつ JSON で出す。\n各要素には、保存したファイルの項目、判定に使った内容(要求の本文、展開後の手順、現在の fingerprint)、判定状態が入る。\n判定状態は、理由を決まった語の項目として持つ。\n構造エラーがあれば、要素の代わりに、構造エラーを JSON で出す。\n",
+     "after": "外の道具は、`status --json` を実行する。\n`status --json` は、要求・機能・Scenario を、判定状態の有無にかかわらず、すべて1件ずつ JSON で出す。\n各要素には、保存したファイルの項目、判定に使った内容(要求の本文、展開後の手順、現在の fingerprint)、判定状態が入る。\n判定状態は、理由を決まった語の項目として持つ。\n構造エラーがあれば、要素の代わりに、構造エラーを JSON で出す。\n出力は、構造エラーのときも含めて、形の版を持つ。\n"
+    }
+   },
+   "result": {
+    "steps": {
+     "at": "b9872a8",
+     "changed": false,
+     "headMinus1Same": true
+    },
+    "results": {
+     "at": "b9872a8",
+     "changed": true,
+     "headMinus1Same": true
+    },
+    "feature_description": {
+     "at": "b9872a8",
+     "changed": true,
+     "headMinus1Same": true
+    }
+   },
+   "commitsTouching": 10
+  },
+  {
+   "id": "json-suspect-is-given-per-requirement",
+   "uid": "01MA2WFEA72H305XDP7EZ2E72Q",
+   "states": [
+    {
+     "state": "suspect"
+    }
+   ],
+   "kind": "found",
+   "base": "b9872a8",
+   "ahead": 18,
+   "firstTouch": "062ffe8",
+   "fields": {
+    "feature_description": "b9872a8c4a0638245d819139b56c73807bab27b4"
+   },
+   "tried": [
+    "b9872a8"
+   ],
+   "values": {
+    "feature_description": {
+     "before": "外の道具は、`status --json` を実行する。\n`status --json` は、要求・機能・Scenario を、判定状態の有無にかかわらず、すべて1件ずつ JSON で出す。\n各要素には、保存したファイルの項目、判定に使った内容(要求の本文、展開後の手順、現在の fingerprint)、判定状態が入る。\n判定状態は、理由を決まった語の項目として持つ。\n構造エラーがあれば、要素の代わりに、構造エラーを JSON で出す。\n",
+     "after": "外の道具は、`status --json` を実行する。\n`status --json` は、要求・機能・Scenario を、判定状態の有無にかかわらず、すべて1件ずつ JSON で出す。\n各要素には、保存したファイルの項目、判定に使った内容(要求の本文、展開後の手順、現在の fingerprint)、判定状態が入る。\n判定状態は、理由を決まった語の項目として持つ。\n構造エラーがあれば、要素の代わりに、構造エラーを JSON で出す。\n出力は、構造エラーのときも含めて、形の版を持つ。\n"
+    }
+   },
+   "result": {
+    "feature_description": {
+     "at": "b9872a8",
+     "changed": true,
+     "headMinus1Same": true
+    }
+   },
+   "commitsTouching": 10
+  },
+  {
+   "id": "json-unguaranteed-carries-reason",
+   "uid": "01MA2WFEA7Z89CKY3PX2WRG5T7",
+   "states": [
+    {
+     "state": "suspect"
+    }
+   ],
+   "kind": "found",
+   "base": "b9872a8",
+   "ahead": 18,
+   "firstTouch": "062ffe8",
+   "fields": {
+    "feature_description": "b9872a8c4a0638245d819139b56c73807bab27b4"
+   },
+   "tried": [
+    "b9872a8"
+   ],
+   "values": {
+    "feature_description": {
+     "before": "外の道具は、`status --json` を実行する。\n`status --json` は、要求・機能・Scenario を、判定状態の有無にかかわらず、すべて1件ずつ JSON で出す。\n各要素には、保存したファイルの項目、判定に使った内容(要求の本文、展開後の手順、現在の fingerprint)、判定状態が入る。\n判定状態は、理由を決まった語の項目として持つ。\n構造エラーがあれば、要素の代わりに、構造エラーを JSON で出す。\n",
+     "after": "外の道具は、`status --json` を実行する。\n`status --json` は、要求・機能・Scenario を、判定状態の有無にかかわらず、すべて1件ずつ JSON で出す。\n各要素には、保存したファイルの項目、判定に使った内容(要求の本文、展開後の手順、現在の fingerprint)、判定状態が入る。\n判定状態は、理由を決まった語の項目として持つ。\n構造エラーがあれば、要素の代わりに、構造エラーを JSON で出す。\n出力は、構造エラーのときも含めて、形の版を持つ。\n"
+    }
+   },
+   "result": {
+    "feature_description": {
+     "at": "b9872a8",
+     "changed": true,
+     "headMinus1Same": true
+    }
+   },
+   "commitsTouching": 10
+  },
+  {
+   "id": "json-unreviewed-is-given-per-reason",
+   "uid": "01MA7ZTNQYTBB0Y5X2ZK404MBM",
+   "states": [
+    {
+     "state": "suspect"
+    }
+   ],
+   "kind": "found",
+   "base": "b9872a8",
+   "ahead": 18,
+   "firstTouch": "062ffe8",
+   "fields": {
+    "feature_description": "b9872a8c4a0638245d819139b56c73807bab27b4"
+   },
+   "tried": [
+    "b9872a8"
+   ],
+   "values": {
+    "feature_description": {
+     "before": "外の道具は、`status --json` を実行する。\n`status --json` は、要求・機能・Scenario を、判定状態の有無にかかわらず、すべて1件ずつ JSON で出す。\n各要素には、保存したファイルの項目、判定に使った内容(要求の本文、展開後の手順、現在の fingerprint)、判定状態が入る。\n判定状態は、理由を決まった語の項目として持つ。\n構造エラーがあれば、要素の代わりに、構造エラーを JSON で出す。\n",
+     "after": "外の道具は、`status --json` を実行する。\n`status --json` は、要求・機能・Scenario を、判定状態の有無にかかわらず、すべて1件ずつ JSON で出す。\n各要素には、保存したファイルの項目、判定に使った内容(要求の本文、展開後の手順、現在の fingerprint)、判定状態が入る。\n判定状態は、理由を決まった語の項目として持つ。\n構造エラーがあれば、要素の代わりに、構造エラーを JSON で出す。\n出力は、構造エラーのときも含めて、形の版を持つ。\n"
+    }
+   },
+   "result": {
+    "feature_description": {
+     "at": "b9872a8",
+     "changed": true,
+     "headMinus1Same": true
+    }
+   },
+   "commitsTouching": 10
+  },
+  {
+   "id": "json-unreviewed-verification-carries-kinds",
+   "uid": "01MA7ZTNQYPDAZ5WYQTJ9T0G8B",
+   "states": [
+    {
+     "state": "suspect"
+    }
+   ],
+   "kind": "found",
+   "base": "b9872a8",
+   "ahead": 18,
+   "firstTouch": "062ffe8",
+   "fields": {
+    "feature_description": "b9872a8c4a0638245d819139b56c73807bab27b4"
+   },
+   "tried": [
+    "b9872a8"
+   ],
+   "values": {
+    "feature_description": {
+     "before": "外の道具は、`status --json` を実行する。\n`status --json` は、要求・機能・Scenario を、判定状態の有無にかかわらず、すべて1件ずつ JSON で出す。\n各要素には、保存したファイルの項目、判定に使った内容(要求の本文、展開後の手順、現在の fingerprint)、判定状態が入る。\n判定状態は、理由を決まった語の項目として持つ。\n構造エラーがあれば、要素の代わりに、構造エラーを JSON で出す。\n",
+     "after": "外の道具は、`status --json` を実行する。\n`status --json` は、要求・機能・Scenario を、判定状態の有無にかかわらず、すべて1件ずつ JSON で出す。\n各要素には、保存したファイルの項目、判定に使った内容(要求の本文、展開後の手順、現在の fingerprint)、判定状態が入る。\n判定状態は、理由を決まった語の項目として持つ。\n構造エラーがあれば、要素の代わりに、構造エラーを JSON で出す。\n出力は、構造エラーのときも含めて、形の版を持つ。\n"
+    }
+   },
+   "result": {
+    "feature_description": {
+     "at": "b9872a8",
+     "changed": true,
+     "headMinus1Same": true
+    }
+   },
+   "commitsTouching": 10
+  }
+ ],
+ "timings": [
+  {
+   "rev": "1917c29",
+   "ms": 4763,
+   "error": null
+  },
+  {
+   "rev": "ed952be",
+   "ms": 4808,
+   "error": null
+  },
+  {
+   "rev": "6416545",
+   "ms": 4953,
+   "error": null
+  },
+  {
+   "rev": "9250bc8",
+   "ms": 5192,
+   "error": null
+  },
+  {
+   "rev": "b9872a8",
+   "ms": 5063,
+   "error": null
+  }
+ ]
+}

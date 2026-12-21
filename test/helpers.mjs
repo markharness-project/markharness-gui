@@ -23,7 +23,7 @@ export function apply(dir, input) {
   must(dir, 'apply', 'input.yml');
   rmSync(join(dir, 'input.yml'));
 }
-const elements = (dir) => { const j = JSON.parse(must(dir, 'status', '--json').stdout); return [...j.requirements, ...j.features, ...j.scenarios]; };
+export const elements = (dir) => { const j = JSON.parse(must(dir, 'status', '--json').stdout); return [...j.requirements, ...j.features, ...j.scenarios]; };
 export const uidOf = (dir, id) => elements(dir).find((e) => e.id === id).uid;
 
 const reportScenario = (i) => {
@@ -37,6 +37,7 @@ const reportScenario = (i) => {
 // - login: 共通手順を使う Scenario。要求の本文を確認の後に変えたので、機能は要再確認。login-ng と logout には Binding が無い。
 // - report: Scenario の数は、関係グラフが縦にスクロールするだけある。Scenario は長く、パネルの本文が縦にスクロールする。2つの要求を満たすので、関係グラフで要求が重なる。21〜40 は確認の後に足したので、未確認。report-02 の Binding は手動、ほかは自動。
 // Binding は確認の前に宣言する。確認の後に宣言すると、検証手段が確認時と違うので、その Scenario は未確認になる。
+// 確認を記録したところで1回コミットし、そのあとの変更をもう1回コミットする。確認待ちの差分の基準が、1つ目のコミットになる。
 function buildFixture(dir) {
   git(dir, 'init', '--quiet');
   git(dir, 'config', 'user.name', 'gui-test');
@@ -77,6 +78,8 @@ function buildFixture(dir) {
   must(dir, 'bind', uidOf(dir, 'login-ok'), '--mode', 'automated', '--target', 'tests/login.test.js#login-ok');
   bindReports();
   must(dir, 'review', '--all-unreviewed', '--by', 'fixture');
+  git(dir, 'add', '-A');
+  git(dir, 'commit', '--quiet', '-m', 'reviewed');
   apply(dir, { features: [{ uid: uidOf(dir, 'report'), scenarios: Array.from({ length: 20 }, (_, i) => reportScenario(i + 21)) }] });
   bindReports();
   apply(dir, { requirements: [{ uid: uidOf(dir, 'req-login'), statement: '利用者はパスワードでログインできる。\n' }] });

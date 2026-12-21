@@ -1,7 +1,9 @@
 import { LABELS } from './labels.js';
-import { topbar, attention, detail, graph } from './views.js';
+import { topbar, detail, graph } from './views.js';
 import { recording } from './recording.js';
 import { buildGraph } from './graph.js';
+import { reviewView, waitingItems, diffHtml } from './review.js';
+import { viewedStore } from './viewed.js';
 
 const $ = (id) => document.getElementById(id);
 let snap = null;
@@ -9,6 +11,14 @@ let flash = '';
 let lastRecorded = '';
 let shown = { focus: null, sel: null };
 let loading = false;
+// 確認待ちの画面の状態。印は localStorage、差分は鍵ごとにこのページで覚える。
+let viewed = null;
+const diffs = new Map();
+const failures = new Map();
+let notices = [];
+let filter = '';
+let running = false;
+const busy = () => running || (snap?.recording ?? 0) > 0;
 
 const ROUTES = [['#/attention', LABELS.attention], ['#/graph', '関係グラフ']];
 
@@ -26,8 +36,41 @@ const graphHash = (focus, sel) => `#/graph${focus || sel ? `?${new URLSearchPara
 const nodeIn = (root, uid) => root.querySelector(`svg.graph a[data-uid="${uid}"]`);
 
 function fitPanes() {
-  const two = document.querySelector('.two');
-  if (two) two.style.height = `${innerHeight - two.getBoundingClientRect().top - scrollY - 16}px`;
+  for (const two of document.querySelectorAll('.two, .rv')) two.style.height = `${innerHeight - two.getBoundingClientRect().top - scrollY - 16}px`;
+}
+
+function applyFilter() {
+  const input = $('main').querySelector('[data-filter]');
+  if (!input) return;
+  input.value = filter;
+  const q = filter.trim().toLowerCase();
+  for (const el of $('main').querySelectorAll('[data-filter-text]')) (el.closest('li') ?? el).hidden = !!q && !el.dataset.filterText.includes(q);
+}
+
+// 差分を、一覧の順に1件ずつ取る。サーバーは取り出した版を使い回すので、2件目からは速い。
+let fetching = false;
+async function fetchDiffs() {
+  if (fetching || !snap) return;
+  fetching = true;
+  try {
+    for (;;) {
+      const next = route().path === '#/attention' && waitingItems(snap).find((x) => !diffs.has(`${x.el.uid}:${x.key}`));
+      if (!next) return;
+      const r = await call(`/api/diff/${next.el.uid}`);
+      if (r.status !== 200) { diffs.set(`${next.el.uid}:${next.key}`, { base: 'error', fields: [] }); continue; }
+      diffs.set(`${next.el.uid}:${r.json.key}`, r.json);
+      if (r.json.key !== next.key) continue;
+      const body = $('main').querySelector(`[data-diff="${next.el.uid}"]`);
+      if (body) body.innerHTML = diffHtml(r.json, snap);
+    }
+  } finally { fetching = false; }
+}
+
+// 読み込んだ内容に、Viewed の印を合わせる。
+function reconcile() {
+  viewed ??= viewedStore(snap.project);
+  const gone = viewed.reconcile(new Map(waitingItems(snap).filter((x) => !x.blocked).map((x) => [x.el.uid, x.key])));
+  if (gone) notices.push(`${LABELS.attention}でなくなった ${gone} 件の印を外しました。`);
 }
 
 function render() {
@@ -39,12 +82,22 @@ function render() {
   $('top').querySelector('[data-reload]').disabled = loading;
   const el = /^#\/el\/(.+)$/.exec(path);
   const onGraph = path === '#/graph';
-  const view = el ? detail(snap, el[1]) : onGraph ? graph(snap, focus, sel) : attention(snap);
-  const open = [...$('main').querySelectorAll('details[open]')].map((d) => d.dataset.uid);
+  const onReview = !el && !onGraph;
+  const view = el ? detail(snap, el[1]) : onGraph ? graph(snap, focus, sel) : reviewView(snap, { viewed, diffs, failures, notices, busy: busy() });
+  const open = [...$('main').querySelectorAll('details[open][data-uid]')].map((d) => d.dataset.uid);
+  const closed = [...$('main').querySelectorAll('details.card:not([open])')].map((d) => d.dataset.card);
   const pane = $('main').querySelector('.gpane'), body = $('main').querySelector('.pbody');
+  const lists = [...$('main').querySelectorAll('.rlist, .rcards')].map((x) => x.scrollTop);
   const was = { left: pane?.scrollLeft ?? 0, top: pane?.scrollTop ?? 0, body: body?.scrollTop ?? 0, inPanel: !!document.activeElement?.closest('.panel') };
   $('main').innerHTML = `${flash}${view}`;
-  for (const d of $('main').querySelectorAll('details')) if (open.includes(d.dataset.uid)) d.open = true;
+  for (const d of $('main').querySelectorAll('details[data-uid]')) if (open.includes(d.dataset.uid)) d.open = true;
+  if (onReview) {
+    for (const d of $('main').querySelectorAll('details.card')) if (closed.includes(d.dataset.card)) d.open = false;
+    fitPanes();
+    [...$('main').querySelectorAll('.rlist, .rcards')].forEach((x, i) => { x.scrollTop = lists[i] ?? 0; });
+    applyFilter();
+    fetchDiffs();
+  }
   const prev = shown;
   shown = onGraph ? { focus, sel: sel || null } : { focus: null, sel: null };
   if (onGraph) {
@@ -72,8 +125,9 @@ async function load(reload) {
   if (snap) $('main').insertAdjacentHTML('afterbegin', '<p class="loading">読み込み中です。</p>');
   try {
     const r = reload ? await call('/api/reload', {}) : await call('/api/snapshot');
+    if (r.status !== 200) throw new Error(r.json.error);
     snap = r.json;
-    if (r.status !== 200) throw new Error(snap.error);
+    reconcile();
   } catch (e) {
     $('main').innerHTML = errBox(`読み込みに失敗しました\n${e.message}`);
     return;
@@ -82,6 +136,8 @@ async function load(reload) {
     $('top').querySelector('[data-reload]')?.removeAttribute('disabled');
   }
   render();
+  // 別のページ（または再読み込みの前のこのページ）が流した記録が終わるまで、読み直す。
+  if (snap.recording > 0) setTimeout(() => load(false), 1000);
 }
 
 // パンくずから押したノードを、グラフの真ん中までスクロールして光らせる。選択は変えない。
@@ -97,7 +153,7 @@ function showNode(uid) {
 }
 
 document.addEventListener('click', async (ev) => {
-  if (ev.target.closest('[data-reload]')) { flash = ''; return load(true); }
+  if (ev.target.closest('[data-reload]')) { flash = ''; notices = []; return load(true); }
   const { focus, sel } = route();
   if (ev.target.closest('[data-close]')) { location.hash = graphHash(focus, ''); return; }
   if (ev.target.closest('[data-focus-sel]')) { location.hash = graphHash(sel, sel); return; }
@@ -112,31 +168,75 @@ document.addEventListener('click', async (ev) => {
     if (uid !== sel) location.hash = graphHash(drawn ? focus : uid, uid);
     return;
   }
+  const jump = ev.target.closest('[data-jump]');
+  if (jump) {
+    ev.preventDefault();
+    const card = $('main').querySelector(`[data-card="${jump.dataset.jump}"]`);
+    card.open = true;
+    card.scrollIntoView({ block: 'start' });
+    return;
+  }
+  if (ev.target.closest('[data-run]')) return runViewed();
   const b = ev.target.closest('[data-review]');
   if (!b) return;
   const uid = b.dataset.review;
   recording.add(uid);
   render();
-  let failure = '';
-  try {
-    const r = await call('/api/review', { uid, revision: snap.revision });
-    if (r.status !== 200) failure = `${LABELS.review}を記録しませんでした (${r.status})\n${r.json.error}`;
-    else {
-      if (r.json.snapshot.loadedAt > snap.loadedAt) snap = r.json.snapshot;
-      if (r.json.exitCode !== 0) failure = `${LABELS.review}: 終了コード ${r.json.exitCode}\n${r.json.stdout}${r.json.stderr}`;
-      else lastRecorded = `直近 ${r.json.uids.length} 件を記録しました`;
-    }
-  } catch (e) {
-    failure = `${LABELS.review}の結果を受け取れませんでした。サーバーが止まっていないか確かめ、再読み込みしてください。\n${e.message}`;
-  }
+  const { results, failure } = await send([{ uid, key: snap.viewKeys[uid] }]);
   recording.delete(uid);
-  if (failure) flash = errBox(failure);
+  const r = results?.[0];
+  if (failure || r.outcome !== 'recorded') flash = errBox(failure ?? `${LABELS.review.replace('する', '')}を記録しませんでした: ${LABELS.outcomes[r.outcome]}\n${r.message ?? ''}`);
+  else lastRecorded = '直近 1 件を記録しました';
   render();
-  if (failure) window.scrollTo(0, 0);
+  if (flash) window.scrollTo(0, 0);
+});
+
+// 記録を頼み、結果と新しい内容を受け取る。
+async function send(items) {
+  try {
+    const r = await call('/api/review', { items });
+    if (r.status !== 200) return { failure: `${LABELS.review.replace('する', '')}を記録しませんでした (${r.status})\n${r.json.error}` };
+    if (r.json.snapshot.loadedAt > snap.loadedAt) snap = { ...r.json.snapshot, recording: 0 };
+    return { results: r.json.results };
+  } catch (e) {
+    return { failure: `${LABELS.review.replace('する', '')}の結果を受け取れませんでした。サーバーが止まっていないか確かめ、再読み込みしてください。\n${e.message}` };
+  }
+}
+
+// Viewed の印が付いた要素だけを記録する。印の鍵は印を付けたときのもので、サーバーが今の鍵と照合する。
+async function runViewed() {
+  const items = waitingItems(snap).filter((x) => !x.blocked && viewed.has(x.el.uid)).map((x) => ({ uid: x.el.uid, key: viewed.keyOf(x.el.uid) }));
+  if (!items.length || busy()) return;
+  running = true;
+  notices = [];
+  render();
+  const { results, failure } = await send(items);
+  running = false;
+  if (failure) { notices = [failure]; render(); return; }
+  failures.clear();
+  for (const r of results) {
+    if (r.outcome === 'recorded' || r.outcome === 'gone') viewed.unmark(r.uid);
+    if (r.outcome === 'changed') viewed.markChanged(r.uid);
+    if (r.outcome === 'failed') failures.set(r.uid, `${LABELS.outcomes.failed}: ${r.message}`);
+  }
+  const count = (o) => results.filter((r) => r.outcome === o).length;
+  const skipped = ['changed', 'gone', 'failed'].filter(count).map((o) => `${LABELS.outcomes[o]} ${count(o)} 件`);
+  notices = [`${count('recorded')} 件を記録しました。${skipped.length ? `記録しなかった要素: ${skipped.join('、')}。` : ''}`];
+  reconcile();
+  render();
+}
+
+document.addEventListener('input', (ev) => {
+  if (ev.target.matches('[data-filter]')) { filter = ev.target.value; applyFilter(); }
 });
 
 document.addEventListener('change', (ev) => {
   if (ev.target.id === 'focus') location.hash = graphHash(ev.target.value, '');
+  const uid = ev.target.dataset.viewed;
+  if (!uid) return;
+  if (ev.target.checked) { viewed.mark(uid, snap.viewKeys[uid]); ev.target.closest('details').open = false; }
+  else viewed.unmark(uid);
+  render();
 });
 
 document.addEventListener('keydown', (ev) => {

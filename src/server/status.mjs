@@ -1,5 +1,6 @@
 // 出力の形は markharness の spec/Formatting.md の「status --json の出力」。
 import { spawn } from 'node:child_process';
+import { createHash } from 'node:crypto';
 
 export function run(cmd, args, cwd) {
   return new Promise((resolve) => {
@@ -36,6 +37,7 @@ const UNREVIEWED = {
 // 判定状態の1つを、札の説明の文にする。id は UID を表示 ID に直す。
 function detailOf(s, id) {
   if (s.state === 'suspect' && s.requirement) return `要求 ${id(s.requirement)} の本文が、確認時と違う`;
+  if (s.state === 'suspect') return '機能の説明が、確認時と違う';
   if (s.state === 'dangling') return `要求 ${id(s.requirement)} が rejected か、存在しない`;
   if (s.state === 'unguaranteed') return s.reason === 'no_scenario' ? 'Scenario が無い' : `Scenario ${id(s.scenario)} に検証手段の宣言が無い`;
   if (s.state === 'unreviewed' && s.reason) return UNREVIEWED[s.reason]?.(s) ?? s.reason;
@@ -58,6 +60,18 @@ export function marksOf(json) {
       else if (detail) m.detail = m.detail ? `${m.detail}、${detail}` : detail;
     }
     out[e.uid] = marks;
+  }
+  return out;
+}
+
+const canonical = (v) => (Array.isArray(v) ? v.map(canonical) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, canonical(v[k])])) : v);
+
+// 機能と Scenario ごとの印の鍵。確認したときの値（reviewed）と今の値（current）の組で決まるので、
+// 判定に使う内容のどれかが変われば、鍵も変わる。Viewed の印と、記録する直前の照合に使う。
+export function viewKeysOf(json) {
+  const out = {};
+  for (const e of [...json.features, ...json.scenarios]) {
+    out[e.uid] = createHash('sha256').update(JSON.stringify(canonical({ reviewed: e.reviewed ?? null, current: e.current }))).digest('hex');
   }
   return out;
 }

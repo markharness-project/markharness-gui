@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
-import { readdirSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { makeProject, cleanup, cli, git, bulkReviewTargets, statusRow, BIN } from '../test/helpers.mjs';
+import { makeProject, cleanup, cli, git, apply, uidOf, bulkReviewTargets, statusRow, BIN } from '../test/helpers.mjs';
 import { createApp } from '../src/server/http.mjs';
 
 const EVIDENCE = join(import.meta.dirname, '..', 'docs', 'evidence');
@@ -35,38 +35,126 @@ test('完了条件をブラウザで通す', async ({ page }) => {
       await page.screenshot({ path: join(EVIDENCE, '3-graph.png') });
     });
 
-    const unreviewed = await test.step('4. 確認待ちの件数が CLI の一括 review の対象と一致する', async () => {
-      const targets = { unreviewed: bulkReviewTargets('--all-unreviewed'), suspect: bulkReviewTargets('--all-suspect') };
-      await page.goto(`${base}/#/attention`);
-      await expect(page.getByTestId('count-unreviewed')).toHaveText(String(targets.unreviewed.size));
-      await expect(page.getByTestId('count-suspect')).toHaveText(String(targets.suspect.size));
+    await test.step('4. 確認待ちの一覧が CLI の一括 review の対象と一致し、原因の種類順に並び、差分が出る', async () => {
+      const targets = new Set([...bulkReviewTargets('--all-unreviewed'), ...bulkReviewTargets('--all-suspect')]);
+      await page.goto(`${base}/#/`);
+      const list = page.getByTestId('review-list').locator('[data-jump]');
+      await expect(list).toHaveCount(targets.size);
+      expect(new Set(await list.evaluateAll((xs) => xs.map((x) => x.dataset.jump)))).toEqual(targets);
+      await expect(page.getByTestId('viewed-count')).toHaveText(`Viewed 0 / ${targets.size} 件`);
+      await expect(list.first()).toContainText('login');
+      await expect(list.first()).toContainText('要求の本文');
+      const login = page.locator(`[data-card="${uidOf(dir, 'login')}"]`);
+      await expect(login.locator('tr.del td.code')).toHaveText('-利用者はログインできる。');
+      await expect(login.locator('tr.ins td.code')).toHaveText('+利用者はパスワードでログインできる。');
+      await expect(login.locator('tr.ins ins')).toHaveText('パスワードで');
+      await expect(page.locator('.dbody .loading')).toHaveCount(0);
+      await page.getByRole('searchbox').fill('report-2');
+      await expect(list.locator('visible=true')).toHaveCount(9);
+      await page.getByRole('searchbox').fill('');
       await page.screenshot({ path: join(EVIDENCE, '4-attention.png') });
-      return targets.unreviewed;
     });
 
-    await test.step('5. 確認する', async () => {
+    const viewed = (id) => page.locator(`[data-viewed="${uidOf(dir, id)}"]`);
+    const card = (id) => page.locator(`[data-card="${uidOf(dir, id)}"]`);
+    const run = (n) => page.getByRole('button', { name: `Viewed の ${n} 件を確認する` });
+    const waiting = () => page.getByTestId('review-list').locator('[data-jump]').count();
+    const statesOf = (id) => JSON.parse(cli(dir, 'status', '--json').stdout).scenarios.find((x) => x.id === id).states.map((x) => x.state);
+
+    await test.step('5. Viewed は印だけ付け、ボタンで印の付いた要素だけを記録する', async () => {
       const before = cli(dir, 'status').stdout;
       writeFileSync(join(EVIDENCE, 'status-before.txt'), before);
-      const row = page.locator('[data-list=unreviewed] li').filter({ hasText: 'Scenario' }).first();
-      const uid = await row.getAttribute('data-uid');
-      await row.getByRole('button', { name: '確認する' }).click();
-      await expect(page.locator(`[data-recording="${uid}"]`)).toBeVisible({ timeout: 1000 });
-      await expect(page.getByTestId('recording')).toHaveText('記録待ち 1 件', { timeout: 1000 });
-      await expect(page.locator(`[data-list=unreviewed] li[data-uid="${uid}"]`)).toHaveCount(0);
-      await expect(page.getByTestId('recording')).toHaveText('直近 1 件を記録しました');
-      await expect(page.getByTestId('count-unreviewed')).toHaveText(String(unreviewed.size - 1));
+      const total = await waiting();
+      await expect(run(0)).toBeDisabled();
+      for (const id of ['report-21', 'report-22']) {
+        await viewed(id).check();
+        await expect(card(id)).not.toHaveAttribute('open');
+      }
+      await expect(page.getByTestId('viewed-count')).toHaveText(`Viewed 2 / ${total} 件`);
+      expect(git(dir, 'status', '--porcelain').trim()).toBe('');
+      await page.reload();
+      await expect(viewed('report-21')).toBeChecked();
+      await expect(viewed('report-23')).not.toBeChecked();
+      await run(2).click();
+      await expect(page.getByTestId('notice')).toHaveText('2 件を記録しました。');
+      await expect(card('report-21')).toHaveCount(0);
+      await expect(page.getByTestId('viewed-count')).toHaveText(`Viewed 0 / ${total - 2} 件`);
       await page.screenshot({ path: join(EVIDENCE, '5-after-review.png') });
       const after = cli(dir, 'status').stdout;
       writeFileSync(join(EVIDENCE, 'status-after.txt'), after);
-      expect(statusRow(before, uid)).toContain('unreviewed');
-      expect(statusRow(after, uid) ?? '').not.toContain('unreviewed');
+      for (const id of ['report-21', 'report-22']) {
+        expect(statusRow(before, uidOf(dir, id))).toContain('unreviewed');
+        expect(statusRow(after, uidOf(dir, id)) ?? '').not.toContain('unreviewed');
+      }
+      expect(statesOf('report-23')).toContain('unreviewed');
       const changed = git(dir, 'status', '--porcelain').trim().split('\n');
-      expect(changed).toHaveLength(1);
+      expect(changed).toHaveLength(2);
       const diff = git(dir, 'diff');
       writeFileSync(join(EVIDENCE, 'git-diff.txt'), `${git(dir, 'status', '--porcelain')}\n${diff}`);
       const body = diff.split('\n').filter((l) => /^[+-]/.test(l) && !/^(\+\+\+|---)/.test(l));
       expect(body.every((l) => l.startsWith('+reviewed:') || l.startsWith('+  ')), body.join('\n')).toBe(true);
-      expect(body[0]).toBe('+reviewed:');
+      expect(body.filter((l) => l === '+reviewed:')).toHaveLength(2);
+    });
+
+    await test.step('5a. 見たあとで変わった要素は、再読み込みで印が外れ、そう表示される', async () => {
+      await viewed('report-23').check();
+      apply(dir, { features: [{ uid: uidOf(dir, 'report'), scenarios: [{ uid: uidOf(dir, 'report-23'), results: ['見たあとで変えた期待結果'] }] }] });
+      await page.getByRole('button', { name: '再読み込み' }).click();
+      await expect(card('report-23').getByTestId('changed')).toHaveText('見たあとで変わった');
+      await expect(viewed('report-23')).not.toBeChecked();
+      await expect(card('report-23').locator('tr.ins').last()).toContainText('見たあとで変えた期待結果');
+      await viewed('report-23').check();
+      await expect(card('report-23').getByTestId('changed')).toHaveCount(0);
+      await viewed('report-23').uncheck();
+    });
+
+    await test.step('5b. 印のあとで変わった要素は記録せず、残りは記録する', async () => {
+      await viewed('report-24').check();
+      await viewed('report-25').check();
+      apply(dir, { features: [{ uid: uidOf(dir, 'report'), scenarios: [{ uid: uidOf(dir, 'report-24'), results: ['印のあとで変えた期待結果'] }] }] });
+      await run(2).click();
+      await expect(page.getByTestId('notice')).toHaveText('1 件を記録しました。記録しなかった要素: 見たあとで変わったので記録しなかった 1 件。');
+      await expect(card('report-24').getByTestId('changed')).toBeVisible();
+      await expect(card('report-25')).toHaveCount(0);
+      expect(statesOf('report-24')).toContain('unreviewed');
+      expect(statesOf('report-25')).not.toContain('unreviewed');
+    });
+
+    await test.step('5c. 確認待ちでなくなった要素の印は、読み込むときに外す', async () => {
+      await viewed('report-26').check();
+      cli(dir, 'review', uidOf(dir, 'report-26'));
+      await page.getByRole('button', { name: '再読み込み' }).click();
+      await expect(page.getByTestId('notice')).toHaveText('確認待ちでなくなった 1 件の印を外しました。');
+      await expect(page.getByTestId('viewed-count')).toContainText('Viewed 0 /');
+    });
+
+    await test.step('5e. 記録を流している間に再読み込みしたページは、記録中と出し、終わるまで読み直す', async () => {
+      await viewed('report-27').check();
+      let first = true;
+      await page.route('**/api/snapshot', async (route) => {
+        const res = await route.fetch();
+        const body = await res.json();
+        await route.fulfill({ response: res, json: first ? { ...body, recording: 2 } : body });
+        first = false;
+      });
+      await page.reload();
+      await expect(page.getByRole('button', { name: '記録中です' })).toBeDisabled();
+      await expect(viewed('report-27')).toBeDisabled();
+      await expect(run(1)).toBeEnabled();
+      await expect(viewed('report-27')).toBeChecked();
+      await page.unroute('**/api/snapshot');
+      await viewed('report-27').uncheck();
+    });
+
+    await test.step('5d. review が必ず失敗する要素には、Viewed を付けさせない', async () => {
+      const p = join(dir, 'tests', 'report.test.js');
+      writeFileSync(p, readFileSync(p, 'utf8').replace("test('report-30'", "test('renamed-30'"));
+      await page.getByRole('button', { name: '再読み込み' }).click();
+      await expect(card('report-30')).toContainText('検証先のファイルかキーワードが見つからないため、記録できません。');
+      await expect(viewed('report-30')).toHaveCount(0);
+      writeFileSync(p, readFileSync(p, 'utf8').replace("test('renamed-30'", "test('report-30'"));
+      await page.getByRole('button', { name: '再読み込み' }).click();
+      await expect(viewed('report-30')).toHaveCount(1);
     });
 
     await test.step('6. 関係グラフの詳細パネル', async () => {

@@ -19,7 +19,6 @@ const reviewable = (marks) => marks.some((m) => MARKS[m.name]?.reviewable);
 const button = (uid, marks) =>
   recording.has(uid) ? `<span class="tag" data-recording="${uid}">${LABELS.recording}</span>`
   : reviewable(marks) ? `<button data-review="${uid}">${LABELS.review}</button>` : '';
-const nameOf = (e) => e.id;
 
 export function topbar(snap, ctx) {
   const statusNote = snap.failure ? `status --json: 失敗 (終了コード ${snap.failure.exitCode})` : snap.errors.length ? `status --json: 構造エラー ${snap.errors.length} 件` : 'status --json: 取得済み';
@@ -29,23 +28,11 @@ export function topbar(snap, ctx) {
     <span class="notes">${statusNote} / 要求 ${snap.requirements.length}・機能 ${snap.features.length}・Scenario ${snap.scenarios.length}・Binding ${snap.scenarios.filter((s) => s.binding).length}</span>`;
 }
 
-function errors(snap) {
+export function errors(snap) {
   const out = [];
   if (snap.failure) out.push(`<div class="err" data-testid="status-error">markharness status --json が失敗しました（終了コード ${snap.failure.exitCode}）\n${esc(snap.failure.message)}</div>`);
   for (const e of snap.errors) out.push(`<div class="err" data-testid="status-error">構造エラー: ${esc(e.path)}\n${esc(e.message)}</div>`);
   return out.join('');
-}
-
-export function attention(snap) {
-  const ix = index(snap);
-  const groups = ['suspect', 'unreviewed'].map((name) => {
-    const items = Object.entries(snap.marks).filter(([, marks]) => marks.some((m) => m.name === name))
-      .map(([uid, marks]) => ({ uid, marks, el: ix.byUid.get(uid) }))
-      .sort((a, b) => a.el.kind.localeCompare(b.el.kind) || a.el.id.localeCompare(b.el.id));
-    const rows = items.map((x) => `<li data-uid="${x.uid}">${LABELS.kinds[x.el.kind]} ${link(x.uid, nameOf(x.el))} <span class="note">${esc(x.el.title)}</span>${tags(x.marks)} ${button(x.uid, x.marks)}</li>`).join('');
-    return `<h2>${MARKS[name].label} <span data-testid="count-${name}">${items.length}</span> 件</h2><ul class="attn" data-list="${name}">${rows || '<li class="note">なし</li>'}</ul>`;
-  });
-  return `<h1>${LABELS.attention}</h1>${errors(snap)}<p class="note">${LABELS.reviewNote}</p>${groups.join('')}`;
 }
 
 const stepHtml = (s) => `${esc(s.text)}${s.procedure ? ` <span class="note" data-procedure="${esc(s.procedure)}">（共通手順 ${esc(s.procedure)}）</span>` : ''}`;
