@@ -66,6 +66,8 @@ test('完了条件をブラウザで通す', async ({ page }) => {
       const kids = report.locator('.tchildren [data-jump]');
       await expect(kids.first()).toContainText('report-21');
       await expect(kids).toHaveCount(20);
+      expect((await kids.first().boundingBox()).height).toBeLessThan(30);
+      await expect(kids.first()).toHaveAttribute('title', /\.markharness\/features\/report\/report-21\.yml/);
       await report.locator('[data-toggle]').click();
       await expect(kids.first()).toBeHidden();
       await page.reload();

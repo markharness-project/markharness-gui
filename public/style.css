@@ -76,7 +76,6 @@ svg.graph .dim, svg.graph line.dim { opacity: .3; }
 .rlist a:hover { background: var(--panel); }
 .rlist a.seen .lid { color: var(--muted); }
 .rlist .lid { font: 12px var(--mono); overflow-wrap: anywhere; }
-.rlist .lcause { display: block; font-size: 12px; }
 .rlist .lfiles { display: block; font: 11px var(--mono); color: var(--muted); overflow-wrap: anywhere; }
 .rcards { overflow: auto; min-width: 0; }
 .card { border: 1px solid var(--line); margin-bottom: 12px; }
@@ -98,10 +97,18 @@ table.diff tr.ins { background: #e6ffec; }
 table.diff del { background: #ffc0bb; text-decoration: none; }
 table.diff ins { background: #abf2bc; text-decoration: none; }
 @media (max-width: 899px) { .rv { grid-template-columns: 1fr; height: auto !important; } .rlist { max-height: 30vh; } }
-.rlist li.tf > .trow { display: flex; align-items: start; gap: 4px; padding: 2px 6px 2px 2px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.rlist li.tf > .trow { display: flex; align-items: start; gap: 4px; padding: 2px 6px 2px 2px; background: var(--panel); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 1; }
 .rlist .trow > a, .rlist .trow > .thead { flex: 1; min-width: 0; padding: 2px 4px; border: 0; }
-.rlist .thead { font: 12px var(--mono); color: var(--muted); }
+.rlist .trow .lid { font-weight: 700; }
+.rlist .thead { font: 700 12px var(--mono); color: var(--muted); }
 .rlist .twist { border: 0; background: none; padding: 0 4px; font-size: 15px; line-height: 1.3; }
 .rlist .tcount { font-size: 11px; color: var(--muted); white-space: nowrap; padding-top: 3px; }
-.rlist .tchildren { list-style: none; margin: 0; padding: 0; }
-.rlist .tchildren a { padding-left: 26px; }
+/* 機能から Scenario へ、縦の線と枝を引く。最後の子では縦の線を枝の高さで止める。 */
+.rlist .tchildren { list-style: none; margin: 0; padding: 0 0 4px; }
+.rlist .tchildren > li { position: relative; padding-left: 40px; }
+.rlist .tchildren > li::before { content: ''; position: absolute; left: 14px; top: 0; bottom: 0; border-left: 1px solid var(--muted); }
+.rlist .tchildren > li:last-child::before { bottom: auto; height: 13px; }
+.rlist .tchildren > li::after { content: ''; position: absolute; left: 14px; top: 13px; width: 20px; border-top: 1px solid var(--muted); }
+.rlist a.leaf { display: flex; align-items: center; gap: 2px; padding: 2px 6px 2px 0; border: 0; white-space: nowrap; }
+.rlist a.leaf .lid { overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 0 1 auto; }
+.rlist a.leaf .tag { flex: none; }
