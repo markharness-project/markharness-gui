@@ -39,13 +39,25 @@ function fitPanes() {
   for (const two of document.querySelectorAll('.two, .rv')) two.style.height = `${innerHeight - two.getBoundingClientRect().top - scrollY - 16}px`;
 }
 
+// 絞り込みに当たった要素と、その機能の行を出す。絞り込んでいる間は、畳んだ機能も開いて見せる。
 function applyFilter() {
   const input = $('main').querySelector('[data-filter]');
   if (!input) return;
   input.value = filter;
   const q = filter.trim().toLowerCase();
-  for (const el of $('main').querySelectorAll('[data-filter-text]')) (el.closest('li') ?? el).hidden = !!q && !el.dataset.filterText.includes(q);
+  const miss = (el) => !!q && !el.dataset.filterText.includes(q);
+  for (const card of $('main').querySelectorAll('.rcards [data-filter-text]')) card.hidden = miss(card);
+  for (const li of $('main').querySelectorAll('.tchildren > li')) li.hidden = miss(li.firstElementChild);
+  for (const g of $('main').querySelectorAll('li.tf')) {
+    const kids = g.querySelector('.tchildren');
+    kids.hidden = kids.dataset.collapsed === 'true' && !q;
+    g.hidden = miss(g.querySelector('.trow [data-filter-text]')) && ![...kids.children].some((li) => !li.hidden);
+  }
 }
+
+// 畳んだ機能。再読み込みのあとも保つ。
+const collapsedKey = () => `markharness-gui:collapsed:${snap.project}`;
+const collapsed = () => new Set(JSON.parse(localStorage.getItem(collapsedKey()) ?? '[]'));
 
 // 差分を、一覧の順に1件ずつ取る。サーバーは取り出した版を使い回すので、2件目からは速い。
 let fetching = false;
@@ -83,7 +95,7 @@ function render() {
   const el = /^#\/el\/(.+)$/.exec(path);
   const onGraph = path === '#/graph';
   const onReview = !el && !onGraph;
-  const view = el ? detail(snap, el[1]) : onGraph ? graph(snap, focus, sel) : reviewView(snap, { viewed, diffs, failures, notices, busy: busy() });
+  const view = el ? detail(snap, el[1]) : onGraph ? graph(snap, focus, sel) : reviewView(snap, { viewed, diffs, failures, notices, busy: busy(), collapsed: collapsed() });
   const open = [...$('main').querySelectorAll('details[open][data-uid]')].map((d) => d.dataset.uid);
   const closed = [...$('main').querySelectorAll('details.card:not([open])')].map((d) => d.dataset.card);
   const pane = $('main').querySelector('.gpane'), body = $('main').querySelector('.pbody');
@@ -177,6 +189,14 @@ document.addEventListener('click', async (ev) => {
     return;
   }
   if (ev.target.closest('[data-run]')) return runViewed();
+  const toggle = ev.target.closest('[data-toggle]');
+  if (toggle) {
+    const set = collapsed(), uid = toggle.dataset.toggle;
+    set.has(uid) ? set.delete(uid) : set.add(uid);
+    localStorage.setItem(collapsedKey(), JSON.stringify([...set]));
+    render();
+    return;
+  }
   const b = ev.target.closest('[data-review]');
   if (!b) return;
   const uid = b.dataset.review;

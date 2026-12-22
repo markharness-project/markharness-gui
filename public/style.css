@@ -98,3 +98,10 @@ table.diff tr.ins { background: #e6ffec; }
 table.diff del { background: #ffc0bb; text-decoration: none; }
 table.diff ins { background: #abf2bc; text-decoration: none; }
 @media (max-width: 899px) { .rv { grid-template-columns: 1fr; height: auto !important; } .rlist { max-height: 30vh; } }
+.rlist li.tf > .trow { display: flex; align-items: start; gap: 4px; padding: 2px 6px 2px 2px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.rlist .trow > a, .rlist .trow > .thead { flex: 1; min-width: 0; padding: 2px 4px; border: 0; }
+.rlist .thead { font: 12px var(--mono); color: var(--muted); }
+.rlist .twist { border: 0; background: none; padding: 0 4px; font-size: 15px; line-height: 1.3; }
+.rlist .tcount { font-size: 11px; color: var(--muted); white-space: nowrap; padding-top: 3px; }
+.rlist .tchildren { list-style: none; margin: 0; padding: 0; }
+.rlist .tchildren a { padding-left: 26px; }

@@ -55,6 +55,31 @@ test('完了条件をブラウザで通す', async ({ page }) => {
       await page.screenshot({ path: join(EVIDENCE, '4-attention.png') });
     });
 
+    await test.step('4a. 左の一覧は機能 → Scenario のツリーで、畳んだ状態は再読み込みのあとも残る', async () => {
+      const rows = page.locator('.rlist .trow');
+      await expect(rows).toHaveCount(2);
+      await expect(rows.nth(0)).toContainText('機能 login');
+      await expect(rows.nth(0).getByTestId('group-count')).toHaveText('0 / 1');
+      await expect(rows.nth(1).locator('.thead')).toHaveText('機能 report');
+      await expect(rows.nth(1).getByTestId('group-count')).toHaveText('0 / 20');
+      const report = page.locator(`[data-group="${uidOf(dir, 'report')}"]`);
+      const kids = report.locator('.tchildren [data-jump]');
+      await expect(kids.first()).toContainText('report-21');
+      await expect(kids).toHaveCount(20);
+      await report.locator('[data-toggle]').click();
+      await expect(kids.first()).toBeHidden();
+      await page.reload();
+      await expect(page.locator('[data-card]').first()).toBeVisible();
+      await expect(kids.first()).toBeHidden();
+      await page.getByRole('searchbox').fill('report-3');
+      await expect(kids.locator('visible=true')).toHaveCount(10);
+      await expect(rows.nth(0)).toBeHidden();
+      await page.getByRole('searchbox').fill('');
+      await expect(kids.first()).toBeHidden();
+      await report.locator('[data-toggle]').click();
+      await expect(kids.first()).toBeVisible();
+    });
+
     const viewed = (id) => page.locator(`[data-viewed="${uidOf(dir, id)}"]`);
     const card = (id) => page.locator(`[data-card="${uidOf(dir, id)}"]`);
     const run = (n) => page.getByRole('button', { name: `Viewed の ${n} 件を確認する` });
@@ -71,6 +96,7 @@ test('完了条件をブラウザで通す', async ({ page }) => {
         await expect(card(id)).not.toHaveAttribute('open');
       }
       await expect(page.getByTestId('viewed-count')).toHaveText(`Viewed 2 / ${total} 件`);
+      await expect(page.locator(`[data-group="${uidOf(dir, 'report')}"]`).getByTestId('group-count')).toHaveText('2 / 20');
       expect(git(dir, 'status', '--porcelain').trim()).toBe('');
       await page.reload();
       await expect(viewed('report-21')).toBeChecked();

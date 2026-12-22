@@ -7,18 +7,29 @@ import { errors } from './views.js';
 
 const kindOf = (el) => (el.feature === undefined ? 'feature' : 'scenario');
 
-// 確認待ちの要素を、原因の種類順、次に ID の順に並べる。
-export function waitingItems(snap) {
+const byRank = (a, b) => rankOf(a.el) - rankOf(b.el) || a.el.id.localeCompare(b.el.id);
+
+// 確認待ちを、機能ごとのまとまりにする。機能は、その機能と中の Scenario のうち最も前の原因の順、
+// 機能の中の Scenario は原因の種類順に並べる。機能そのものが確認待ちでなければ、item は null（見出しだけ）。
+export function waitingTree(snap) {
   const ids = new Map([...snap.requirements, ...snap.features, ...snap.scenarios].map((e) => [e.uid, e]));
-  return [...snap.features, ...snap.scenarios].filter(isWaiting)
-    .map((el) => {
-      const causes = causesOf(el);
-      const fileOf = (k) => (k.startsWith('statement:') ? ids.get(k.slice(10))?.path : k.startsWith('file:') ? k.slice(5) : k === 'feature_description' ? ids.get(el.feature)?.path : null);
-      const files = [el.path, ...causes.flatMap((c) => c.keys).map(fileOf)].filter(Boolean);
-      return { el, causes, files: [...new Set(files)], blocked: blockedReason(el, (u) => ids.has(u)), key: snap.viewKeys[el.uid] };
-    })
-    .sort((a, b) => rankOf(a.el) - rankOf(b.el) || a.el.id.localeCompare(b.el.id));
+  const itemOf = (el) => {
+    const causes = causesOf(el);
+    const fileOf = (k) => (k.startsWith('statement:') ? ids.get(k.slice(10))?.path : k.startsWith('file:') ? k.slice(5) : null);
+    const files = [el.path, ...causes.flatMap((c) => c.keys).map(fileOf)].filter(Boolean);
+    return { el, causes, files: [...new Set(files)], blocked: blockedReason(el, (u) => ids.has(u)), key: snap.viewKeys[el.uid] };
+  };
+  const groups = snap.features.map((f) => ({
+    feature: f,
+    item: isWaiting(f) ? itemOf(f) : null,
+    children: snap.scenarios.filter((s) => s.feature === f.uid && isWaiting(s)).map(itemOf).sort(byRank),
+  })).filter((g) => g.item || g.children.length);
+  const rank = (g) => Math.min(...[g.item, ...g.children].filter(Boolean).map((x) => rankOf(x.el)));
+  return groups.sort((a, b) => rank(a) - rank(b) || a.feature.id.localeCompare(b.feature.id));
 }
+
+// ツリーと同じ順の、確認待ちの要素の並び。
+export const waitingItems = (snap) => waitingTree(snap).flatMap((g) => [g.item, ...g.children].filter(Boolean));
 
 function fieldLabel(key, snap) {
   if (key.startsWith('statement:')) {
@@ -59,21 +70,34 @@ export function diffHtml(diff, snap) {
   return `${warn && diff.fields.some((f) => !f.hunks) ? `<div class="warn" data-testid="no-base" data-base="${diff.base}">${warn}</div>` : ''}${fields || `<p class="note">${LABELS.noChange}</p>`}`;
 }
 
-export function reviewView(snap, { viewed, diffs, failures, notices, busy }) {
-  const items = waitingItems(snap);
+const filterText = (x) => esc([x.el.id, ...x.files].join(' ').toLowerCase());
+const leaf = (x, viewed, label = '') => {
+  const uid = x.el.uid, seen = viewed.has(uid);
+  return `<a href="#/" data-jump="${uid}" class="${seen ? 'seen' : ''}" data-filter-text="${filterText(x)}">
+    <span class="lid">${seen ? '✓ ' : ''}${label}${esc(x.el.id)}</span>${viewed.changed(uid) ? `<span class="tag" data-mark="changed">${LABELS.changedAfterView}</span>` : ''}
+    <span class="lcause">${x.causes.map((c) => esc(c.label)).join('・')}</span><span class="lfiles">${x.files.map(esc).join('<br>')}</span></a>`;
+};
+
+export function reviewView(snap, { viewed, diffs, failures, notices, busy, collapsed }) {
+  const tree = waitingTree(snap);
+  const items = tree.flatMap((g) => [g.item, ...g.children].filter(Boolean));
   const markable = items.filter((x) => !x.blocked);
   const n = markable.filter((x) => viewed.has(x.el.uid)).length;
-  const list = items.map((x) => {
-    const uid = x.el.uid, seen = viewed.has(uid);
-    return `<li><a href="#/" data-jump="${uid}" class="${seen ? 'seen' : ''}" data-filter-text="${esc([x.el.id, ...x.files].join(' ').toLowerCase())}">
-      <span class="lid">${seen ? '✓ ' : ''}${esc(x.el.id)}</span>${viewed.changed(uid) ? `<span class="tag" data-mark="changed">${LABELS.changedAfterView}</span>` : ''}
-      <span class="lcause">${x.causes.map((c) => esc(c.label)).join('・')}</span><span class="lfiles">${x.files.map(esc).join('<br>')}</span></a></li>`;
+  const list = tree.map((g) => {
+    const mine = [g.item, ...g.children].filter((x) => x && !x.blocked);
+    const done = mine.filter((x) => viewed.has(x.el.uid)).length;
+    const fuid = g.feature.uid, shut = collapsed.has(fuid);
+    const head = g.item ? leaf(g.item, viewed, `${LABELS.kinds.feature} `)
+      : `<span class="thead" data-filter-text="${esc([g.feature.id, g.feature.path].join(' ').toLowerCase())}">${LABELS.kinds.feature} ${esc(g.feature.id)}</span>`;
+    return `<li class="tf" data-group="${fuid}"><div class="trow"><button class="twist" data-toggle="${fuid}" aria-expanded="${!shut}" aria-label="${esc(g.feature.id)} を${shut ? '開く' : '畳む'}">${shut ? '▸' : '▾'}</button>
+      ${head}<span class="tcount" data-testid="group-count">${mine.length && done === mine.length ? '✓ ' : ''}${done} / ${mine.length}</span></div>
+      <ul class="tchildren" data-collapsed="${shut}">${g.children.map((x) => `<li>${leaf(x, viewed)}</li>`).join('')}</ul></li>`;
   }).join('');
   const cards = items.map((x) => {
     const uid = x.el.uid, seen = viewed.has(uid), d = diffs.get(`${uid}:${x.key}`);
     const box = x.blocked ? `<span class="note">${esc(x.blocked)}</span>`
       : `<label class="viewed"><input type="checkbox" data-viewed="${uid}"${seen ? ' checked' : ''}${busy ? ' disabled' : ''}> Viewed</label>`;
-    return `<details class="card" data-card="${uid}" data-filter-text="${esc([x.el.id, ...x.files].join(' ').toLowerCase())}"${seen ? '' : ' open'}>
+    return `<details class="card" data-card="${uid}" data-filter-text="${filterText(x)}"${seen ? '' : ' open'}>
       <summary><span class="kind">${LABELS.kinds[kindOf(x.el)]}</span> <a href="#/el/${uid}">${esc(x.el.id)}</a>
         ${x.causes.map((c) => `<span class="tag" data-cause="${c.id}">${esc(c.label)}</span>`).join('')}
         ${viewed.changed(uid) ? `<span class="tag" data-mark="changed" data-testid="changed">${LABELS.changedAfterView}</span>` : ''}${box}</summary>
