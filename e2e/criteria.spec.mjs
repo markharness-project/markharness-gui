@@ -111,6 +111,13 @@ test('完了条件をブラウザで通す', async ({ page }) => {
       await card('login').locator('[data-fold]').click();
       await expect(card('login')).toHaveAttribute('open');
       await viewed('report-21').uncheck();
+      await expect(card('report-21')).not.toHaveAttribute('open');
+      await card('report-21').locator('label.viewed').click({ position: { x: 40, y: 8 } });
+      await expect(viewed('report-21')).toBeChecked();
+      await expect(card('report-21')).not.toHaveAttribute('open');
+      await card('report-21').locator('label.viewed').click({ position: { x: 40, y: 8 } });
+      await expect(viewed('report-21')).not.toBeChecked();
+      await expect(card('report-21')).not.toHaveAttribute('open');
       await card('report-21').evaluate((d) => { d.open = true; });
       await page.goto(`${base}/#/el/${uid}`);
       await expect(page).toHaveURL(new RegExp(`#/graph\\?focus=${uid}&sel=${uid}$`));
