@@ -78,10 +78,12 @@ svg.graph .dim, svg.graph line.dim { opacity: .3; }
 .rlist .lfiles { display: block; font: 11px var(--mono); color: var(--muted); overflow-wrap: anywhere; }
 .rcards { overflow: auto; min-width: 0; }
 .card { border: 1px solid var(--line); margin-bottom: 12px; }
-.card > summary { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; padding: 6px 10px; background: var(--panel); cursor: pointer; position: sticky; top: 0; z-index: 1; }
-/* 見出しは押すと開閉する。中の ID とボタンは別の動きなので、重ねたときに見出しの色を戻し、その部品だけを変える。 */
-.card > summary:hover { background: #e8e9ed; }
-.card > summary:has(a:hover, button:hover, label:hover):hover { background: var(--panel); }
+.card > summary { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; padding: 6px 10px; background: var(--panel); cursor: default; position: sticky; top: 0; z-index: 1; }
+/* カードは左の矢印だけで開閉する。見出しのほかの場所を押しても開閉しない（app.js）。 */
+.card > summary .fold { width: 20px; height: 20px; display: inline-grid; place-items: center; border-radius: 3px; cursor: pointer; color: var(--muted); }
+.card > summary .fold::before { content: '▶'; font-size: 10px; transition: transform 0.1s; }
+.card[open] > summary .fold::before { transform: rotate(90deg); }
+.card > summary .fold:hover { background: #dfe7fb; color: var(--fg); }
 .card > summary .id { font: 13px var(--mono); color: var(--accent); border: 0; background: none; padding: 1px 4px; border-radius: 3px; cursor: pointer; }
 .card > summary .id:hover { text-decoration: underline; background: #dfe7fb; }
 .card > summary a.small { font-size: 12px; padding: 1px 6px; color: var(--fg); text-decoration: none; background: var(--bg); border: 1px solid var(--line); border-radius: 3px; }

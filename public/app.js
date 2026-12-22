@@ -177,6 +177,8 @@ function showNode(root, uid) {
 
 document.addEventListener('click', async (ev) => {
   if (ev.target.closest('[data-reload]')) { flash = ''; notices = []; return load(true); }
+  // カードの見出しは、矢印のほかを押しても開閉しない。中の ID、リンク、Viewed はそれぞれの動きをする。
+  if (ev.target.closest('.card > summary') && !ev.target.closest('[data-fold], button, a, label, input')) ev.preventDefault();
   const dialog = $('graph-modal');
   if (ev.target === dialog || ev.target.closest('[data-modal-close]')) { dialog.close(); return; }
   const open = ev.target.closest('[data-graph]');

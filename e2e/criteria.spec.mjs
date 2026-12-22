@@ -89,6 +89,8 @@ test('完了条件をブラウザで通す', async ({ page }) => {
       const uid = uidOf(dir, 'report-25');
       await viewed('report-21').check();
       await card('login').locator('summary .kind').click();
+      await expect(card('login')).toHaveAttribute('open');
+      await card('login').locator('[data-fold]').click();
       await expect(card('login')).not.toHaveAttribute('open');
       const cards = page.locator('.rcards');
       await card('report-25').scrollIntoViewIfNeeded();
@@ -106,7 +108,8 @@ test('完了条件をブラウザで通す', async ({ page }) => {
       await expect(card('login')).not.toHaveAttribute('open');
       await expect(page.locator('.dbody .loading')).toHaveCount(0);
       expect(await cards.evaluate((x) => x.scrollTop)).toBe(top);
-      await card('login').locator('summary .kind').click();
+      await card('login').locator('[data-fold]').click();
+      await expect(card('login')).toHaveAttribute('open');
       await viewed('report-21').uncheck();
       await card('report-21').evaluate((d) => { d.open = true; });
       await page.goto(`${base}/#/el/${uid}`);
