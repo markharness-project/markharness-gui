@@ -77,6 +77,7 @@ svg.graph .dim, svg.graph line.dim { opacity: .3; }
 .rlist .lid { font: 12px var(--mono); overflow-wrap: anywhere; }
 .rlist .lfiles { display: block; font: 11px var(--mono); color: var(--muted); overflow-wrap: anywhere; }
 .rcards { overflow: auto; min-width: 0; }
+.causes { display: contents; }
 .card { border: 1px solid var(--line); margin-bottom: 12px; }
 .card > summary { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; padding: 6px 10px; background: var(--panel); cursor: default; position: sticky; top: 0; z-index: 1; }
 /* カードは左の矢印だけで開閉する。見出しのほかの場所を押しても開閉しない（app.js）。 */

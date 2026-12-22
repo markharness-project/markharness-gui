@@ -2,7 +2,7 @@ import { LABELS } from './labels.js';
 import { topbar, graph, graphModal } from './views.js';
 import { recording } from './recording.js';
 import { buildGraph } from './graph.js';
-import { reviewView, waitingItems, diffHtml } from './review.js';
+import { reviewView, waitingItems, diffHtml, causeTags } from './review.js';
 import { viewedStore } from './viewed.js';
 
 const $ = (id) => document.getElementById(id);
@@ -89,6 +89,7 @@ async function fetchDiffs() {
       if (r.json.key !== next.key) continue;
       const body = $('main').querySelector(`[data-diff="${next.el.uid}"]`);
       if (body) body.innerHTML = diffHtml(r.json, snap);
+      for (const tags of $('main').querySelectorAll(`[data-causes="${next.el.uid}"]`)) tags.innerHTML = causeTags(next, diffs, snap);
     }
   } finally { fetching = false; }
 }

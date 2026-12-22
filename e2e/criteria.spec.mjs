@@ -433,6 +433,18 @@ test('完了条件をブラウザで通す', async ({ page }) => {
       await expect(page.locator('main .loading')).toHaveCount(0);
       expect(reloads).toHaveLength(1);
     });
+    await test.step('9. 原因の札は、差分で比べられたら、実際に違った項目の名前に替わる', async () => {
+      // status は、機能では「内容が変わった」、Scenario では「手順と期待結果が変わった」としか言わない。
+      apply(dir, { features: [{ uid: uidOf(dir, 'login'), description: '確認のあとで変えた説明' }, { uid: uidOf(dir, 'report'), scenarios: [{ uid: uidOf(dir, 'report-05'), results: ['確認のあとで変えた期待結果'] }] }] });
+      await page.goto(`${base}/#/`);
+      await page.getByRole('button', { name: '再読み込み' }).click();
+      await expect(card('login').locator('[data-field="description"]')).toBeVisible();
+      await expect(card('login').locator('[data-cause]')).toHaveText(['要求の本文', '機能の説明']);
+      await expect(card('report-05').locator('[data-field="results"]')).toBeVisible();
+      await expect(card('report-05').locator('[data-cause]')).toHaveText(['期待結果']);
+      await expect(page.locator(`.rlist [data-jump="${uidOf(dir, 'report-05')}"] [data-cause]`)).toHaveText(['期待結果']);
+      await expect(page.locator(`.rlist [data-jump="${uidOf(dir, 'login')}"] [data-cause]`)).toHaveText(['要求の本文', '機能の説明']);
+    });
   } finally {
     await app.close();
     cleanup();

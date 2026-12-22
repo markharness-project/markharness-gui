@@ -71,22 +71,31 @@ export function diffHtml(diff, snap) {
 }
 
 const filterText = (x) => esc([x.el.id, ...x.files].join(' ').toLowerCase());
-const causeTags = (x) => x.causes.map((c) => `<span class="tag" data-cause="${c.id}">${esc(c.label)}</span>`).join('');
+// 原因の札。status は、機能の内容（説明・満たす要求・書き手）や Scenario の手順と期待結果のどれが変わったかを返さない。
+// 差分を読み込んで、確認したときの版と比べられたら、札を実際に違った項目の名前に替える。新規は全体が追加なので替えない。
+export const causeTags = (x, diffs, snap) => {
+  const d = diffs.get(`${x.el.uid}:${x.key}`);
+  const changed = (k) => d?.fields.some((f) => f.key === k && f.hunks);
+  return x.causes.flatMap((c) => {
+    const hit = c.id === 'new' || c.keys.length < 2 ? [] : c.keys.filter(changed);
+    return hit.length ? hit.map((k) => ({ id: c.id, label: fieldLabel(k, snap) })) : [c];
+  }).map((c) => `<span class="tag" data-cause="${c.id}">${esc(c.label)}</span>`).join('');
+};
 const changedTag = (uid, viewed) => (viewed.changed(uid) ? `<span class="tag" data-mark="changed">${LABELS.changedAfterView}</span>` : '');
 
 // Scenario の行は1行にする。ファイルは右の差分と、行の title で読む。
-const leaf = (x, viewed) => {
+const leaf = (x, viewed, diffs, snap) => {
   const uid = x.el.uid, seen = viewed.has(uid);
   return `<a href="#/" data-jump="${uid}" class="leaf${seen ? ' seen' : ''}" title="${esc([x.el.id, ...x.files].join('\n'))}" data-filter-text="${filterText(x)}">
-    <span class="lid">${seen ? '✓ ' : ''}${esc(x.el.id)}</span>${causeTags(x)}${changedTag(uid, viewed)}</a>`;
+    <span class="lid">${seen ? '✓ ' : ''}${esc(x.el.id)}</span><span class="causes" data-causes="${x.el.uid}">${causeTags(x, diffs, snap)}</span>${changedTag(uid, viewed)}</a>`;
 };
 
 // 機能の行。機能そのものが確認待ちなら押せる行にし、原因のファイルを下に小さく出す。
-const featureHead = (g, viewed) => {
+const featureHead = (g, viewed, diffs, snap) => {
   if (!g.item) return `<span class="thead" data-filter-text="${esc([g.feature.id, g.feature.path].join(' ').toLowerCase())}">${LABELS.kinds.feature} ${esc(g.feature.id)}</span>`;
   const x = g.item, uid = x.el.uid, seen = viewed.has(uid);
   return `<a href="#/" data-jump="${uid}" class="${seen ? 'seen' : ''}" data-filter-text="${filterText(x)}">
-    <span class="lid">${seen ? '✓ ' : ''}${LABELS.kinds.feature} ${esc(x.el.id)}</span>${causeTags(x)}${changedTag(uid, viewed)}
+    <span class="lid">${seen ? '✓ ' : ''}${LABELS.kinds.feature} ${esc(x.el.id)}</span><span class="causes" data-causes="${x.el.uid}">${causeTags(x, diffs, snap)}</span>${changedTag(uid, viewed)}
     <span class="lfiles">${x.files.map(esc).join('<br>')}</span></a>`;
 };
 
@@ -99,10 +108,10 @@ export function reviewView(snap, { viewed, diffs, failures, notices, busy, colla
     const mine = [g.item, ...g.children].filter((x) => x && !x.blocked);
     const done = mine.filter((x) => viewed.has(x.el.uid)).length;
     const fuid = g.feature.uid, shut = collapsed.has(fuid);
-    const head = featureHead(g, viewed);
+    const head = featureHead(g, viewed, diffs, snap);
     return `<li class="tf" data-group="${fuid}"><div class="trow"><button class="twist" data-toggle="${fuid}" aria-expanded="${!shut}" aria-label="${esc(g.feature.id)} を${shut ? '開く' : '畳む'}">${shut ? '▸' : '▾'}</button>
       ${head}<span class="tcount" data-testid="group-count">${mine.length && done === mine.length ? '✓ ' : ''}${done} / ${mine.length}</span></div>
-      <ul class="tchildren" data-collapsed="${shut}">${g.children.map((x) => `<li>${leaf(x, viewed)}</li>`).join('')}</ul></li>`;
+      <ul class="tchildren" data-collapsed="${shut}">${g.children.map((x) => `<li>${leaf(x, viewed, diffs, snap)}</li>`).join('')}</ul></li>`;
   }).join('');
   const cards = items.map((x) => {
     const uid = x.el.uid, seen = viewed.has(uid), d = diffs.get(`${uid}:${x.key}`);
@@ -110,7 +119,7 @@ export function reviewView(snap, { viewed, diffs, failures, notices, busy, colla
       : `<label class="viewed"><input type="checkbox" data-viewed="${uid}"${seen ? ' checked' : ''}${busy ? ' disabled' : ''}> Viewed</label>`;
     return `<details class="card" data-card="${uid}" data-filter-text="${filterText(x)}"${seen ? '' : ' open'}>
       <summary><span class="fold" data-fold aria-hidden="true"></span><span class="kind">${LABELS.kinds[kindOf(x.el)]}</span> <button type="button" class="id" data-graph="${uid}">${esc(x.el.id)}</button> <a class="small" href="#/graph?focus=${uid}&amp;sel=${uid}" data-testid="to-graph">関係グラフ</a>
-        ${x.causes.map((c) => `<span class="tag" data-cause="${c.id}">${esc(c.label)}</span>`).join('')}
+        <span class="causes" data-causes="${x.el.uid}">${causeTags(x, diffs, snap)}</span>
         ${viewed.changed(uid) ? `<span class="tag" data-mark="changed" data-testid="changed">${LABELS.changedAfterView}</span>` : ''}${box}</summary>
       ${failures.has(uid) ? `<div class="err" data-testid="review-failed">${esc(failures.get(uid))}</div>` : ''}
       <div class="dbody" data-diff="${uid}">${d ? diffHtml(d, snap) : `<p class="loading">${LABELS.loadingDiff}</p>`}</div></details>`;
