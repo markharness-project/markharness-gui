@@ -127,6 +127,7 @@ test('完了条件をブラウザで通す', async ({ page }) => {
       await expect(page).toHaveURL(/#\/$/);
       await expect(modal.getByTestId('modal-title')).toHaveText('Scenario report-25 の近傍');
       await expect(modal.getByTestId('panel-title')).toHaveText('Scenario report-25');
+      await expect(page.getByRole('dialog', { name: 'Scenario report-25 の近傍' })).toBeVisible();
       await expect(modal.locator('[data-review]')).toHaveCount(0);
       await expect(modal.getByTestId('crumbs')).toContainText('report');
       await page.screenshot({ path: join(EVIDENCE, '4c-graph-modal.png') });
