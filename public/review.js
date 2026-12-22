@@ -109,7 +109,7 @@ export function reviewView(snap, { viewed, diffs, failures, notices, busy, colla
     const box = x.blocked ? `<span class="note">${esc(x.blocked)}</span>`
       : `<label class="viewed"><input type="checkbox" data-viewed="${uid}"${seen ? ' checked' : ''}${busy ? ' disabled' : ''}> Viewed</label>`;
     return `<details class="card" data-card="${uid}" data-filter-text="${filterText(x)}"${seen ? '' : ' open'}>
-      <summary><span class="kind">${LABELS.kinds[kindOf(x.el)]}</span> <a href="#/graph?focus=${uid}&amp;sel=${uid}" data-testid="to-graph">${esc(x.el.id)}</a>
+      <summary><span class="kind">${LABELS.kinds[kindOf(x.el)]}</span> <a href="#/graph?focus=${uid}&amp;sel=${uid}" data-testid="to-graph">${esc(x.el.id)}</a> <button type="button" class="small" data-graph="${uid}">グラフ</button>
         ${x.causes.map((c) => `<span class="tag" data-cause="${c.id}">${esc(c.label)}</span>`).join('')}
         ${viewed.changed(uid) ? `<span class="tag" data-mark="changed" data-testid="changed">${LABELS.changedAfterView}</span>` : ''}${box}</summary>
       ${failures.has(uid) ? `<div class="err" data-testid="review-failed">${esc(failures.get(uid))}</div>` : ''}

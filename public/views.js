@@ -38,13 +38,13 @@ export function errors(snap) {
 const stepHtml = (s) => `${esc(s.text)}${s.procedure ? ` <span class="note" data-procedure="${esc(s.procedure)}">（共通手順 ${esc(s.procedure)}）</span>` : ''}`;
 const list = (xs, f = esc) => (xs.length ? `<ol>${xs.map((x) => `<li><pre class="text">${f(x)}</pre></li>`).join('')}</ol>` : '<p class="note">なし</p>');
 
-function describe(snap, uid) {
+function describe(snap, uid, review) {
   const ix = index(snap);
   const el = ix.byUid.get(uid);
   if (!el) return { title: '見つかりません', uid: esc(uid), body: '' };
   const marks = ix.marks(uid);
   const markList = marks.length ? `<ul>${marks.map((m) => `<li>${tag(m)} ${esc(m.detail ?? '')}</li>`).join('')}</ul>` : '';
-  const act = reviewable(marks) ? `<p>${button(uid, marks)} <span class="note">${LABELS.reviewNote}</span></p>` : '';
+  const act = review && reviewable(marks) ? `<p>${button(uid, marks)} <span class="note">${LABELS.reviewNote}</span></p>` : '';
   let body = '';
   if (el.kind === 'requirement') {
     const feats = snap.features.filter((f) => f.satisfies.includes(uid));
@@ -66,8 +66,8 @@ function describe(snap, uid) {
   return { title: `${LABELS.kinds[el.kind]} ${esc(el.id)}`, uid, body: `${errors(snap)}<h2>状態</h2>${markList || '<p class="note">札なし</p>'}${act}${body}` };
 }
 
-const panel = (snap, sel, focus) => {
-  const d = describe(snap, sel);
+const panel = (snap, sel, focus, review) => {
+  const d = describe(snap, sel, review);
   return `<aside class="panel" aria-labelledby="panel-title"><header class="ph"><div><h2 id="panel-title" tabindex="-1" data-testid="panel-title">${d.title}</h2><div class="uid">${d.uid}</div></div>${focus === sel ? '' : '<button data-focus-sel>この要素の近傍を表示</button>'}<button data-close aria-label="詳細を閉じる">閉じる</button></header><div class="pbody" data-testid="panel-body">${d.body}</div></aside>`;
 };
 
@@ -93,6 +93,15 @@ export function graph(snap, focus, sel) {
   const group = (kind) => `<optgroup label="${LABELS.kinds[kind]}">${[...ix.byUid.values()].filter((e) => e.kind === kind).map((e) => `<option value="${e.uid}"${e.uid === focus ? ' selected' : ''}>${esc(e.id)}${suffix(e)}</option>`).join('')}</optgroup>`;
   return `<h1>関係グラフ</h1><p>焦点 <select id="focus"><option value="">（全体）</option>${['requirement', 'feature', 'scenario'].map(group).join('')}</select>${focus ? ' <button data-unfocus>近傍を解除</button>' : ''}
     <span class="note">要素を選ぶと、その近傍だけを描きます。点線の枠と右端の札が${LABELS.attention}の要素です。押すと右に詳細を開き、そこで${LABELS.review}ことができます。開いている間は、その要素から上流（要求）と下流（Binding）へつながる要素を青で示し、つながらない要素を薄くします。</span></p>
-    <nav class="crumbs" aria-label="選んだ要素の上流" data-testid="crumbs">${sel ? crumbs(snap, sel) : ''}</nav>
-    <div class="two${sel ? ' open' : ''}"><div class="gpane" data-testid="graph-pane">${graphSvg(snap, focus || null, sel)}</div>${sel ? panel(snap, sel, focus) : ''}</div>`;
+    ${canvas(snap, focus, sel, true)}`;
+}
+
+// パンくず、グラフ、パネル。review が偽なら、パネルに「確認する」を出さない。
+const canvas = (snap, focus, sel, review) => `<nav class="crumbs" aria-label="選んだ要素の上流" data-testid="crumbs">${sel ? crumbs(snap, sel) : ''}</nav>
+    <div class="two${sel ? ' open' : ''}"><div class="gpane" data-testid="graph-pane">${graphSvg(snap, focus || null, sel)}</div>${sel ? panel(snap, sel, focus, review) : ''}</div>`;
+
+// 確認待ちの上に重ねるグラフ。記録は確認待ちの Viewed から行うので、「確認する」は出さない。
+export function graphModal(snap, focus, sel) {
+  const el = index(snap).byUid.get(focus);
+  return `<div class="mbody"><header class="mhead"><h2 data-testid="modal-title">${el ? `${LABELS.kinds[el.kind]} ${esc(el.id)} の近傍` : '近傍'}</h2><button data-modal-close>グラフを閉じる</button></header>${canvas(snap, focus, sel, false)}</div>`;
 }

@@ -1,5 +1,5 @@
 import { LABELS } from './labels.js';
-import { topbar, graph } from './views.js';
+import { topbar, graph, graphModal } from './views.js';
 import { recording } from './recording.js';
 import { buildGraph } from './graph.js';
 import { reviewView, waitingItems, diffHtml } from './review.js';
@@ -30,6 +30,18 @@ async function call(path, body) {
 // 確認待ちのカードの開閉と一覧のスクロール。関係グラフへ移って戻ったときにも復元する。
 let kept = { closed: [], lists: [] };
 
+// 確認待ちの上に開いたグラフの焦点と選択。URL には載せない。閉じていれば null。
+let modal = null;
+
+function renderModal() {
+  const d = $('graph-modal');
+  if (!modal || !snap) return;
+  const pane = d.querySelector('.gpane'), was = { left: pane?.scrollLeft ?? 0, top: pane?.scrollTop ?? 0 };
+  d.innerHTML = graphModal(snap, modal.focus, modal.sel);
+  const p = d.querySelector('.gpane');
+  p.scrollLeft = was.left; p.scrollTop = was.top;
+}
+
 const route = () => {
   const [hash, query = ''] = (location.hash || '#/').split('?');
   const q = new URLSearchParams(query);
@@ -39,7 +51,7 @@ const graphHash = (focus, sel) => `#/graph${focus || sel ? `?${new URLSearchPara
 const nodeIn = (root, uid) => root.querySelector(`svg.graph a[data-uid="${uid}"]`);
 
 function fitPanes() {
-  for (const two of document.querySelectorAll('.two, .rv')) two.style.height = `${innerHeight - two.getBoundingClientRect().top - scrollY - 16}px`;
+  for (const two of $('main').querySelectorAll('.two, .rv')) two.style.height = `${innerHeight - two.getBoundingClientRect().top - scrollY - 16}px`;
 }
 
 // 絞り込みに当たった要素と、その機能の行を出す。絞り込んでいる間は、畳んだ機能も開いて見せる。
@@ -120,6 +132,7 @@ function render() {
       : nodeIn(p, shown.sel);
     target?.focus({ preventScroll: true });
   }
+  renderModal();
   $('main').dataset.ready = 'true';
 }
 
@@ -151,8 +164,8 @@ async function load(reload) {
 }
 
 // パンくずから押したノードを、グラフの真ん中までスクロールして光らせる。選択は変えない。
-function showNode(uid) {
-  const pane = $('main').querySelector('.gpane'), node = pane?.querySelector(`svg.graph a[data-uid="${uid}"]`);
+function showNode(root, uid) {
+  const pane = root.querySelector('.gpane'), node = pane?.querySelector(`svg.graph a[data-uid="${uid}"]`);
   if (!node) return;
   const r = node.getBoundingClientRect(), p = pane.getBoundingClientRect();
   const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -164,18 +177,39 @@ function showNode(uid) {
 
 document.addEventListener('click', async (ev) => {
   if (ev.target.closest('[data-reload]')) { flash = ''; notices = []; return load(true); }
-  const { focus, sel } = route();
-  if (ev.target.closest('[data-close]')) { location.hash = graphHash(focus, ''); return; }
-  if (ev.target.closest('[data-focus-sel]')) { location.hash = graphHash(sel, sel); return; }
-  if (ev.target.closest('[data-unfocus]')) { location.hash = graphHash('', sel); return; }
+  const dialog = $('graph-modal');
+  if (ev.target === dialog || ev.target.closest('[data-modal-close]')) { dialog.close(); return; }
+  const open = ev.target.closest('[data-graph]');
+  if (open) {
+    ev.preventDefault();
+    modal = { focus: open.dataset.graph, sel: open.dataset.graph };
+    renderModal();
+    dialog.showModal();
+    // 選んだノードが見えるよう、縦にだけスクロールする。横は左端のまま、要求と機能の列を見せる。
+    const pane = dialog.querySelector('.gpane'), node = nodeIn(pane, modal.sel);
+    if (node) { const r = node.getBoundingClientRect(), p = pane.getBoundingClientRect(); pane.scrollTop += r.top + r.height / 2 - (p.top + p.height / 2); }
+    return;
+  }
+  // グラフの操作は、モーダルの中ならモーダルの状態を、関係グラフの画面なら URL を変える。
+  const inModal = dialog.contains(ev.target);
+  const { focus, sel } = inModal ? modal : route();
+  const go = (f, s) => {
+    if (!inModal) { location.hash = graphHash(f, s); return; }
+    modal = { focus: f, sel: s };
+    renderModal();
+    dialog.querySelector('#panel-title')?.focus({ preventScroll: true });
+  };
+  if (ev.target.closest('[data-close]')) return go(focus, '');
+  if (ev.target.closest('[data-focus-sel]')) return go(sel, sel);
+  if (ev.target.closest('[data-unfocus]')) return go('', sel);
   const goto = ev.target.closest('[data-goto]');
-  if (goto) { goto.closest('[popover]')?.hidePopover(); showNode(goto.dataset.goto); return; }
+  if (goto) { goto.closest('[popover]')?.hidePopover(); showNode(inModal ? dialog : $('main'), goto.dataset.goto); return; }
   const a = ev.target.closest('.two a[href^="#/el/"]');
   if (a) {
     ev.preventDefault();
     const uid = a.getAttribute('href').slice('#/el/'.length);
     const drawn = buildGraph(snap, focus || null).nodes.some((n) => n.href === uid);
-    if (uid !== sel) location.hash = graphHash(drawn ? focus : uid, uid);
+    if (uid !== sel) go(drawn ? focus : uid, uid);
     return;
   }
   const jump = ev.target.closest('[data-jump]');
@@ -264,6 +298,7 @@ document.addEventListener('keydown', (ev) => {
 });
 
 window.addEventListener('resize', fitPanes);
+$('graph-modal').addEventListener('close', () => { modal = null; $('graph-modal').innerHTML = ''; });
 
 // 要素へのリンクは #/el/<UID>。ふつうはクリックを横取りするが、新しいタブで開かれたときは、その要素を選んだグラフに置き換える。
 const redirect = () => {
