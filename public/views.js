@@ -66,11 +66,6 @@ function describe(snap, uid) {
   return { title: `${LABELS.kinds[el.kind]} ${esc(el.id)}`, uid, body: `${errors(snap)}<h2>状態</h2>${markList || '<p class="note">札なし</p>'}${act}${body}` };
 }
 
-export function detail(snap, uid) {
-  const d = describe(snap, uid);
-  return `<h1>${d.title}</h1><div class="uid">${d.uid}</div>${d.body}${d.body && `<h2>近傍のグラフ</h2><div class="scroll">${graphSvg(snap, uid)}</div>`}`;
-}
-
 const panel = (snap, sel, focus) => {
   const d = describe(snap, sel);
   return `<aside class="panel" aria-labelledby="panel-title"><header class="ph"><div><h2 id="panel-title" tabindex="-1" data-testid="panel-title">${d.title}</h2><div class="uid">${d.uid}</div></div>${focus === sel ? '' : '<button data-focus-sel>この要素の近傍を表示</button>'}<button data-close aria-label="詳細を閉じる">閉じる</button></header><div class="pbody" data-testid="panel-body">${d.body}</div></aside>`;

@@ -1,5 +1,5 @@
 import { LABELS } from './labels.js';
-import { topbar, detail, graph } from './views.js';
+import { topbar, graph } from './views.js';
 import { recording } from './recording.js';
 import { buildGraph } from './graph.js';
 import { reviewView, waitingItems, diffHtml } from './review.js';
@@ -26,6 +26,9 @@ async function call(path, body) {
   const res = await fetch(path, body === undefined ? {} : { method: 'POST', headers: { 'X-Markharness-Gui': '1', 'content-type': 'application/json' }, body: JSON.stringify(body) });
   return { status: res.status, json: await res.json() };
 }
+
+// 確認待ちのカードの開閉と一覧のスクロール。関係グラフへ移って戻ったときにも復元する。
+let kept = { closed: [], lists: [] };
 
 const route = () => {
   const [hash, query = ''] = (location.hash || '#/').split('?');
@@ -92,21 +95,16 @@ function render() {
   if (!snap) return;
   $('top').innerHTML = topbar(snap);
   $('top').querySelector('[data-reload]').disabled = loading;
-  const el = /^#\/el\/(.+)$/.exec(path);
   const onGraph = path === '#/graph';
-  const onReview = !el && !onGraph;
-  const view = el ? detail(snap, el[1]) : onGraph ? graph(snap, focus, sel) : reviewView(snap, { viewed, diffs, failures, notices, busy: busy(), collapsed: collapsed() });
-  const open = [...$('main').querySelectorAll('details[open][data-uid]')].map((d) => d.dataset.uid);
-  const closed = [...$('main').querySelectorAll('details.card:not([open])')].map((d) => d.dataset.card);
+  const view = onGraph ? graph(snap, focus, sel) : reviewView(snap, { viewed, diffs, failures, notices, busy: busy(), collapsed: collapsed() });
+  if ($('main').querySelector('.rv')) kept = { closed: [...$('main').querySelectorAll('details.card:not([open])')].map((d) => d.dataset.card), lists: [...$('main').querySelectorAll('.rlist, .rcards')].map((x) => x.scrollTop) };
   const pane = $('main').querySelector('.gpane'), body = $('main').querySelector('.pbody');
-  const lists = [...$('main').querySelectorAll('.rlist, .rcards')].map((x) => x.scrollTop);
   const was = { left: pane?.scrollLeft ?? 0, top: pane?.scrollTop ?? 0, body: body?.scrollTop ?? 0, inPanel: !!document.activeElement?.closest('.panel') };
   $('main').innerHTML = `${flash}${view}`;
-  for (const d of $('main').querySelectorAll('details[data-uid]')) if (open.includes(d.dataset.uid)) d.open = true;
-  if (onReview) {
-    for (const d of $('main').querySelectorAll('details.card')) if (closed.includes(d.dataset.card)) d.open = false;
+  if (!onGraph) {
+    for (const d of $('main').querySelectorAll('details.card')) if (kept.closed.includes(d.dataset.card)) d.open = false;
     fitPanes();
-    [...$('main').querySelectorAll('.rlist, .rcards')].forEach((x, i) => { x.scrollTop = lists[i] ?? 0; });
+    [...$('main').querySelectorAll('.rlist, .rcards')].forEach((x, i) => { x.scrollTop = kept.lists[i] ?? 0; });
     applyFilter();
     fetchDiffs();
   }
@@ -267,6 +265,13 @@ document.addEventListener('keydown', (ev) => {
 
 window.addEventListener('resize', fitPanes);
 
-window.addEventListener('hashchange', () => { flash = ''; render(); });
+// 要素へのリンクは #/el/<UID>。ふつうはクリックを横取りするが、新しいタブで開かれたときは、その要素を選んだグラフに置き換える。
+const redirect = () => {
+  const el = /^#\/el\/(.+)$/.exec(route().path);
+  if (el) location.replace(graphHash(el[1], el[1]));
+  return !!el;
+};
+window.addEventListener('hashchange', () => { if (redirect()) return; flash = ''; render(); });
+redirect();
 render();
 load(false);

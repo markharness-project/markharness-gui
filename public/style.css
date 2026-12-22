@@ -32,7 +32,6 @@ svg.graph .focus rect { stroke-width: 3; }
 svg.graph rect { fill: var(--panel); stroke: var(--fg); stroke-width: 1; }
 svg.graph line { stroke: var(--line); stroke-width: 1; }
 svg.graph line.hot { stroke: var(--fg); }
-.scroll { overflow: auto; max-height: 75vh; }
 select { font: inherit; max-width: 100%; }
 svg.graph .todo rect { stroke-dasharray: 5 3; stroke-width: 2; }
 svg.graph .todo.focus rect { stroke-width: 3; }

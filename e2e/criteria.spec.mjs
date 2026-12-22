@@ -84,6 +84,35 @@ test('完了条件をブラウザで通す', async ({ page }) => {
 
     const viewed = (id) => page.locator(`[data-viewed="${uidOf(dir, id)}"]`);
     const card = (id) => page.locator(`[data-card="${uidOf(dir, id)}"]`);
+
+    await test.step('4b. 差分の見出しの ID から関係グラフの該当へ移り、戻ると確認待ちの状態が残る', async () => {
+      const uid = uidOf(dir, 'report-25');
+      await viewed('report-21').check();
+      await card('login').locator('summary .kind').click();
+      await expect(card('login')).not.toHaveAttribute('open');
+      const cards = page.locator('.rcards');
+      await card('report-25').scrollIntoViewIfNeeded();
+      const top = await cards.evaluate((x) => x.scrollTop);
+      expect(top).toBeGreaterThan(0);
+      await card('report-25').getByTestId('to-graph').click();
+      await expect(page).toHaveURL(new RegExp(`#/graph\\?focus=${uid}&sel=${uid}$`));
+      await expect(page.getByTestId('panel-title')).toHaveText('Scenario report-25');
+      await expect(page.locator(`svg.graph a[data-uid="${uid}"]`)).toHaveAttribute('aria-current', 'true');
+      await expect(page.locator('#nav a.on')).toHaveText('関係グラフ');
+      await page.goBack();
+      await expect(page.locator('#nav a.on')).toHaveText('確認待ち');
+      await expect(viewed('report-21')).toBeChecked();
+      await expect(card('login')).not.toHaveAttribute('open');
+      await expect(page.locator('.dbody .loading')).toHaveCount(0);
+      expect(await cards.evaluate((x) => x.scrollTop)).toBe(top);
+      await card('login').locator('summary .kind').click();
+      await viewed('report-21').uncheck();
+      await card('report-21').evaluate((d) => { d.open = true; });
+      await page.goto(`${base}/#/el/${uid}`);
+      await expect(page).toHaveURL(new RegExp(`#/graph\\?focus=${uid}&sel=${uid}$`));
+      await expect(page.getByTestId('panel-title')).toHaveText('Scenario report-25');
+      await page.goto(`${base}/#/`);
+    });
     const run = (n) => page.getByRole('button', { name: `Viewed の ${n} 件を確認する` });
     const waiting = () => page.getByTestId('review-list').locator('[data-jump]').count();
     const statesOf = (id) => JSON.parse(cli(dir, 'status', '--json').stdout).scenarios.find((x) => x.id === id).states.map((x) => x.state);
