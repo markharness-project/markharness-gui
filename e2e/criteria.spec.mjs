@@ -85,7 +85,7 @@ test('完了条件をブラウザで通す', async ({ page }) => {
     const viewed = (id) => page.locator(`[data-viewed="${uidOf(dir, id)}"]`);
     const card = (id) => page.locator(`[data-card="${uidOf(dir, id)}"]`);
 
-    await test.step('4b. 差分の見出しの ID から関係グラフの該当へ移り、戻ると確認待ちの状態が残る', async () => {
+    await test.step('4b. 差分の見出しの「関係グラフ」から関係グラフの該当へ移り、戻ると確認待ちの状態が残る', async () => {
       const uid = uidOf(dir, 'report-25');
       await viewed('report-21').check();
       await card('login').locator('summary .kind').click();
@@ -94,6 +94,7 @@ test('完了条件をブラウザで通す', async ({ page }) => {
       await card('report-25').scrollIntoViewIfNeeded();
       const top = await cards.evaluate((x) => x.scrollTop);
       expect(top).toBeGreaterThan(0);
+      await expect(card('report-25').getByTestId('to-graph')).toHaveText('関係グラフ');
       await card('report-25').getByTestId('to-graph').click();
       await expect(page).toHaveURL(new RegExp(`#/graph\\?focus=${uid}&sel=${uid}$`));
       await expect(page.getByTestId('panel-title')).toHaveText('Scenario report-25');
@@ -114,7 +115,7 @@ test('完了条件をブラウザで通す', async ({ page }) => {
       await page.goto(`${base}/#/`);
     });
 
-    await test.step('4c. 「グラフ」で確認待ちの上に近傍を開き、閉じると元のまま', async () => {
+    await test.step('4c. 差分の見出しの ID で確認待ちの上に近傍を開き、閉じると元のまま', async () => {
       const uid = uidOf(dir, 'report-25');
       const modal = page.locator('#graph-modal');
       const cards = page.locator('.rcards');
@@ -123,6 +124,7 @@ test('完了条件をブラウザで通す', async ({ page }) => {
       const top = await cards.evaluate((x) => x.scrollTop);
       await card('report-25').locator(`[data-graph="${uid}"]`).click();
       await expect(modal).toBeVisible();
+      await expect(card('report-25').locator(`[data-graph="${uid}"]`)).toHaveText('report-25');
       await expect(card('report-25')).toHaveAttribute('open');
       await expect(page).toHaveURL(/#\/$/);
       await expect(modal.getByTestId('modal-title')).toHaveText('Scenario report-25 の近傍');

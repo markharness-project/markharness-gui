@@ -79,14 +79,13 @@ svg.graph .dim, svg.graph line.dim { opacity: .3; }
 .rcards { overflow: auto; min-width: 0; }
 .card { border: 1px solid var(--line); margin-bottom: 12px; }
 .card > summary { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; padding: 6px 10px; background: var(--panel); cursor: pointer; position: sticky; top: 0; z-index: 1; }
-.card > summary a { font: 13px var(--mono); }
 /* 見出しは押すと開閉する。中の ID とボタンは別の動きなので、重ねたときに見出しの色を戻し、その部品だけを変える。 */
 .card > summary:hover { background: #e8e9ed; }
 .card > summary:has(a:hover, button:hover, label:hover):hover { background: var(--panel); }
-.card > summary a { text-decoration: none; padding: 1px 4px; border-radius: 3px; }
-.card > summary a:hover { text-decoration: underline; background: #dfe7fb; }
-.card > summary button.small { font-size: 12px; padding: 1px 6px; cursor: pointer; background: var(--bg); border: 1px solid var(--line); border-radius: 3px; }
-.card > summary button.small:hover { background: #dfe7fb; border-color: var(--accent); }
+.card > summary .id { font: 13px var(--mono); color: var(--accent); border: 0; background: none; padding: 1px 4px; border-radius: 3px; cursor: pointer; }
+.card > summary .id:hover { text-decoration: underline; background: #dfe7fb; }
+.card > summary a.small { font-size: 12px; padding: 1px 6px; color: var(--fg); text-decoration: none; background: var(--bg); border: 1px solid var(--line); border-radius: 3px; }
+.card > summary a.small:hover { background: #dfe7fb; border-color: var(--accent); }
 #graph-modal { width: min(1400px, 94vw); height: 88vh; padding: 0; border: 1px solid var(--line); }
 #graph-modal::backdrop { background: rgb(0 0 0 / 0.35); }
 .mbody { box-sizing: border-box; height: 100%; display: flex; flex-direction: column; padding: 10px 16px 16px; }
