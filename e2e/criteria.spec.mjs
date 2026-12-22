@@ -137,7 +137,7 @@ test('完了条件をブラウザで通す', async ({ page }) => {
       await modal.locator(`svg.graph a[data-uid="${feature}"]`).click();
       await expect(modal.getByTestId('panel-title')).toHaveText('機能 report');
       await expect(modal.getByTestId('modal-title')).toHaveText('Scenario report-25 の近傍');
-      await expect(modal.locator('[data-review]')).toHaveCount(0);
+      await expect(modal.locator('[data-review], [data-close], [data-focus-sel]')).toHaveCount(0);
       await page.keyboard.press('Escape');
       await expect(modal).toBeHidden();
       expect(await cards.evaluate((x) => x.scrollTop)).toBe(top);
@@ -146,9 +146,6 @@ test('完了条件をブラウザで通す', async ({ page }) => {
       await page.mouse.click(5, 5);
       await expect(modal).toBeHidden();
       await card('report-25').locator(`[data-graph="${uid}"]`).click();
-      await modal.locator('[data-close]').click();
-      await expect(modal.getByTestId('panel-title')).toHaveCount(0);
-      await expect(modal).toBeVisible();
       await modal.locator('[data-modal-close]').click();
       await expect(modal).toBeHidden();
     });
