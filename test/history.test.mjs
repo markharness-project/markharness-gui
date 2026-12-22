@@ -96,3 +96,25 @@ test('確認したときの内容がどのコミットにも無ければ、履�
   assert.equal(r.diff.base, 'not_in_history');
   assert.ok(r.diff.fields.every((f) => f.hunks === null));
 });
+
+test('確認したときの内容がある版を今の markharness で読めなければ、読めない版と構造エラーを示す', async () => {
+  const dir = makeProject((d) => {
+    // 確認の記録と一緒に、今の markharness が拒む項目をコミットする。次のコミットで直し、内容も変える。
+    cli(d, 'review', uidOf(d, 'report-23'));
+    const req = join(d, '.markharness', 'requirements', 'req-login.yml');
+    const original = readFileSync(req, 'utf8');
+    writeFileSync(req, `${original}bogus: 1\n`);
+    git(d, 'add', '-A');
+    git(d, 'commit', '--quiet', '-m', 'review with an old field');
+    writeFileSync(req, original);
+    apply(d, { features: [{ uid: uidOf(d, 'report'), scenarios: [{ uid: uidOf(d, 'report-23'), results: ['あとで変えた期待結果'] }] }] });
+    git(d, 'add', '-A');
+    git(d, 'commit', '--quiet', '-m', 'fix and edit');
+  });
+  const { 'report-23': r } = await diffsOf(dir, ['report-23']);
+  assert.equal(r.diff.base, 'unreadable');
+  assert.deepEqual(r.diff.unreadable.map((u) => u.at), [full(dir, 'HEAD~1').slice(0, 7)]);
+  assert.equal(r.diff.unreadable[0].path, '.markharness/requirements/req-login.yml');
+  assert.match(r.diff.unreadable[0].message, /bogus/);
+  assert.ok(r.diff.fields.every((f) => f.hunks === null));
+});

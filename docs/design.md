@@ -50,7 +50,8 @@ type MarkName = 'unreviewed'|'suspect'|'dangling'|'unguaranteed'|'binding_stale'
 
 type Diff = {
   key: string                           // 計算したときの要素の鍵
-  base: 'found' | 'new' | 'uncommitted' | 'not_in_history'
+  base: 'found' | 'new' | 'uncommitted' | 'not_in_history' | 'unreadable'
+  unreadable: { at: string, errors?: number, path?: string, message: string }[]   // base が unreadable のとき、読めなかった候補と、最初の構造エラーか失敗の理由
   fields: Field[]                       // 比べる項目のうち、値が違うものだけ
 }
 type Field = {
@@ -68,7 +69,7 @@ type Hunk = { header: string, lines: { t: ' ' | '-' | '+', a: number | null, b: 
 
 1. 要素の `reviewed` にある fingerprint ごとに、`git log -1 -S<fingerprint> -- <要素の yml>` で、その値を書き込んだコミットを探す。いちばん新しいものが、確認を記録したコミット R である。`HEAD` の yml にどれかが無ければ `uncommitted`、履歴に無ければ `not_in_history`。
 2. R から HEAD までに、比べる値のファイルを変えたコミットを `git rev-list --ancestry-path` で並べる。候補は R と、それらのコミットの親（R を含む側）で、古い順に最大 6 つ。
-3. 候補で `status --json` を呼び、項目ごとに、その版の `current` の fingerprint が今の `reviewed` と同じなら、その版を項目の基準にする。fingerprint が同じなので、内容は確認したときと同じである。どの候補でも一致しない項目があれば `not_in_history`。
+3. 候補で `status --json` を呼び、項目ごとに、その版の `current` の fingerprint が今の `reviewed` と同じなら、その版を項目の基準にする。fingerprint が同じなので、内容は確認したときと同じである。どの候補でも一致しない項目があるとき、読めなかった候補（今の markharness が古い版の `.markharness/` を構造エラーとして拒む、など）があれば `unreadable`、無ければ `not_in_history`。
 4. 版ごとの `status --json` と、鍵ごとの差分は、サーバーが止まるまで覚える。
 
 札の名前、画面の文言、確認できるかどうかは、`public/labels.js` の1つの表に置く。条件分岐を画面ごとに書かない。
@@ -103,7 +104,7 @@ type Hunk = { header: string, lines: { t: ' ' | '-' | '+', a: number | null, b: 
 - `#/`（`#/attention`）確認待ち: 最初に開く画面。unreviewed か suspect の機能と Scenario を、原因の種類順（`public/causes.js` の表の順）に並べる。左に一覧（要素、原因、原因のファイル、絞り込み）、右に要素ごとの差分を縦に並べる。差分には行番号、hunk の見出し、文字単位の行内差分を出す。要求の本文は statement だけを比べる（experiments.md の 6.4）。上に「Viewed n / m 件」と「Viewed の n 件を確認する」。
   - Viewed は印を付けて差分を畳むだけで、記録しない。印は localStorage に、プロジェクトのパスごとに置く。
   - 読み込むたびに、印の鍵を今の鍵と比べる。違えば印を外し、「見たあとで変わった」と出す（もう一度 Viewed を付けるまで）。確認待ちでなくなった要素の印は外し、件数を一度だけ知らせる。
-  - 確認したことがない要素は、全体を追加として出す。確認したときの内容が分からないとき（`uncommitted`、`not_in_history`）は、今の内容を全文出し、その理由と「比べずに記録する」ことを示す。Viewed は付けられる。
+  - 確認したことがない要素は、全体を追加として出す。確認したときの内容が分からないとき（`uncommitted`、`not_in_history`、`unreadable`）は、今の内容を全文出し、その理由と「比べずに記録する」ことを示す。`unreadable` では、読めなかった版と、最初の構造エラーも出す。Viewed は付けられる。
   - review が必ず失敗する要素（`binding_stale`、存在しない要求を満たす機能）には、Viewed を出さず理由を書く。
   - 記録を流している間は、ボタンとチェックを止める。そのあいだに開いたページは「記録中です」と出し、終わるまで1秒ごとに読み直す。
 - `#/graph` 関係グラフ: 4列の SVG。焦点の要素を選ぶと、その近傍だけを描く。ノードを押すと、右のパネルに詳細を開く（`?focus=` と `?sel=`）。選んでいる間は、グラフの上の1行に、選んだ要素から上流の要求・機能・Scenario を並べる（パンくず）。名前を押すと、選択は変えずに、グラフをそのノードまでスクロールして光らせる。要求が2件以上なら「要求 2件 ▾」に畳み、押したときだけ一覧をグラフの上に重ねて開く。一覧が開いている間、Esc は一覧だけを閉じる。行は折り返さず、収まらない分は末尾を「…」で切る。選んでいないときは、この行を空けておく。行が出入りしてグラフが上下に動かないようにするため。

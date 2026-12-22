@@ -65,12 +65,15 @@ export function createHistory({ project, bin }) {
   };
 
   // 版ごとの status --json。版の中身は変わらないので、一度呼べばサーバーが止まるまで使い回す。
+  // 読めなかった版は { error } を返す。古い版の .markharness/ を今の markharness が拒むと、構造エラーになる。
   const statusAt = (rev) => {
     if (!statuses.has(rev)) statuses.set(rev, serial(async () => {
-      if (!existsSync(clone) && (await git(['clone', '-q', '--shared', '--no-checkout', project, clone], tmp)) === null) return null;
-      if ((await git(['checkout', '-q', '--force', rev], clone)) === null) return null;
-      const { json } = await readStatus(bin, clone);
-      return json && !json.errors ? json : null;
+      if (!existsSync(clone) && (await git(['clone', '-q', '--shared', '--no-checkout', project, clone], tmp)) === null) return { error: { message: 'git clone に失敗しました' } };
+      if ((await git(['checkout', '-q', '--force', rev], clone)) === null) return { error: { message: 'git checkout に失敗しました' } };
+      const { json, failure } = await readStatus(bin, clone);
+      if (failure) return { error: { message: `終了コード ${failure.exitCode}: ${failure.message.trim()}` } };
+      if (json.errors?.length) return { error: { errors: json.errors.length, path: json.errors[0].path, message: json.errors[0].message } };
+      return { json };
     }));
     return statuses.get(rev);
   };
@@ -130,14 +133,18 @@ export function createHistory({ project, bin }) {
       }
     }
     const at = {};
+    const unreadable = [];
     for (const c of candidates) {
       if (keys.every((k) => at[k])) break;
-      const json = await statusAt(c);
-      const then = json && [...json.features, ...json.scenarios].find((x) => x.uid === el.uid);
+      const { json, error } = await statusAt(c);
+      if (error) { unreadable.push({ at: c.slice(0, 7), ...error }); continue; }
+      const then = [...json.features, ...json.scenarios].find((x) => x.uid === el.uid);
       if (!then) continue;
       for (const k of keys) if (!at[k] && sameAsReviewed(then.current, el.reviewed, k)) at[k] = { rev: c, json };
     }
-    return { base: keys.every((k) => at[k]) ? 'found' : 'not_in_history', at };
+    // 一致する版が無く、読めなかった候補があれば、確認したときの内容はその版にあったかもしれない。
+    const base = keys.every((k) => at[k]) ? 'found' : unreadable.length ? 'unreadable' : 'not_in_history';
+    return { base, at, unreadable: base === 'unreadable' ? unreadable : [] };
   }
 
   function relevantPaths(json, el) {
@@ -150,7 +157,7 @@ export function createHistory({ project, bin }) {
   async function compute(snap, el) {
     const keys = causesOf(el).flatMap((c) => c.keys);
     const isNew = !el.reviewed;
-    const { base, at } = isNew ? { base: 'new', at: {} } : await findBases(snap, el, keys);
+    const { base, at, unreadable = [] } = isNew ? { base: 'new', at: {} } : await findBases(snap, el, keys);
     const fields = [];
     for (const key of [...new Set(keys)]) {
       const after = await valueOf(snap, el.uid, key, null);
@@ -159,7 +166,7 @@ export function createHistory({ project, bin }) {
       if (before !== null && before === after) continue;
       fields.push({ key, at: from?.rev.slice(0, 7) ?? null, hunks: before === null ? null : await hunksOf(before, after), text: before === null ? after : null });
     }
-    return { uid: el.uid, base, fields };
+    return { uid: el.uid, base, unreadable, fields };
   }
 
   return {

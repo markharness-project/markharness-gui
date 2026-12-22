@@ -49,13 +49,14 @@ function hunkRows(h) {
 const row = (l, html) => `<tr class="${{ ' ': 'ctx', '-': 'del', '+': 'ins' }[l.t]}"><td class="ln">${l.a ?? ''}</td><td class="ln">${l.b ?? ''}</td><td class="code"><span class="mk">${l.t}</span>${html}</td></tr>`;
 
 export function diffHtml(diff, snap) {
-  const warn = { uncommitted: LABELS.noBase.uncommitted, not_in_history: LABELS.noBase.not_in_history }[diff.base];
+  const why = (u) => `<li>${esc(u.at ?? '')}: ${u.errors ? `構造エラー ${u.errors} 件（${esc(u.path)}: ${esc(u.message)}）` : esc(u.message)}</li>`;
+  const warn = LABELS.noBase[diff.base] && `${esc(LABELS.noBase[diff.base])}${diff.base === 'unreadable' ? `<ul>${diff.unreadable.map(why).join('')}</ul>` : ''}`;
   const fields = diff.fields.map((f) => {
     const head = `<div class="fhead">${esc(fieldLabel(f.key, snap))} <span class="note">${diff.base === 'new' ? LABELS.newBase : f.at ? `${LABELS.baseAt} ${esc(f.at)}` : ''}</span></div>`;
     if (f.hunks) return `<div class="field" data-field="${esc(f.key)}">${head}<table class="diff">${f.hunks.map(hunkRows).join('')}</table></div>`;
     return `<div class="field" data-field="${esc(f.key)}">${head}<pre class="text">${esc(f.text)}</pre></div>`;
   }).join('');
-  return `${warn && diff.fields.some((f) => !f.hunks) ? `<div class="warn" data-testid="no-base">${warn}</div>` : ''}${fields || `<p class="note">${LABELS.noChange}</p>`}`;
+  return `${warn && diff.fields.some((f) => !f.hunks) ? `<div class="warn" data-testid="no-base" data-base="${diff.base}">${warn}</div>` : ''}${fields || `<p class="note">${LABELS.noChange}</p>`}`;
 }
 
 export function reviewView(snap, { viewed, diffs, failures, notices, busy }) {
