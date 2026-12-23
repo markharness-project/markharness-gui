@@ -127,3 +127,7 @@ type Hunk = { header: string, lines: { t: ' ' | '-' | '+', a: number | null, b: 
 - Viewed の印は、サーバーではなく localStorage に置く。サーバーを起動し直しても残すため。
 - 確認待ちは、全件を縦に並べて Viewed で畳む。1件ずつ送る形は採らない（同じ差分が続くことが見えず、操作も多い）。
 - 構成は Node の標準 `http` と素の JS。build の手順と UI のフレームワークは入れない。関係グラフは自作の SVG で、グラフのライブラリは入れない。
+
+## ADR
+
+- [0001 docs には今の実装に当てはまることだけを置く](adr/0001-docs-hold-only-current-implementation.md)
