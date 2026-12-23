@@ -182,8 +182,13 @@ document.addEventListener('click', async (ev) => {
   if (ev.target.closest('.card > summary') && !ev.target.closest('[data-fold], button, a, label, input')) ev.preventDefault();
   const dialog = $('graph-modal');
   if (ev.target === dialog || ev.target.closest('[data-modal-close]')) { dialog.close(); return; }
+  // 「関係グラフで開く」はリンクのまま画面を移る。モーダルは閉じておく。
+  if (ev.target.closest('[data-modal-open]')) { dialog.close(); return; }
+  const top = ev.target.closest('[data-top]');
+  if (top) { $('main').querySelector(`[data-card="${top.dataset.top}"]`).scrollIntoView({ block: 'start' }); return; }
+  // 「関係グラフ」はリンク。ふつうに押せばモーダルで重ねて開き、修飾キー付きならリンクのまま画面を移る。
   const open = ev.target.closest('[data-graph]');
-  if (open) {
+  if (open && !(ev.ctrlKey || ev.metaKey || ev.shiftKey)) {
     ev.preventDefault();
     modal = { focus: open.dataset.graph, sel: open.dataset.graph };
     renderModal();

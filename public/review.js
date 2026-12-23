@@ -118,7 +118,7 @@ export function reviewView(snap, { viewed, diffs, failures, notices, busy, colla
     const box = x.blocked ? `<span class="note">${esc(x.blocked)}</span>`
       : `<label class="viewed"><input type="checkbox" data-viewed="${uid}"${seen ? ' checked' : ''}${busy ? ' disabled' : ''}> Viewed</label>`;
     return `<details class="card" data-card="${uid}" data-filter-text="${filterText(x)}"${seen ? '' : ' open'}>
-      <summary><span class="fold" data-fold aria-hidden="true"></span><span class="kind">${LABELS.kinds[kindOf(x.el)]}</span> <button type="button" class="id" data-graph="${uid}">${esc(x.el.id)}</button> <a class="small" href="#/graph?focus=${uid}&amp;sel=${uid}" data-testid="to-graph">関係グラフ</a>
+      <summary><span class="fold" data-fold aria-hidden="true"></span><span class="kind">${LABELS.kinds[kindOf(x.el)]}</span> <button type="button" class="id" data-top="${uid}" title="このカードの先頭へ">${esc(x.el.id)}</button> <a class="small" href="#/graph?focus=${uid}&amp;sel=${uid}" data-graph="${uid}" data-testid="to-graph" title="近傍のグラフを重ねて表示（Ctrl+クリックで関係グラフの画面へ）">関係グラフ</a>
         <span class="causes" data-causes="${x.el.uid}">${causeTags(x, diffs, snap)}</span>
         ${viewed.changed(uid) ? `<span class="tag" data-mark="changed" data-testid="changed">${LABELS.changedAfterView}</span>` : ''}${box}</summary>
       ${failures.has(uid) ? `<div class="err" data-testid="review-failed">${esc(failures.get(uid))}</div>` : ''}

@@ -104,5 +104,5 @@ const canvas = (snap, focus, sel, inModal) => `<nav class="crumbs" aria-label="�
 // 確認待ちの上に重ねるグラフ。記録は確認待ちの Viewed から行うので、「確認する」は出さない。パネルは閉じない。
 export function graphModal(snap, focus, sel) {
   const el = index(snap).byUid.get(focus);
-  return `<div class="mbody"><header class="mhead"><h2 id="modal-title" data-testid="modal-title">${el ? `${LABELS.kinds[el.kind]} ${esc(el.id)} の近傍` : '近傍'}</h2><button data-modal-close>グラフを閉じる</button></header>${canvas(snap, focus, sel, true)}</div>`;
+  return `<div class="mbody"><header class="mhead"><h2 id="modal-title" data-testid="modal-title">${el ? `${LABELS.kinds[el.kind]} ${esc(el.id)} の近傍` : '近傍'}</h2><a class="small" href="#/graph?focus=${focus}&amp;sel=${sel}" data-modal-open>関係グラフで開く ↗</a><button data-modal-close>グラフを閉じる</button></header>${canvas(snap, focus, sel, true)}</div>`;
 }
