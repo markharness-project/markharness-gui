@@ -1,4 +1,4 @@
-// 確認待ちの要素ごとに、確認したときの内容と今の内容の差分を作る。根拠は docs/experiments.md の 6.1。
+// 確認待ちの要素ごとに、確認したときの内容と今の内容の差分を作る。根拠は docs/experiments.md の 4.1。
 // 1. reviewed の fingerprint を yml に書き込んだコミット R を、git log -S で探す（YAML は読まない）。
 // 2. R と、そのあと比べる値のファイルを変えたコミットの親を、古い順に候補にする。
 // 3. 候補を一時ディレクトリの複製に取り出して status --json を呼び、項目ごとに、current の fingerprint が

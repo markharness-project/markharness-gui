@@ -1,6 +1,6 @@
 # 設計
 
-markharness のテスト知識（Requirement → Feature → Scenario → Binding）をブラウザで閲覧し、`markharness review <UID>` で確認を記録する、ローカル単一ユーザー向けの Web アプリ。根拠は [experiments.md](experiments.md)、旧GUIとの関係は [legacy-adr-review.md](legacy-adr-review.md)。
+markharness のテスト知識（Requirement → Feature → Scenario → Binding）をブラウザで閲覧し、`markharness review <UID>` で確認を記録する、ローカル単一ユーザー向けの Web アプリ。根拠は [experiments.md](experiments.md)。
 
 ## 不変の約束
 
@@ -65,7 +65,7 @@ type Hunk = { header: string, lines: { t: ' ' | '-' | '+', a: number | null, b: 
 
 ### 確認したときの版
 
-根拠は experiments.md の 6.1。
+根拠は experiments.md の 4.1。
 
 1. 要素の `reviewed` にある fingerprint ごとに、`git log -1 -S<fingerprint> -- <要素の yml>` で、その値を書き込んだコミットを探す。いちばん新しいものが、確認を記録したコミット R である。`HEAD` の yml にどれかが無ければ `uncommitted`、履歴に無ければ `not_in_history`。
 2. R から HEAD までに、比べる値のファイルを変えたコミットを `git rev-list --ancestry-path` で並べる。候補は R と、それらのコミットの親（R を含む側）で、古い順に最大 6 つ。
@@ -89,7 +89,7 @@ type Hunk = { header: string, lines: { t: ' ' | '-' | '+', a: number | null, b: 
 | `GET /api/diff/<uid>` | その要素の `Diff`。最初は過去の版を取り出すので、数秒から数十秒かかる |
 | `POST /api/review` | 本文 `{ items: { uid, key }[] }`。下の手順で記録し、組み直して `{ results: { uid, outcome, message? }[], snapshot }` を返す。`outcome` は `recorded`、`changed`（鍵が違う）、`gone`（確認待ちでない）、`failed` |
 
-記録の手順（根拠は experiments.md の 6.5）。流している間に届いた要求は、次の1回にまとめる。
+記録の手順（根拠は experiments.md の 4.5）。流している間に届いた要求は、次の1回にまとめる。
 
 1. `status --json` を呼び、要素ごとに鍵を照合する。
 2. 残った要素を、`markharness review <uid...>` の1回で記録する。
@@ -101,7 +101,7 @@ type Hunk = { header: string, lines: { t: ' ' | '-' | '+', a: number | null, b: 
 
 ハッシュで切り替える1ページ。上部に、対象プロジェクト、読み込んだ時刻、再読み込み、出所の注記。
 
-- `#/`（`#/attention`）確認待ち: 最初に開く画面。unreviewed か suspect の機能と Scenario を、左に「機能 → Scenario」のツリーで並べ、右に要素ごとの差分を同じ順に縦に並べる。機能は、その機能と中の Scenario のうち最も前の原因の順（`public/causes.js` の表の順）、機能の中の Scenario は原因の種類順。機能そのものが確認待ちでなければ、機能の行は見出しだけになる。Scenario の行は1行（ID と原因の札。ファイルは title と右の差分）にし、機能の行から縦の線と枝でつなぐ。機能の行は太字にし、一覧をスクロールしても上に貼り付く。機能の行には、原因のファイルと「Viewed 済み / 件数」を出す。機能の行は畳める（localStorage に残す）。絞り込みに当たった要素は、機能の行と一緒に出し、畳んだ機能も開いて見せる。差分には行番号、hunk の見出し、文字単位の行内差分を出す。原因の札は、status が返す原因の種類で出す（機能の内容、手順と期待結果など）。差分を読み込んで、確認したときの版と比べられたら、札を実際に違った項目の名前（機能の説明など）に替える。新規と、確認したときの版が分からないときは替えない。要求の本文は statement だけを比べる（experiments.md の 6.4）。上に「Viewed n / m 件」と「Viewed の n 件を確認する」。
+- `#/`（`#/attention`）確認待ち: 最初に開く画面。unreviewed か suspect の機能と Scenario を、左に「機能 → Scenario」のツリーで並べ、右に要素ごとの差分を同じ順に縦に並べる。機能は、その機能と中の Scenario のうち最も前の原因の順（`public/causes.js` の表の順）、機能の中の Scenario は原因の種類順。機能そのものが確認待ちでなければ、機能の行は見出しだけになる。Scenario の行は1行（ID と原因の札。ファイルは title と右の差分）にし、機能の行から縦の線と枝でつなぐ。機能の行は太字にし、一覧をスクロールしても上に貼り付く。機能の行には、原因のファイルと「Viewed 済み / 件数」を出す。機能の行は畳める（localStorage に残す）。絞り込みに当たった要素は、機能の行と一緒に出し、畳んだ機能も開いて見せる。差分には行番号、hunk の見出し、文字単位の行内差分を出す。原因の札は、status が返す原因の種類で出す（機能の内容、手順と期待結果など）。差分を読み込んで、確認したときの版と比べられたら、札を実際に違った項目の名前（機能の説明など）に替える。新規と、確認したときの版が分からないときは替えない。要求の本文は statement だけを比べる（experiments.md の 4.4）。上に「Viewed n / m 件」と「Viewed の n 件を確認する」。
   - 差分の見出しの ID を押すと、そのカードを一覧の一番上までスクロールする（GitHub の Files changed のファイル名と同じ）。
   - 「関係グラフ」を押すと、確認待ちの上にモーダルを開き、その要素の近傍を、関係グラフと同じパンくず・グラフ・パネルで出す（Notion のピーク表示と同じ）。URL は変えない。ノードやパンくずを押すと、モーダルの中で選択が変わる。パネルには「確認する」を出さない（記録は Viewed から行う）。「この要素の近傍を表示」と、パネルの「閉じる」も出さない。パネルのリンクが近傍の外の要素を指すときは、関係グラフと同じく、その要素を焦点にし直す。「グラフを閉じる」、Esc、外側のクリックで閉じ、確認待ちはそのまま残る。
   - モーダルの見出しの「関係グラフで開く ↗」と、「関係グラフ」の Ctrl+クリックは、関係グラフの画面に移る（`#/graph?focus=<UID>&sel=<UID>`）。戻ると、印、読み込んだ差分、カードの開閉、一覧のスクロールはそのまま残る。

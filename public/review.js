@@ -1,4 +1,4 @@
-// 確認待ちの画面。左に一覧、右に要素ごとの差分を縦に並べる（docs/experiments.md の 6.3）。
+// 確認待ちの画面。左に一覧、右に要素ごとの差分を縦に並べる（docs/experiments.md の 4.3）。
 import { LABELS } from './labels.js';
 import { causesOf, rankOf, isWaiting, blockedReason } from './causes.js';
 import { inlineRuns } from './inline.js';
