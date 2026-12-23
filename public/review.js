@@ -125,7 +125,7 @@ export function reviewView(snap, { viewed, diffs, failures, notices, busy, colla
       <div class="dbody" data-diff="${uid}">${d ? diffHtml(d, snap) : `<p class="loading">${LABELS.loadingDiff}</p>`}</div></details>`;
   }).join('');
   const bar = `<div class="rbar"><span data-testid="viewed-count">Viewed ${n} / ${markable.length} 件</span>
-    <button data-run${!n || busy ? ' disabled' : ''}>${busy ? LABELS.recordingNow : `Viewed の ${n} 件を${LABELS.review}`}</button>
+    <button data-run${!n || busy ? ' disabled' : ''} aria-busy="${busy}">${busy ? LABELS.recordingNow : `Viewed の ${n} 件を${LABELS.review}`}</button>
     <input type="search" data-filter placeholder="${LABELS.filter}" aria-label="${LABELS.filter}"></div>`;
   return `<h1>${LABELS.attention}</h1>${errors(snap)}${notices.map((t) => `<div class="info" data-testid="notice">${esc(t)}</div>`).join('')}${bar}
     <p class="note">${LABELS.viewedNote}</p>

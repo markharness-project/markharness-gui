@@ -107,7 +107,9 @@ function render() {
   $('nav').innerHTML = ROUTES.map(([h, t]) => `<a href="${h}" class="${h === path ? 'on' : ''}">${t}</a>`).join('') + `<span class="note" data-testid="recording">${progress}</span>`;
   if (!snap) return;
   $('top').innerHTML = topbar(snap);
-  $('top').querySelector('[data-reload]').disabled = loading;
+  const reload = $('top').querySelector('[data-reload]');
+  reload.disabled = loading;
+  reload.setAttribute('aria-busy', String(loading));
   const onGraph = path === '#/graph';
   const view = onGraph ? graph(snap, focus, sel) : reviewView(snap, { viewed, diffs, failures, notices, busy: busy(), collapsed: collapsed() });
   if ($('main').querySelector('.rv')) kept = { closed: [...$('main').querySelectorAll('details.card:not([open])')].map((d) => d.dataset.card), lists: [...$('main').querySelectorAll('.rlist, .rcards')].map((x) => x.scrollTop) };
@@ -144,7 +146,7 @@ async function load(reload) {
   if (loading) return;
   loading = true;
   const button = $('top').querySelector('[data-reload]');
-  if (button) button.disabled = true;
+  if (button) { button.disabled = true; button.setAttribute('aria-busy', 'true'); }
   $('main').dataset.ready = 'false';
   if (snap) $('main').insertAdjacentHTML('afterbegin', '<p class="loading">読み込み中です。</p>');
   try {
@@ -157,7 +159,9 @@ async function load(reload) {
     return;
   } finally {
     loading = false;
-    $('top').querySelector('[data-reload]')?.removeAttribute('disabled');
+    const done = $('top').querySelector('[data-reload]');
+    done?.removeAttribute('disabled');
+    done?.setAttribute('aria-busy', 'false');
   }
   render();
   // 別のページ（または再読み込みの前のこのページ）が流した記録が終わるまで、読み直す。

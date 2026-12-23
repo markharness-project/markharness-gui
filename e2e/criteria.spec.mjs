@@ -182,6 +182,8 @@ test('完了条件をブラウザで通す', async ({ page }) => {
       writeFileSync(join(EVIDENCE, 'status-before.txt'), before);
       const total = await waiting();
       await expect(run(0)).toBeDisabled();
+      // 0 件は押せないだけで、待っているわけではない。読み込み中のカーソルにしない。
+      expect(await run(0).evaluate((b) => getComputedStyle(b).cursor)).toBe('not-allowed');
       for (const id of ['report-21', 'report-22']) {
         await viewed(id).check();
         await expect(card(id)).not.toHaveAttribute('open');
@@ -256,6 +258,7 @@ test('完了条件をブラウザで通す', async ({ page }) => {
       });
       await page.reload();
       await expect(page.getByRole('button', { name: '記録中です' })).toBeDisabled();
+      expect(await page.getByRole('button', { name: '記録中です' }).evaluate((b) => getComputedStyle(b).cursor)).toBe('progress');
       await expect(viewed('report-27')).toBeDisabled();
       await expect(run(1)).toBeEnabled();
       await expect(viewed('report-27')).toBeChecked();
