@@ -1,6 +1,6 @@
 # markharness-gui
 
-markharness のテスト知識（要求 → 機能 → Scenario → Binding）をブラウザで閲覧し、`markharness review <UID>` を呼んで「確認」を記録する、ローカル単一ユーザー向けの Web アプリです。設計は [docs/design.md](docs/design.md)、技術選定の根拠は [docs/experiments.md](docs/experiments.md) にあります。
+markharness のテスト知識（要求 → 機能 → Scenario → Binding）をブラウザで閲覧し、`markharness review <UID>` を呼んで「確認」を記録する、ローカル単一ユーザー向けの Web アプリです。設計は [docs/design.md](docs/design.md) にあります。
 
 ## 必要なもの
 
@@ -30,5 +30,5 @@ Viewed の印はブラウザの localStorage に置きます。サーバーを�
 
 ```
 npm test        # node:test。判定状態から札を作る処理の単体、CLI オラクルとの突き合わせ、差分の基準、HTTP API
-npm run e2e     # Playwright（システムの Chrome を使う）。完了条件1〜5 と、確認待ちの端の場合。docs/evidence/ にスクリーンショットを書く
+npm run e2e     # Playwright（システムの Chrome を使う）。完了条件1〜5 と、確認待ちの端の場合。docs/evidence/ にスクリーンショットを書く（git の管理外）
 ```

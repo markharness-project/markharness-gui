@@ -4,6 +4,7 @@ node_modules/
 # テストの出力
 test-results/
 playwright-report/
+docs/evidence/
 
 # Tauri のビルド出力
 src-tauri/target/

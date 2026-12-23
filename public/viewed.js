@@ -1,4 +1,4 @@
-// Viewed の印。ブラウザの localStorage に、プロジェクトのパスごとに置く（docs/experiments.md の 4.6）。
+// Viewed の印。ブラウザの localStorage に、プロジェクトのパスごとに置く。
 // 印は要素の鍵（reviewed と current の組）に結び付ける。読むたびに localStorage から読み直すので、別のタブとも揃う。
 export function viewedStore(project) {
   const name = `markharness-gui:viewed:${project}`;
