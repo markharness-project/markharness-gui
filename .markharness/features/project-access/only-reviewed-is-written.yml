@@ -10,3 +10,15 @@ results:
 - 対象プロジェクトで変わったファイルは、記録した要素のファイルだけである
 - そのファイルで変わった項目は、`reviewed` だけである
 - 対象プロジェクトのブランチと worktree は変わらない
+reviewed:
+  by: M.Yusuke
+  case_revision: e367638352282f8c115435bb2f677973915419d2ae5e46f38470c81df8c91cd6
+  feature_uid: 01MAMNJW5ZV8T6JR0TKTN814TT
+  feature_description: 425f0ac45cfb40691a6cfb0224d7b1c5a5e78eca2ed6c1ae0902eeaff947d7cf
+  authored_by: ai
+  binding:
+    mode: automated
+    targets:
+    - path: test/project-access.test.mjs
+      keyword: 'only-reviewed-is-written:'
+      fingerprint: d4f26b46b82c6625b360f8c146b9988357224cde5a6d9e1d1d87c955c4731d02

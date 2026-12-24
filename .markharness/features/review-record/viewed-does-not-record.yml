@@ -8,3 +8,15 @@ steps:
 results:
 - 対象プロジェクトのファイルは、どれも変わらない
 - その要素は、確認待ちに残る
+reviewed:
+  by: M.Yusuke
+  case_revision: bf3347188ef87b042cc235f5b34866a3500352e9ab8db70bd0804480256f9772
+  feature_uid: 01MAMNJW5ZB3XGFGWCSBVRK2M6
+  feature_description: 5f1e496887d97d11c5d58e4529ad65651e14e99f75a23332b24df0a70a90f15c
+  authored_by: ai
+  binding:
+    mode: automated
+    targets:
+    - path: e2e/review-record.spec.mjs
+      keyword: 'viewed-does-not-record:'
+      fingerprint: dc9ce17a6623f7665e19f01b09336c44bc96c735d3ebb833f81b11d6c4dda32c

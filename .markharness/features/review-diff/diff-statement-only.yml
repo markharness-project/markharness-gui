@@ -8,3 +8,15 @@ steps:
 results:
 - Feature の差分に、要求の本文の変更前と変更後が出る
 - 本文のほかの項目は、差分に出ない
+reviewed:
+  by: M.Yusuke
+  case_revision: 0f973c832811c77cf642c582e69728e6a5cdf7f87a4ea0ac89ee4b2fb3a08889
+  feature_uid: 01MAMNJW5Z243WQVEW83F8BAWK
+  feature_description: 066b506795cc8d4b043aaddab45d6d40ccb562aed4123c163971cf240d2ad894
+  authored_by: ai
+  binding:
+    mode: automated
+    targets:
+    - path: e2e/review-diff.spec.mjs
+      keyword: 'diff-statement-only:'
+      fingerprint: 4102dc1dbf1e5463c98b6717906cf62d1f095843188350ac35a5a23ba1a3f220

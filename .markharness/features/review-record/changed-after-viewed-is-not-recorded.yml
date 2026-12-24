@@ -12,3 +12,18 @@ results:
 - 内容が変わった要素には、確認が記録されない
 - もう1件には、確認が記録される
 - 記録しなかった件数と、その理由が出る
+reviewed:
+  by: M.Yusuke
+  case_revision: 844fe53180e5a11b02a13daae57ea3949fce8602d98ac3b6fd877f2b8b2bf6eb
+  feature_uid: 01MAMNJW5ZB3XGFGWCSBVRK2M6
+  feature_description: 5f1e496887d97d11c5d58e4529ad65651e14e99f75a23332b24df0a70a90f15c
+  authored_by: ai
+  binding:
+    mode: automated
+    targets:
+    - path: test/review-record.test.mjs
+      keyword: 'changed-after-viewed-is-not-recorded:'
+      fingerprint: face1235fbbeafeb47f56e0f3fc70e57519c2e8f24f5d97e2f1de6b6a37cb1f2
+    - path: e2e/review-record.spec.mjs
+      keyword: 'changed-after-viewed-is-not-recorded:'
+      fingerprint: dc9ce17a6623f7665e19f01b09336c44bc96c735d3ebb833f81b11d6c4dda32c

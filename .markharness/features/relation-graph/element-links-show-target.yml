@@ -10,3 +10,15 @@ steps:
 results:
 - ID を押すと、カードの先頭が一覧の一番上に来る
 - リンクの URL を開くと、関係グラフの画面で、その要素の詳細がパネルに出る
+reviewed:
+  by: M.Yusuke
+  case_revision: 2c7c14451be98bf29743a80110152f4439a79c67ec26b443b9d9e41c7a63fbee
+  feature_uid: 01MAMNJW5ZBJJVAX5VQE3YA6P8
+  feature_description: c210348ee023c6d35167a25c1e063208f12b1dc2c14e29039239784204e4c204
+  authored_by: ai
+  binding:
+    mode: automated
+    targets:
+    - path: e2e/relation-graph.spec.mjs
+      keyword: 'element-links-show-target:'
+      fingerprint: c9a45cd6a7fbdd1e81f66aa3d8d87163d8c40546dded4dc98dbf0bf3c362f1c3

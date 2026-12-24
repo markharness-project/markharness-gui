@@ -10,3 +10,18 @@ results:
 - 比べずに記録することになる旨が出る
 - 今の内容が全文で出る
 - Viewed の印を付けられる
+reviewed:
+  by: M.Yusuke
+  case_revision: 8b8af040aba28833c29c2d2ae2ee58f803999fe09bb471fdd46fea5701e93362
+  feature_uid: 01MAMNJW5Z243WQVEW83F8BAWK
+  feature_description: 066b506795cc8d4b043aaddab45d6d40ccb562aed4123c163971cf240d2ad894
+  authored_by: ai
+  binding:
+    mode: automated
+    targets:
+    - path: test/review-diff.test.mjs
+      keyword: 'diff-base-not-in-history:'
+      fingerprint: b58b4214a49091f9aa14dd82d7a504000ba7b0e03edd9573b65f34c955294910
+    - path: e2e/review-diff.spec.mjs
+      keyword: 'diff-base-not-in-history:'
+      fingerprint: 4102dc1dbf1e5463c98b6717906cf62d1f095843188350ac35a5a23ba1a3f220

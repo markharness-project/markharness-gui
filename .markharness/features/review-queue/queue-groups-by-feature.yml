@@ -9,3 +9,15 @@ results:
 - 確認待ちの Scenario が、所属する Feature の下に並ぶ
 - 確認待ちでない Feature は、押せない見出しとして出る
 - Feature ごとに、印を付けた件数と、印を付けられる件数が出る
+reviewed:
+  by: M.Yusuke
+  case_revision: 3eafc7239fafe60f4c7e72471b03fd250d6ae4c8dbd58ef52f3ca97320075c3c
+  feature_uid: 01MAMNJW5ZFZCEB7WXEZR620D0
+  feature_description: 03a9533e73c2274acd1a6a251054212827f8a75943969c576f0b4615e0536c70
+  authored_by: ai
+  binding:
+    mode: automated
+    targets:
+    - path: e2e/review-queue.spec.mjs
+      keyword: 'queue-groups-by-feature:'
+      fingerprint: 02a3b48512dd44c933513e4be49d57ca3cf2561500db28adc8f39e9c25c7b7a7

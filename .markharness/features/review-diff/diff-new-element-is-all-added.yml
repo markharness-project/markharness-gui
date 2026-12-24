@@ -7,3 +7,18 @@ steps:
 - use: open-queue
 results:
 - 手順と期待結果のすべての行が、追加として出る
+reviewed:
+  by: M.Yusuke
+  case_revision: 4de7d6671ddd94c425ff8fd605e7ac80d66166e2307bb9e11d22a17b2faf0c51
+  feature_uid: 01MAMNJW5Z243WQVEW83F8BAWK
+  feature_description: 066b506795cc8d4b043aaddab45d6d40ccb562aed4123c163971cf240d2ad894
+  authored_by: ai
+  binding:
+    mode: automated
+    targets:
+    - path: test/review-diff.test.mjs
+      keyword: 'diff-new-element-is-all-added:'
+      fingerprint: b58b4214a49091f9aa14dd82d7a504000ba7b0e03edd9573b65f34c955294910
+    - path: e2e/review-diff.spec.mjs
+      keyword: 'diff-new-element-is-all-added:'
+      fingerprint: 4102dc1dbf1e5463c98b6717906cf62d1f095843188350ac35a5a23ba1a3f220

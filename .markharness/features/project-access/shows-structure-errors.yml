@@ -8,3 +8,15 @@ steps:
 - 画面を開く
 results:
 - 構造エラーのあるファイルのパスと、エラーの内容が出る
+reviewed:
+  by: M.Yusuke
+  case_revision: c09d05d3a6a8de39842a56789059108ef0a0c4c7460b2dcd0b480af6705cb01a
+  feature_uid: 01MAMNJW5ZV8T6JR0TKTN814TT
+  feature_description: 425f0ac45cfb40691a6cfb0224d7b1c5a5e78eca2ed6c1ae0902eeaff947d7cf
+  authored_by: ai
+  binding:
+    mode: automated
+    targets:
+    - path: e2e/project-access.spec.mjs
+      keyword: 'shows-structure-errors:'
+      fingerprint: 7169d45f91e4661caed7cf241b6e9202248220bf6053c2db0ef833dd7ae1f8a3

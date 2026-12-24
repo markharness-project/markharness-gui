@@ -9,3 +9,15 @@ steps:
 results:
 - その Feature、それが満たす要求、所属するすべての Scenario と、その Binding が描かれる
 - もう片方の Feature と、それに属する要素は描かれない
+reviewed:
+  by: M.Yusuke
+  case_revision: aa267157440275be6648bf8bcc4e888857989952eebda1aa69f0ac56fb7f4512
+  feature_uid: 01MAMNJW5ZBJJVAX5VQE3YA6P8
+  feature_description: c210348ee023c6d35167a25c1e063208f12b1dc2c14e29039239784204e4c204
+  authored_by: ai
+  binding:
+    mode: automated
+    targets:
+    - path: e2e/relation-graph.spec.mjs
+      keyword: 'graph-focus-draws-neighborhood:'
+      fingerprint: c9a45cd6a7fbdd1e81f66aa3d8d87163d8c40546dded4dc98dbf0bf3c362f1c3

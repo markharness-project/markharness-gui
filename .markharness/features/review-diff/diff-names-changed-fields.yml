@@ -9,3 +9,15 @@ steps:
 results:
 - Feature の原因の札に「機能の説明」と出る
 - Scenario の原因の札に「期待結果」とだけ出る
+reviewed:
+  by: M.Yusuke
+  case_revision: 19fdca4ddea79532a366ed59a81dae158fef2c6a2dd574ef9b0d31c9ac029f34
+  feature_uid: 01MAMNJW5Z243WQVEW83F8BAWK
+  feature_description: 066b506795cc8d4b043aaddab45d6d40ccb562aed4123c163971cf240d2ad894
+  authored_by: ai
+  binding:
+    mode: automated
+    targets:
+    - path: e2e/review-diff.spec.mjs
+      keyword: 'diff-names-changed-fields:'
+      fingerprint: 4102dc1dbf1e5463c98b6717906cf62d1f095843188350ac35a5a23ba1a3f220

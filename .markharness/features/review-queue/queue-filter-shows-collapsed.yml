@@ -11,3 +11,15 @@ results:
 - 絞り込んでいる間、その Scenario が Feature の見出しと一緒に見える
 - 絞り込みに当たらない要素は見えない
 - 絞り込みを消すと、Feature は畳んだ状態に戻る
+reviewed:
+  by: M.Yusuke
+  case_revision: 43a917b35a2cf96ccaf993765951e7fc7b5985fc0cada21fc749d252f44b2343
+  feature_uid: 01MAMNJW5ZFZCEB7WXEZR620D0
+  feature_description: 03a9533e73c2274acd1a6a251054212827f8a75943969c576f0b4615e0536c70
+  authored_by: ai
+  binding:
+    mode: automated
+    targets:
+    - path: e2e/review-queue.spec.mjs
+      keyword: 'queue-filter-shows-collapsed:'
+      fingerprint: 02a3b48512dd44c933513e4be49d57ca3cf2561500db28adc8f39e9c25c7b7a7

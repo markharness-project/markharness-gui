@@ -12,3 +12,15 @@ results:
 - 記録している間は「記録待ち 1 件」、終わると「直近 1 件を記録しました」と出る
 - 記録したあとも、選択とグラフのスクロールの位置は変わらず、「確認する」は消える
 - 確認待ちでない Scenario のパネルには、「確認する」が出ない
+reviewed:
+  by: M.Yusuke
+  case_revision: 188a292c75dfe778b5ef4d12ce1fa6d7fa4154be082aab142b413dcd1c0e157e
+  feature_uid: 01MAMNJW5ZBJJVAX5VQE3YA6P8
+  feature_description: c210348ee023c6d35167a25c1e063208f12b1dc2c14e29039239784204e4c204
+  authored_by: ai
+  binding:
+    mode: automated
+    targets:
+    - path: e2e/relation-graph.spec.mjs
+      keyword: 'graph-panel-records-one:'
+      fingerprint: c9a45cd6a7fbdd1e81f66aa3d8d87163d8c40546dded4dc98dbf0bf3c362f1c3

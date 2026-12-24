@@ -9,3 +9,15 @@ results:
 - Scenario の Feature、その Feature が満たす要求、Scenario の Binding が、つながる要素として示される
 - 同じ Feature のほかの Scenario は、つながらない要素として示される
 - 選んだ Scenario の詳細がパネルに出る
+reviewed:
+  by: M.Yusuke
+  case_revision: 6b472d75130bab921a9b0c349b94d5ad55989cead118f0fcb89b60e585c64002
+  feature_uid: 01MAMNJW5ZBJJVAX5VQE3YA6P8
+  feature_description: c210348ee023c6d35167a25c1e063208f12b1dc2c14e29039239784204e4c204
+  authored_by: ai
+  binding:
+    mode: automated
+    targets:
+    - path: e2e/relation-graph.spec.mjs
+      keyword: 'graph-highlights-lineage:'
+      fingerprint: c9a45cd6a7fbdd1e81f66aa3d8d87163d8c40546dded4dc98dbf0bf3c362f1c3

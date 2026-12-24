@@ -9,3 +9,15 @@ steps:
 results:
 - どちらの要素にも、Viewed の印を付ける欄が出ない
 - どちらの要素にも、記録できない理由が出る
+reviewed:
+  by: M.Yusuke
+  case_revision: 198d193b5e90095c6b6ad473df2cc45a3bb34a4e7e0a6281194aead465e2d920
+  feature_uid: 01MAMNJW5ZB3XGFGWCSBVRK2M6
+  feature_description: 5f1e496887d97d11c5d58e4529ad65651e14e99f75a23332b24df0a70a90f15c
+  authored_by: ai
+  binding:
+    mode: automated
+    targets:
+    - path: e2e/review-record.spec.mjs
+      keyword: 'unrecordable-has-no-viewed:'
+      fingerprint: dc9ce17a6623f7665e19f01b09336c44bc96c735d3ebb833f81b11d6c4dda32c

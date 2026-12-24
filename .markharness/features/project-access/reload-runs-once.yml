@@ -9,3 +9,15 @@ steps:
 results:
 - 再読み込みは1回だけ走る
 - 終わるまで「再読み込み」を押せず、終わると押せる
+reviewed:
+  by: M.Yusuke
+  case_revision: f5b1321a60bd9347255ec84d91f480dc07a86a19f422ae273a91a5d478819ccb
+  feature_uid: 01MAMNJW5ZV8T6JR0TKTN814TT
+  feature_description: 425f0ac45cfb40691a6cfb0224d7b1c5a5e78eca2ed6c1ae0902eeaff947d7cf
+  authored_by: ai
+  binding:
+    mode: automated
+    targets:
+    - path: e2e/project-access.spec.mjs
+      keyword: 'reload-runs-once:'
+      fingerprint: 7169d45f91e4661caed7cf241b6e9202248220bf6053c2db0ef833dd7ae1f8a3

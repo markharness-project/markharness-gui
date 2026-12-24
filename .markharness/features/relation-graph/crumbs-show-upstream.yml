@@ -11,3 +11,15 @@ results:
 - パンくずに、2件の要求、Feature、Scenario が上流から順に並ぶ
 - Feature のノードが見える位置まで、グラフがスクロールする
 - Scenario の選択は変わらない
+reviewed:
+  by: M.Yusuke
+  case_revision: 5f0d309900496446286447e48bee32bc5bd81f69b0e0e57bd491bcd49fa76381
+  feature_uid: 01MAMNJW5ZBJJVAX5VQE3YA6P8
+  feature_description: c210348ee023c6d35167a25c1e063208f12b1dc2c14e29039239784204e4c204
+  authored_by: ai
+  binding:
+    mode: automated
+    targets:
+    - path: e2e/relation-graph.spec.mjs
+      keyword: 'crumbs-show-upstream:'
+      fingerprint: c9a45cd6a7fbdd1e81f66aa3d8d87163d8c40546dded4dc98dbf0bf3c362f1c3

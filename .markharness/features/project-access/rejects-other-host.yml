@@ -7,3 +7,15 @@ steps:
 - '`Host` ヘッダーに別のホスト名を入れて、対象プロジェクトの内容を要求する'
 results:
 - HTTP の状態コード 403 が返り、対象プロジェクトの内容は返らない
+reviewed:
+  by: M.Yusuke
+  case_revision: d7e8e1b41d4a6d2c52f50c7fd3ae6834ded98ab08a5902f03ea8103674040d31
+  feature_uid: 01MAMNJW5ZV8T6JR0TKTN814TT
+  feature_description: 425f0ac45cfb40691a6cfb0224d7b1c5a5e78eca2ed6c1ae0902eeaff947d7cf
+  authored_by: ai
+  binding:
+    mode: automated
+    targets:
+    - path: test/project-access.test.mjs
+      keyword: 'rejects-other-host:'
+      fingerprint: d4f26b46b82c6625b360f8c146b9988357224cde5a6d9e1d1d87c955c4731d02

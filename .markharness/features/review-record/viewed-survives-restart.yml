@@ -9,3 +9,15 @@ steps:
 - ページを開き直す
 results:
 - 印を付けた要素だけに、印が残っている
+reviewed:
+  by: M.Yusuke
+  case_revision: 463b732b02bd4f969d40e73f79d3ca1edc905fa5ef83104d39b15995f50a06e7
+  feature_uid: 01MAMNJW5ZB3XGFGWCSBVRK2M6
+  feature_description: 5f1e496887d97d11c5d58e4529ad65651e14e99f75a23332b24df0a70a90f15c
+  authored_by: ai
+  binding:
+    mode: automated
+    targets:
+    - path: e2e/review-record.spec.mjs
+      keyword: 'viewed-survives-restart:'
+      fingerprint: dc9ce17a6623f7665e19f01b09336c44bc96c735d3ebb833f81b11d6c4dda32c

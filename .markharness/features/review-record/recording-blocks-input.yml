@@ -9,3 +9,18 @@ steps:
 results:
 - 別のページに「記録中です」と出て、印とボタンを操作できない
 - 記録が終わると、操作できるようになる
+reviewed:
+  by: M.Yusuke
+  case_revision: 471229e66f8b39cb81f537d86e58c7838e2f554f168a2d22bf9ddc224c45e898
+  feature_uid: 01MAMNJW5ZB3XGFGWCSBVRK2M6
+  feature_description: 5f1e496887d97d11c5d58e4529ad65651e14e99f75a23332b24df0a70a90f15c
+  authored_by: ai
+  binding:
+    mode: automated
+    targets:
+    - path: test/review-record.test.mjs
+      keyword: 'recording-blocks-input:'
+      fingerprint: face1235fbbeafeb47f56e0f3fc70e57519c2e8f24f5d97e2f1de6b6a37cb1f2
+    - path: e2e/review-record.spec.mjs
+      keyword: 'recording-blocks-input:'
+      fingerprint: dc9ce17a6623f7665e19f01b09336c44bc96c735d3ebb833f81b11d6c4dda32c

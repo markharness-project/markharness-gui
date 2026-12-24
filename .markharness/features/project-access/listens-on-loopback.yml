@@ -7,3 +7,15 @@ steps:
 - 待ち受けているアドレスを調べる
 results:
 - 待ち受けているアドレスは、`127.0.0.1` だけである
+reviewed:
+  by: M.Yusuke
+  case_revision: 11d46d1cbc73266f736c913c809efdc793ee8c89a72f1cd48d0e740ab6445177
+  feature_uid: 01MAMNJW5ZV8T6JR0TKTN814TT
+  feature_description: 425f0ac45cfb40691a6cfb0224d7b1c5a5e78eca2ed6c1ae0902eeaff947d7cf
+  authored_by: ai
+  binding:
+    mode: automated
+    targets:
+    - path: test/project-access.test.mjs
+      keyword: 'listens-on-loopback:'
+      fingerprint: d4f26b46b82c6625b360f8c146b9988357224cde5a6d9e1d1d87c955c4731d02

@@ -14,3 +14,15 @@ results:
 - 「戻る」で、前に選んだ要素の詳細に戻る
 - Esc で、パネルが閉じる
 - 近傍の表示と解除のあとも、選んだ要素は変わらない
+reviewed:
+  by: M.Yusuke
+  case_revision: 46e031546b275795551029cbbbe3ee38af5f1b41067a5dadecd7a5a4a4cc7974
+  feature_uid: 01MAMNJW5ZBJJVAX5VQE3YA6P8
+  feature_description: c210348ee023c6d35167a25c1e063208f12b1dc2c14e29039239784204e4c204
+  authored_by: ai
+  binding:
+    mode: automated
+    targets:
+    - path: e2e/relation-graph.spec.mjs
+      keyword: 'graph-reselect-keeps-scroll:'
+      fingerprint: c9a45cd6a7fbdd1e81f66aa3d8d87163d8c40546dded4dc98dbf0bf3c362f1c3

@@ -8,3 +8,15 @@ steps:
 results:
 - HTTP の状態コード 403 が返る
 - 確認は記録されない
+reviewed:
+  by: M.Yusuke
+  case_revision: 3b013ce837e05e53c291c1daab4c19e40933cad5c4ad8bec6ffb6ee208d42403
+  feature_uid: 01MAMNJW5ZV8T6JR0TKTN814TT
+  feature_description: 425f0ac45cfb40691a6cfb0224d7b1c5a5e78eca2ed6c1ae0902eeaff947d7cf
+  authored_by: ai
+  binding:
+    mode: automated
+    targets:
+    - path: test/project-access.test.mjs
+      keyword: 'rejects-post-without-header:'
+      fingerprint: d4f26b46b82c6625b360f8c146b9988357224cde5a6d9e1d1d87c955c4731d02

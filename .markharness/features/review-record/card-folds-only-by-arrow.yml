@@ -11,3 +11,15 @@ results:
 - 見出しを押しても、カードは開いたままである
 - 矢印を押すと、カードが畳まれる
 - 「Viewed」の文字を押すと、印が切り替わり、カードは畳まれたままである
+reviewed:
+  by: M.Yusuke
+  case_revision: 9256349b1e1f990886cb52e41d9765d3d120b970b624e499a7fa8565cf4f1185
+  feature_uid: 01MAMNJW5ZB3XGFGWCSBVRK2M6
+  feature_description: 5f1e496887d97d11c5d58e4529ad65651e14e99f75a23332b24df0a70a90f15c
+  authored_by: ai
+  binding:
+    mode: automated
+    targets:
+    - path: e2e/review-record.spec.mjs
+      keyword: 'card-folds-only-by-arrow:'
+      fingerprint: dc9ce17a6623f7665e19f01b09336c44bc96c735d3ebb833f81b11d6c4dda32c

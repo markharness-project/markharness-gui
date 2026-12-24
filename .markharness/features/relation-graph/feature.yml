@@ -16,3 +16,11 @@ procedures:
   open-queue:
   - 対象プロジェクトを指定して GUI を起動する
   - 確認待ちの画面を開く
+reviewed:
+  by: M.Yusuke
+  description: c210348ee023c6d35167a25c1e063208f12b1dc2c14e29039239784204e4c204
+  requirements:
+    01MAMNJW5Z9XF9Q36D8TEEGZ3C: 4321396f2215dca58c410d046f6f7b2133f72d183e2e116bda05bdae5a776c29
+    01MAMNJW5ZE3TGQ9ED5EYY551H: 3628381b036f30c02dbe3c2af33a06e2f730efa60365651b80a0b666f1f0cc6d
+    01MAMNJW5ZQDRTNQSBYHHPRNK8: e848035dac1cece4d45f6b029a583fd5226e94cbe917333c8f88c20071a380ce
+  authored_by: ai

@@ -10,3 +10,15 @@ steps:
 results:
 - 差分の変更前が、確認を記録したときの内容である
 - 1回目と2回目の変更が、どちらも差分に出る
+reviewed:
+  by: M.Yusuke
+  case_revision: 21141f8c8524de7f3c26b5a88f9f9963891e475695685582d5fe7e6b8f7b7c93
+  feature_uid: 01MAMNJW5Z243WQVEW83F8BAWK
+  feature_description: 066b506795cc8d4b043aaddab45d6d40ccb562aed4123c163971cf240d2ad894
+  authored_by: ai
+  binding:
+    mode: automated
+    targets:
+    - path: test/review-diff.test.mjs
+      keyword: 'diff-uses-reviewed-version:'
+      fingerprint: b58b4214a49091f9aa14dd82d7a504000ba7b0e03edd9573b65f34c955294910

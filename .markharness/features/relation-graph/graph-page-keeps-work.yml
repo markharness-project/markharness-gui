@@ -9,3 +9,15 @@ steps:
 - ブラウザの「戻る」を押す
 results:
 - 印、カードの開閉、一覧のスクロールの位置が、移る前と同じである
+reviewed:
+  by: M.Yusuke
+  case_revision: 1247bf1dd45e26afd4515727e18e623495ea4adf7b4642e11c4e73350ac2c0f0
+  feature_uid: 01MAMNJW5ZBJJVAX5VQE3YA6P8
+  feature_description: c210348ee023c6d35167a25c1e063208f12b1dc2c14e29039239784204e4c204
+  authored_by: ai
+  binding:
+    mode: automated
+    targets:
+    - path: e2e/relation-graph.spec.mjs
+      keyword: 'graph-page-keeps-work:'
+      fingerprint: c9a45cd6a7fbdd1e81f66aa3d8d87163d8c40546dded4dc98dbf0bf3c362f1c3

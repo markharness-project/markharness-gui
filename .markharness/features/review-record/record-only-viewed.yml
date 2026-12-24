@@ -10,3 +10,18 @@ results:
 - 印を付けた2件だけに、確認が記録される
 - 印を付けなかった要素は、確認待ちに残る
 - 記録した件数が出る
+reviewed:
+  by: M.Yusuke
+  case_revision: 7ef8e4d33b830606419febbd8c71c91d673ff8c8b9eee0190231b51047f5e449
+  feature_uid: 01MAMNJW5ZB3XGFGWCSBVRK2M6
+  feature_description: 5f1e496887d97d11c5d58e4529ad65651e14e99f75a23332b24df0a70a90f15c
+  authored_by: ai
+  binding:
+    mode: automated
+    targets:
+    - path: test/review-record.test.mjs
+      keyword: 'record-only-viewed:'
+      fingerprint: face1235fbbeafeb47f56e0f3fc70e57519c2e8f24f5d97e2f1de6b6a37cb1f2
+    - path: e2e/review-record.spec.mjs
+      keyword: 'record-only-viewed:'
+      fingerprint: dc9ce17a6623f7665e19f01b09336c44bc96c735d3ebb833f81b11d6c4dda32c

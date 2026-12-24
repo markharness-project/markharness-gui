@@ -11,3 +11,15 @@ results:
 - グラフは、その要素の近傍を描く
 - グラフの中には、確認を記録する操作が無い
 - 閉じると、一覧のスクロールの位置とカードの開閉が、開く前と同じである
+reviewed:
+  by: M.Yusuke
+  case_revision: 6211d06c494544d2a78174f52f63f2efd1a33d89f803462252fd4e21043ff26d
+  feature_uid: 01MAMNJW5ZBJJVAX5VQE3YA6P8
+  feature_description: c210348ee023c6d35167a25c1e063208f12b1dc2c14e29039239784204e4c204
+  authored_by: ai
+  binding:
+    mode: automated
+    targets:
+    - path: e2e/relation-graph.spec.mjs
+      keyword: 'graph-over-queue-keeps-work:'
+      fingerprint: c9a45cd6a7fbdd1e81f66aa3d8d87163d8c40546dded4dc98dbf0bf3c362f1c3
