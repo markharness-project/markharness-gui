@@ -1,0 +1,5 @@
+case_uid: 01MAMNJW604X0T8DQNX5HA2WBJ
+mode: automated
+targets:
+- path: e2e/review-record.spec.mjs
+  keyword: 'viewed-survives-restart:'

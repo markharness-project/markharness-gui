@@ -5,7 +5,7 @@ import { buildSnapshot } from '../src/server/snapshot.mjs';
 
 after(cleanup);
 
-test('完了条件4: GUI の unreviewed / suspect の UID 集合が、CLI の一括 review の対象と一致する', async () => {
+test('queue-matches-bulk-review: GUI の unreviewed / suspect の UID 集合が、CLI の一括 review の対象と一致する', async () => {
   const a = makeProject();
   const snap = await buildSnapshot({ project: a, bin: BIN });
   assert.ok(!snap.failure && !snap.errors.length, JSON.stringify(snap.failure ?? snap.errors));
@@ -28,7 +28,7 @@ function reviewAllThenEditOneOfEach(dir) {
   });
 }
 
-test('完了条件4: 確認と変更が混ざった状態でも、UID 集合が CLI の一括 review の対象と一致する', async () => {
+test('queue-matches-bulk-review: 確認と変更が混ざった状態でも、UID 集合が CLI の一括 review の対象と一致する', async () => {
   const a = makeProject(reviewAllThenEditOneOfEach);
   const snap = await buildSnapshot({ project: a, bin: BIN });
   assert.ok(!snap.failure && !snap.errors.length, JSON.stringify(snap.failure ?? snap.errors));

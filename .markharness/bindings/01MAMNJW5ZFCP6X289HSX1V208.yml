@@ -1,0 +1,7 @@
+case_uid: 01MAMNJW5ZFCP6X289HSX1V208
+mode: automated
+targets:
+- path: test/review-queue.test.mjs
+  keyword: 'queue-matches-bulk-review:'
+- path: e2e/review-queue.spec.mjs
+  keyword: 'queue-matches-bulk-review:'

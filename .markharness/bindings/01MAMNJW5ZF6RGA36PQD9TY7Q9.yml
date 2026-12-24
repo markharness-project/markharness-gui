@@ -1,0 +1,5 @@
+case_uid: 01MAMNJW5ZF6RGA36PQD9TY7Q9
+mode: automated
+targets:
+- path: e2e/review-queue.spec.mjs
+  keyword: 'queue-orders-by-cause:'

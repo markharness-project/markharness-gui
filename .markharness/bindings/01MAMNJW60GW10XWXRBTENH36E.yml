@@ -1,0 +1,5 @@
+case_uid: 01MAMNJW60GW10XWXRBTENH36E
+mode: automated
+targets:
+- path: e2e/review-record.spec.mjs
+  keyword: 'unrecordable-has-no-viewed:'

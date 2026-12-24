@@ -1,0 +1,5 @@
+case_uid: 01MAMSVC3EA0RYXKCS5WSHR0R9
+mode: automated
+targets:
+- path: e2e/relation-graph.spec.mjs
+  keyword: 'element-links-show-target:'

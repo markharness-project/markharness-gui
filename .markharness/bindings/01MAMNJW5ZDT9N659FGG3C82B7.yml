@@ -1,0 +1,7 @@
+case_uid: 01MAMNJW5ZDT9N659FGG3C82B7
+mode: automated
+targets:
+- path: test/review-record.test.mjs
+  keyword: 'failed-review-keeps-the-rest:'
+- path: e2e/review-record.spec.mjs
+  keyword: 'failed-review-keeps-the-rest:'

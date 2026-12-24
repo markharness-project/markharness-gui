@@ -1,0 +1,5 @@
+case_uid: 01MAMSVC3E5Y2JCD4RCX37GHH2
+mode: automated
+targets:
+- path: e2e/relation-graph.spec.mjs
+  keyword: 'graph-reselect-keeps-scroll:'

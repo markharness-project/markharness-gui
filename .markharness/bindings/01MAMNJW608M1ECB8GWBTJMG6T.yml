@@ -1,0 +1,7 @@
+case_uid: 01MAMNJW608M1ECB8GWBTJMG6T
+mode: automated
+targets:
+- path: test/review-record.test.mjs
+  keyword: 'recording-blocks-input:'
+- path: e2e/review-record.spec.mjs
+  keyword: 'recording-blocks-input:'

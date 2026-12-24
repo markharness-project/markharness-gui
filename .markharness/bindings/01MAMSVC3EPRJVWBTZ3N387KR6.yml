@@ -1,0 +1,5 @@
+case_uid: 01MAMSVC3EPRJVWBTZ3N387KR6
+mode: automated
+targets:
+- path: e2e/project-access.spec.mjs
+  keyword: 'reload-runs-once:'

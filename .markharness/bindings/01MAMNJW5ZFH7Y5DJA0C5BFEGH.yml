@@ -1,0 +1,5 @@
+case_uid: 01MAMNJW5ZFH7Y5DJA0C5BFEGH
+mode: automated
+targets:
+- path: test/review-diff.test.mjs
+  keyword: 'diff-uses-reviewed-version:'

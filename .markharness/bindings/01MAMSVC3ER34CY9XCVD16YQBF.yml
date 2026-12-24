@@ -1,0 +1,5 @@
+case_uid: 01MAMSVC3ER34CY9XCVD16YQBF
+mode: automated
+targets:
+- path: e2e/review-record.spec.mjs
+  keyword: 'viewed-cleared-on-change:'

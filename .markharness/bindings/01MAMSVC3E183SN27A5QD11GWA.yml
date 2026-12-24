@@ -1,0 +1,5 @@
+case_uid: 01MAMSVC3E183SN27A5QD11GWA
+mode: automated
+targets:
+- path: e2e/review-record.spec.mjs
+  keyword: 'viewed-does-not-record:'

@@ -1,0 +1,5 @@
+case_uid: 01MAMSVC3E2H6F8Y38HWQM6DEB
+mode: automated
+targets:
+- path: e2e/review-diff.spec.mjs
+  keyword: 'diff-statement-only:'

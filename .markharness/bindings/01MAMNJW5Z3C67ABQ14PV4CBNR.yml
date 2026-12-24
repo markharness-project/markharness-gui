@@ -1,0 +1,7 @@
+case_uid: 01MAMNJW5Z3C67ABQ14PV4CBNR
+mode: automated
+targets:
+- path: test/review-record.test.mjs
+  keyword: 'changed-after-viewed-is-not-recorded:'
+- path: e2e/review-record.spec.mjs
+  keyword: 'changed-after-viewed-is-not-recorded:'

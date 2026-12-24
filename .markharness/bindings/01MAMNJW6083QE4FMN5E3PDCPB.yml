@@ -1,0 +1,5 @@
+case_uid: 01MAMNJW6083QE4FMN5E3PDCPB
+mode: automated
+targets:
+- path: e2e/relation-graph.spec.mjs
+  keyword: 'crumbs-show-upstream:'

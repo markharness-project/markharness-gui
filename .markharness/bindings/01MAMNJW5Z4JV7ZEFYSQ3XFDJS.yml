@@ -1,0 +1,7 @@
+case_uid: 01MAMNJW5Z4JV7ZEFYSQ3XFDJS
+mode: automated
+targets:
+- path: test/review-record.test.mjs
+  keyword: 'record-only-viewed:'
+- path: e2e/review-record.spec.mjs
+  keyword: 'record-only-viewed:'

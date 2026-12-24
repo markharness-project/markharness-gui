@@ -1,0 +1,5 @@
+case_uid: 01MAMSVC3E7RE8JF28H53ZTBQJ
+mode: automated
+targets:
+- path: e2e/relation-graph.spec.mjs
+  keyword: 'graph-over-queue-keeps-work:'

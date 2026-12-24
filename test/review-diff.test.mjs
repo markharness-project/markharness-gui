@@ -31,9 +31,10 @@ const statusAt = (dir, rev) => {
 const reviewedCommit = (dir) => full(dir, 'HEAD~1');
 
 test('要求の本文が変わった機能は、確認を記録したコミットの本文と今の本文の差分を出す', async () => {
-  const dir = makeProject();
+  const dir = makeProject((d) => apply(d, { requirements: [{ uid: uidOf(d, 'req-login'), unknowns: ['本文ではない変更'] }] }));
   const { login } = await diffsOf(dir, ['login']);
   assert.equal(login.diff.base, 'found');
+  assert.equal(login.diff.fields.length, 1);
   const [f] = login.diff.fields;
   assert.equal(f.key, `statement:${uidOf(dir, 'req-login')}`);
   assert.equal(f.at, reviewedCommit(dir).slice(0, 7));
@@ -42,7 +43,7 @@ test('要求の本文が変わった機能は、確認を記録したコミッ�
   assert.equal(then.current.requirements[uidOf(dir, 'req-login')], login.el.reviewed.requirements[uidOf(dir, 'req-login')]);
 });
 
-test('確認したことがない Scenario は、手順と期待結果の全体を追加として出す', async () => {
+test('diff-new-element-is-all-added: 確認したことがない Scenario は、手順と期待結果の全体を追加として出す', async () => {
   const dir = makeProject();
   const { 'report-21': r } = await diffsOf(dir, ['report-21']);
   assert.equal(r.diff.base, 'new');
@@ -51,7 +52,7 @@ test('確認したことがない Scenario は、手順と期待結果の全体�
   assert.deepEqual(changed(r.diff.fields[1].hunks), r.el.results.map((x) => `+${x}`));
 });
 
-test('復元した版の fingerprint は reviewed と同じで、検証先の hunk は同じ2つの版の git diff と同じ', async () => {
+test('diff-uses-reviewed-version: 復元した版の fingerprint は reviewed と同じで、検証先の hunk は同じ2つの版の git diff と同じ', async () => {
   const dir = makeProject((d) => {
     // 確認のあとで検証先を変えてコミットし、さらに作業ツリーでも変える。基準は確認を記録したコミットのまま。
     const p = join(d, 'tests', 'report.test.js');
@@ -84,7 +85,7 @@ test('確認の記録がコミットされないまま内容が変わったら�
   assert.match(r.diff.fields.find((f) => f.key === 'results').text, /確認のあとで変えた期待結果/);
 });
 
-test('確認したときの内容がどのコミットにも無ければ、履歴に見つからないと示す', async () => {
+test('diff-base-not-in-history: 確認したときの内容がどのコミットにも無ければ、履歴に見つからないと示す', async () => {
   const dir = makeProject((d) => {
     // review のあと、コミットの前に内容を変え、記録と変更を1つのコミットに入れる。
     cli(d, 'review', uidOf(d, 'report-22'));

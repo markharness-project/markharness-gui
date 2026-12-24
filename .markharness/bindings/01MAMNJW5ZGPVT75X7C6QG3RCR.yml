@@ -1,0 +1,5 @@
+case_uid: 01MAMNJW5ZGPVT75X7C6QG3RCR
+mode: automated
+targets:
+- path: e2e/review-record.spec.mjs
+  keyword: 'viewed-cleared-when-not-waiting:'

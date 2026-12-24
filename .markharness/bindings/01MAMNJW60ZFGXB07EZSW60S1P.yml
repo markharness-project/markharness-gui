@@ -1,0 +1,5 @@
+case_uid: 01MAMNJW60ZFGXB07EZSW60S1P
+mode: automated
+targets:
+- path: e2e/relation-graph.spec.mjs
+  keyword: 'graph-focus-draws-neighborhood:'
