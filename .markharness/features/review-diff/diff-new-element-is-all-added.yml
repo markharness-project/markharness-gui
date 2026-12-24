@@ -1,0 +1,9 @@
+uid: 01MAMNJW5ZH9144K6BWAZHEH4X
+id: diff-new-element-is-all-added
+title: 確認したことがない要素は全体を追加として出す
+authored_by: ai
+steps:
+- 確認したことがない Scenario を用意する
+- use: open-queue
+results:
+- 手順と期待結果のすべての行が、追加として出る

@@ -1,0 +1,13 @@
+uid: 01MAMNJW5Z1MMCTDSR7S93QZ8N
+id: queue-filter-shows-collapsed
+title: 絞り込みに当たった要素は畳んだ Feature の中でも見える
+authored_by: ai
+steps:
+- use: open-queue
+- 確認待ちの Scenario を持つ Feature を畳む
+- その Scenario の表示 ID で絞り込む
+- 絞り込みを消す
+results:
+- 絞り込んでいる間、その Scenario が Feature の見出しと一緒に見える
+- 絞り込みに当たらない要素は見えない
+- 絞り込みを消すと、Feature は畳んだ状態に戻る

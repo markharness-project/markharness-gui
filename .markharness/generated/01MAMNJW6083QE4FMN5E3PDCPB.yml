@@ -1,0 +1,15 @@
+case_uid: 01MAMNJW6083QE4FMN5E3PDCPB
+case_revision: 5f0d309900496446286447e48bee32bc5bd81f69b0e0e57bd491bcd49fa76381
+feature_uid: 01MAMNJW5ZBJJVAX5VQE3YA6P8
+id: crumbs-show-upstream
+title: パンくずに上流が並び、押すとそのノードを示す
+steps:
+- 要求を2件満たす Feature の Scenario を用意する
+- 対象プロジェクトを指定して GUI を起動する
+- 関係グラフの画面を開く
+- その Scenario を選ぶ
+- パンくずの Feature を押す
+results:
+- パンくずに、2件の要求、Feature、Scenario が上流から順に並ぶ
+- Feature のノードが見える位置まで、グラフがスクロールする
+- Scenario の選択は変わらない

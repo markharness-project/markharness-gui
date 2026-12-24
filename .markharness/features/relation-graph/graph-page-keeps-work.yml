@@ -1,0 +1,11 @@
+uid: 01MAMNJW60A1MKYQRXJZ1NC04B
+id: graph-page-keeps-work
+title: 関係グラフの画面から戻っても作業の状態が残る
+authored_by: ai
+steps:
+- use: open-queue
+- 要素に Viewed の印を付け、別のカードを畳み、一覧をスクロールする
+- カードから関係グラフの画面へ移る
+- ブラウザの「戻る」を押す
+results:
+- 印、カードの開閉、一覧のスクロールの位置が、移る前と同じである

@@ -1,0 +1,14 @@
+uid: 01MAMR2XN0VXCKK68JQ1ERM347
+id: graph-panel-records-one
+title: 関係グラフのパネルから1件を記録する
+authored_by: ai
+steps:
+- use: open-graph
+- 確認待ちの Scenario を選ぶ
+- パネルの「確認する」を押す
+- 確認待ちでない Scenario を選ぶ
+results:
+- 選んだ Scenario だけに、確認が記録される
+- 記録している間は「記録待ち 1 件」、終わると「直近 1 件を記録しました」と出る
+- 記録したあとも、選択とグラフのスクロールの位置は変わらず、「確認する」は消える
+- 確認待ちでない Scenario のパネルには、「確認する」が出ない

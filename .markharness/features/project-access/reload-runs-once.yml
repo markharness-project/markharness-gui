@@ -1,0 +1,11 @@
+uid: 01MAMSVC3EPRJVWBTZ3N387KR6
+id: reload-runs-once
+title: 再読み込みは一度に1回だけ走る
+authored_by: ai
+steps:
+- use: start-server
+- 画面を開く
+- 「再読み込み」を、終わる前に続けて押す
+results:
+- 再読み込みは1回だけ走る
+- 終わるまで「再読み込み」を押せず、終わると押せる

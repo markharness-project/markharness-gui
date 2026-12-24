@@ -1,0 +1,11 @@
+uid: 01MAMNJW608M1ECB8GWBTJMG6T
+id: recording-blocks-input
+title: 記録中は印もボタンも操作できない
+authored_by: ai
+steps:
+- use: open-queue
+- 要素に Viewed の印を付けて、確認の記録を始める
+- 記録が終わる前に、別のページで確認待ちを開く
+results:
+- 別のページに「記録中です」と出て、印とボタンを操作できない
+- 記録が終わると、操作できるようになる

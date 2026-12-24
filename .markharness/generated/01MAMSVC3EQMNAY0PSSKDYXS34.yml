@@ -1,0 +1,15 @@
+case_uid: 01MAMSVC3EQMNAY0PSSKDYXS34
+case_revision: 9256349b1e1f990886cb52e41d9765d3d120b970b624e499a7fa8565cf4f1185
+feature_uid: 01MAMNJW5ZB3XGFGWCSBVRK2M6
+id: card-folds-only-by-arrow
+title: カードは矢印だけで開閉する
+steps:
+- 対象プロジェクトを指定して GUI を起動する
+- 確認待ちの画面を開く
+- カードの見出しの、矢印とほかの部品を除く場所を押す
+- 矢印を押す
+- 「Viewed」の文字を押す
+results:
+- 見出しを押しても、カードは開いたままである
+- 矢印を押すと、カードが畳まれる
+- 「Viewed」の文字を押すと、印が切り替わり、カードは畳まれたままである

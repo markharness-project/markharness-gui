@@ -1,0 +1,10 @@
+uid: 01MAMNJW60EAMQTWMGYFA2XJVR
+id: shows-status-failure
+title: status の失敗とその理由を出す
+authored_by: ai
+steps:
+- 対象プロジェクトから、必要なディレクトリを無くす
+- use: start-server
+- 画面を開く
+results:
+- '`markharness status --json` が失敗したことと、終了コードと、markharness が出した理由が出る'

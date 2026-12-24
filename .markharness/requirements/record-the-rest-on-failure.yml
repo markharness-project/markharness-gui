@@ -1,0 +1,6 @@
+uid: 01MAMNJW5Z6BRMFNNEVFCVHJFP
+id: record-the-rest-on-failure
+status: accepted
+origin: 利用者との会話(2026-12-25)
+statement: |
+  一部の要素を記録できないときも、残りの要素を記録し、記録できなかった要素を示すこと。

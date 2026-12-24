@@ -1,0 +1,10 @@
+uid: 01MAMSVC3E2H6F8Y38HWQM6DEB
+id: diff-statement-only
+title: 要求の変更は本文だけを比べる
+authored_by: ai
+steps:
+- Feature を確認したあとで、その要求の本文を変えてコミットする
+- use: open-queue
+results:
+- Feature の差分に、要求の本文の変更前と変更後が出る
+- 本文のほかの項目は、差分に出ない

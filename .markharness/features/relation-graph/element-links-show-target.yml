@@ -1,0 +1,12 @@
+uid: 01MAMSVC3EA0RYXKCS5WSHR0R9
+id: element-links-show-target
+title: 要素の ID とリンクが、その要素を示す
+authored_by: ai
+steps:
+- use: open-queue
+- カードの一覧を、カードの途中までスクロールする
+- そのカードの ID を押す
+- その要素へのリンクの URL を開く
+results:
+- ID を押すと、カードの先頭が一覧の一番上に来る
+- リンクの URL を開くと、関係グラフの画面で、その要素の詳細がパネルに出る

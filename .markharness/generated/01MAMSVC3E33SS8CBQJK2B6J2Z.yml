@@ -1,0 +1,14 @@
+case_uid: 01MAMSVC3E33SS8CBQJK2B6J2Z
+case_revision: 43840eedb47cdc5aefe801ed173cceb10dee3e0714c9f2a81f93d05acdc22fb6
+feature_uid: 01MAMNJW5Z243WQVEW83F8BAWK
+id: diff-base-uncommitted
+title: 確認の記録が未コミットなら理由と今の内容を出す
+steps:
+- 確認を記録し、コミットせずに期待結果を変える
+- 対象プロジェクトを指定して GUI を起動する
+- 確認待ちの画面を開く
+results:
+- 確認の記録がコミットされていないという理由が出る
+- 比べずに記録することになる旨が出る
+- 今の内容が全文で出る
+- Viewed の印を付けられる

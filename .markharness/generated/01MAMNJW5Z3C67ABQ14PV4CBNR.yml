@@ -1,0 +1,16 @@
+case_uid: 01MAMNJW5Z3C67ABQ14PV4CBNR
+case_revision: 844fe53180e5a11b02a13daae57ea3949fce8602d98ac3b6fd877f2b8b2bf6eb
+feature_uid: 01MAMNJW5ZB3XGFGWCSBVRK2M6
+id: changed-after-viewed-is-not-recorded
+title: 記録の直前に変わっていた要素だけを記録しない
+steps:
+- 対象プロジェクトを指定して GUI を起動する
+- 確認待ちの画面を開く
+- 2件に Viewed の印を付ける
+- 再読み込みをせずに、1件の期待結果を変える
+- 無関係なファイルを足す
+- 印を付けた要素の確認を記録する
+results:
+- 内容が変わった要素には、確認が記録されない
+- もう1件には、確認が記録される
+- 記録しなかった件数と、その理由が出る

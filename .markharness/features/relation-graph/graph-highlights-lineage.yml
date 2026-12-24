@@ -1,0 +1,11 @@
+uid: 01MAMNJW6071D7GGH93GNPK0F4
+id: graph-highlights-lineage
+title: 選んだ要素につながる上流と下流を区別して示す
+authored_by: ai
+steps:
+- use: open-graph
+- Scenario を選ぶ
+results:
+- Scenario の Feature、その Feature が満たす要求、Scenario の Binding が、つながる要素として示される
+- 同じ Feature のほかの Scenario は、つながらない要素として示される
+- 選んだ Scenario の詳細がパネルに出る

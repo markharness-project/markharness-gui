@@ -1,0 +1,14 @@
+uid: 01MAMNJW5Z243WQVEW83F8BAWK
+id: review-diff
+title: 確認したときとの差分
+authored_by: ai
+description: |
+  利用者は、確認待ちの要素ごとに、最後に確認したときの内容と今の内容の差分を見る。
+  確認したときの内容が分からない要素では、その理由と今の内容を見る。
+satisfies:
+- 01MAMNJW5ZSTN196YTZQEB4KWX
+- 01MAMNJW5Z611CFNJHQQF8VRHR
+procedures:
+  open-queue:
+  - 対象プロジェクトを指定して GUI を起動する
+  - 確認待ちの画面を開く

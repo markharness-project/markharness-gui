@@ -1,0 +1,11 @@
+uid: 01MAMNJW60GW10XWXRBTENH36E
+id: unrecordable-has-no-viewed
+title: 必ず失敗する要素には印の代わりに理由を出す
+authored_by: ai
+steps:
+- 検証先のキーワードが見つからない確認待ちの Scenario を用意する
+- 存在しない要求を満たす確認待ちの Feature を用意する
+- use: open-queue
+results:
+- どちらの要素にも、Viewed の印を付ける欄が出ない
+- どちらの要素にも、記録できない理由が出る

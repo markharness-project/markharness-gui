@@ -1,0 +1,14 @@
+case_uid: 01MAMNJW5ZS2PB92SMKC4EY7TN
+case_revision: 8b8af040aba28833c29c2d2ae2ee58f803999fe09bb471fdd46fea5701e93362
+feature_uid: 01MAMNJW5Z243WQVEW83F8BAWK
+id: diff-base-not-in-history
+title: 確認したときの内容が履歴に無ければ理由と今の内容を出す
+steps:
+- 確認を記録したあとで期待結果を変え、記録と変更を1つのコミットに入れる
+- 対象プロジェクトを指定して GUI を起動する
+- 確認待ちの画面を開く
+results:
+- 履歴のどの版にも見つからないという理由が出る
+- 比べずに記録することになる旨が出る
+- 今の内容が全文で出る
+- Viewed の印を付けられる

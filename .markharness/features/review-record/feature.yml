@@ -1,0 +1,16 @@
+uid: 01MAMNJW5ZB3XGFGWCSBVRK2M6
+id: review-record
+title: Viewed の印と記録
+authored_by: ai
+description: |
+  利用者は、差分を見た要素に Viewed の印を付け、印を付けた要素だけを、まとめて確認として記録する。
+  印は、付けたときの内容に結び付き、内容が変わると無効になる。
+satisfies:
+- 01MAMNJW5ZE3TGQ9ED5EYY551H
+- 01MAMNJW5Z8QM9AZY8X5P6WZVZ
+- 01MAMNJW5Z6BRMFNNEVFCVHJFP
+- 01MAMNJW5ZR3XJ57HSCZ0FK63N
+procedures:
+  open-queue:
+  - 対象プロジェクトを指定して GUI を起動する
+  - 確認待ちの画面を開く

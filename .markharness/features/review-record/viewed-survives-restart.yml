@@ -1,0 +1,11 @@
+uid: 01MAMNJW604X0T8DQNX5HA2WBJ
+id: viewed-survives-restart
+title: ページとサーバーを開き直しても印が残る
+authored_by: ai
+steps:
+- use: open-queue
+- 要素に Viewed の印を付ける
+- サーバーを止め、同じアドレスで起動し直す
+- ページを開き直す
+results:
+- 印を付けた要素だけに、印が残っている

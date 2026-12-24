@@ -1,0 +1,11 @@
+uid: 01MAMNJW5ZF6RGA36PQD9TY7Q9
+id: queue-orders-by-cause
+title: 確認待ちを原因の種類の順に並べる
+authored_by: ai
+steps:
+- 要求の本文が変わった Feature と、新規の Scenario だけを持つ Feature を用意する
+- 1つの Feature に、期待結果が変わった Scenario と、新規の Scenario を用意する
+- use: open-queue
+results:
+- 要求の本文が変わった Feature が、新規の Scenario だけを持つ Feature より前に並ぶ
+- 期待結果が変わった Scenario が、同じ Feature の新規の Scenario より前に並ぶ

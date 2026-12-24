@@ -1,0 +1,13 @@
+uid: 01MAMSVC3ER34CY9XCVD16YQBF
+id: viewed-cleared-on-change
+title: 内容が変わると再読み込みで印が外れる
+authored_by: ai
+steps:
+- use: open-queue
+- 要素に Viewed の印を付ける
+- その要素の期待結果を変える
+- 「再読み込み」を押す
+results:
+- 印が外れる
+- 「見たあとで変わった」と出る
+- もう一度印を付けると、「見たあとで変わった」が消える

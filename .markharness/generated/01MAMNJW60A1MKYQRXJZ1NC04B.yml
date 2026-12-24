@@ -1,0 +1,13 @@
+case_uid: 01MAMNJW60A1MKYQRXJZ1NC04B
+case_revision: 1247bf1dd45e26afd4515727e18e623495ea4adf7b4642e11c4e73350ac2c0f0
+feature_uid: 01MAMNJW5ZBJJVAX5VQE3YA6P8
+id: graph-page-keeps-work
+title: 関係グラフの画面から戻っても作業の状態が残る
+steps:
+- 対象プロジェクトを指定して GUI を起動する
+- 確認待ちの画面を開く
+- 要素に Viewed の印を付け、別のカードを畳み、一覧をスクロールする
+- カードから関係グラフの画面へ移る
+- ブラウザの「戻る」を押す
+results:
+- 印、カードの開閉、一覧のスクロールの位置が、移る前と同じである

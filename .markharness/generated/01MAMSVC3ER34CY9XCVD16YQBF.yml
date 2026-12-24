@@ -1,0 +1,15 @@
+case_uid: 01MAMSVC3ER34CY9XCVD16YQBF
+case_revision: 6cf60f43300dce59fadf1218b3cd0bb32e4f2ca6b0147e0114a7b146855e95d8
+feature_uid: 01MAMNJW5ZB3XGFGWCSBVRK2M6
+id: viewed-cleared-on-change
+title: 内容が変わると再読み込みで印が外れる
+steps:
+- 対象プロジェクトを指定して GUI を起動する
+- 確認待ちの画面を開く
+- 要素に Viewed の印を付ける
+- その要素の期待結果を変える
+- 「再読み込み」を押す
+results:
+- 印が外れる
+- 「見たあとで変わった」と出る
+- もう一度印を付けると、「見たあとで変わった」が消える

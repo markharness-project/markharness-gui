@@ -1,0 +1,13 @@
+uid: 01MAMSVC3EQMNAY0PSSKDYXS34
+id: card-folds-only-by-arrow
+title: カードは矢印だけで開閉する
+authored_by: ai
+steps:
+- use: open-queue
+- カードの見出しの、矢印とほかの部品を除く場所を押す
+- 矢印を押す
+- 「Viewed」の文字を押す
+results:
+- 見出しを押しても、カードは開いたままである
+- 矢印を押すと、カードが畳まれる
+- 「Viewed」の文字を押すと、印が切り替わり、カードは畳まれたままである

@@ -1,0 +1,13 @@
+case_uid: 01MAMNJW5ZF6RGA36PQD9TY7Q9
+case_revision: e98bdc38f97f221592e03d9fc6e36ce152e7b6c0048998bc50fb3d5d3f61a04b
+feature_uid: 01MAMNJW5ZFZCEB7WXEZR620D0
+id: queue-orders-by-cause
+title: 確認待ちを原因の種類の順に並べる
+steps:
+- 要求の本文が変わった Feature と、新規の Scenario だけを持つ Feature を用意する
+- 1つの Feature に、期待結果が変わった Scenario と、新規の Scenario を用意する
+- 対象プロジェクトを指定して GUI を起動する
+- 確認待ちの画面を開く
+results:
+- 要求の本文が変わった Feature が、新規の Scenario だけを持つ Feature より前に並ぶ
+- 期待結果が変わった Scenario が、同じ Feature の新規の Scenario より前に並ぶ

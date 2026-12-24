@@ -1,0 +1,11 @@
+case_uid: 01MAMNJW6077V3R3NE8Z4KDDKQ
+case_revision: 3b013ce837e05e53c291c1daab4c19e40933cad5c4ad8bec6ffb6ee208d42403
+feature_uid: 01MAMNJW5ZV8T6JR0TKTN814TT
+id: rejects-post-without-header
+title: 独自ヘッダーの無い POST を拒否する
+steps:
+- 対象プロジェクトを指定して GUI を起動する
+- 確認待ちの要素の確認を記録する POST を、`X-Markharness-Gui` ヘッダーを付けずに送る
+results:
+- HTTP の状態コード 403 が返る
+- 確認は記録されない

@@ -1,0 +1,13 @@
+case_uid: 01MAMNJW5ZTHYBX10PQ95T9NQ5
+case_revision: 3eafc7239fafe60f4c7e72471b03fd250d6ae4c8dbd58ef52f3ca97320075c3c
+feature_uid: 01MAMNJW5ZFZCEB7WXEZR620D0
+id: queue-groups-by-feature
+title: 確認待ちを Feature ごとにまとめる
+steps:
+- 確認待ちの Feature と、確認待ちではないが確認待ちの Scenario を持つ Feature を用意する
+- 対象プロジェクトを指定して GUI を起動する
+- 確認待ちの画面を開く
+results:
+- 確認待ちの Scenario が、所属する Feature の下に並ぶ
+- 確認待ちでない Feature は、押せない見出しとして出る
+- Feature ごとに、印を付けた件数と、印を付けられる件数が出る

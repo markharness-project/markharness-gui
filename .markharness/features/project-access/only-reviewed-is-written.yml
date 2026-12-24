@@ -1,0 +1,12 @@
+uid: 01MAMNJW60PCJ2A2KJ0JRHWK4V
+id: only-reviewed-is-written
+title: 対象プロジェクトで変わるのは記録した要素の reviewed だけである
+authored_by: ai
+steps:
+- use: start-server
+- 確認したときの版を取り出す差分を表示する
+- その要素の確認を記録する
+results:
+- 対象プロジェクトで変わったファイルは、記録した要素のファイルだけである
+- そのファイルで変わった項目は、`reviewed` だけである
+- 対象プロジェクトのブランチと worktree は変わらない

@@ -1,0 +1,12 @@
+uid: 01MAMNJW5ZFH7Y5DJA0C5BFEGH
+id: diff-uses-reviewed-version
+title: 確認のあとで2回以上変わっても確認したときの内容と比べる
+authored_by: ai
+steps:
+- 確認を記録してコミットする
+- 検証先を変えてコミットする
+- 検証先をもう一度変える
+- use: open-queue
+results:
+- 差分の変更前が、確認を記録したときの内容である
+- 1回目と2回目の変更が、どちらも差分に出る

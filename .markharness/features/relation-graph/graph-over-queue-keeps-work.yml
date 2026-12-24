@@ -1,0 +1,13 @@
+uid: 01MAMSVC3E7RE8JF28H53ZTBQJ
+id: graph-over-queue-keeps-work
+title: 確認待ちに重ねて開いたグラフを閉じると元の状態に戻る
+authored_by: ai
+steps:
+- use: open-queue
+- カードの一覧をスクロールする
+- カードの「関係グラフ」を押す
+- 重ねて開いたグラフを閉じる
+results:
+- グラフは、その要素の近傍を描く
+- グラフの中には、確認を記録する操作が無い
+- 閉じると、一覧のスクロールの位置とカードの開閉が、開く前と同じである

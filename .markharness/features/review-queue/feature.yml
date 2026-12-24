@@ -1,0 +1,13 @@
+uid: 01MAMNJW5ZFZCEB7WXEZR620D0
+id: review-queue
+title: 確認待ちの一覧
+authored_by: ai
+description: |
+  利用者は、確認待ちの要素を、Feature と Scenario のまとまりで一覧する。
+  一覧は原因の種類の順に並び、表示 ID とファイルで絞り込める。
+satisfies:
+- 01MAMNJW5ZHGDWHWNEE99PC2B2
+procedures:
+  open-queue:
+  - 対象プロジェクトを指定して GUI を起動する
+  - 確認待ちの画面を開く

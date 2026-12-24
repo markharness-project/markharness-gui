@@ -1,0 +1,9 @@
+uid: 01MAMNJW60KGNW96TQ834GJSEX
+id: rejects-other-host
+title: 違う Host の要求を拒否する
+authored_by: ai
+steps:
+- use: start-server
+- '`Host` ヘッダーに別のホスト名を入れて、対象プロジェクトの内容を要求する'
+results:
+- HTTP の状態コード 403 が返り、対象プロジェクトの内容は返らない

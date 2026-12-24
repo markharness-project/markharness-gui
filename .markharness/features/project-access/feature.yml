@@ -1,0 +1,14 @@
+uid: 01MAMNJW5ZV8T6JR0TKTN814TT
+id: project-access
+title: 対象プロジェクトの読み込みと保護
+authored_by: ai
+description: |
+  GUI は、対象プロジェクトを markharness を通して読み、`markharness review` を通してだけ変える。
+  ほかの機械と、ほかの Web ページからの操作は受け付けない。
+satisfies:
+- 01MAMNJW5ZN93HGD8KT216C202
+- 01MAMNJW5ZQTB5Y5F2S836ED69
+- 01MAMNJW5ZS45BNZK9X9VMP1X3
+procedures:
+  start-server:
+  - 対象プロジェクトを指定して GUI を起動する

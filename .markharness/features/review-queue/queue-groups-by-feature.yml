@@ -1,0 +1,11 @@
+uid: 01MAMNJW5ZTHYBX10PQ95T9NQ5
+id: queue-groups-by-feature
+title: 確認待ちを Feature ごとにまとめる
+authored_by: ai
+steps:
+- 確認待ちの Feature と、確認待ちではないが確認待ちの Scenario を持つ Feature を用意する
+- use: open-queue
+results:
+- 確認待ちの Scenario が、所属する Feature の下に並ぶ
+- 確認待ちでない Feature は、押せない見出しとして出る
+- Feature ごとに、印を付けた件数と、印を付けられる件数が出る

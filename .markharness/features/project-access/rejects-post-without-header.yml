@@ -1,0 +1,10 @@
+uid: 01MAMNJW6077V3R3NE8Z4KDDKQ
+id: rejects-post-without-header
+title: 独自ヘッダーの無い POST を拒否する
+authored_by: ai
+steps:
+- use: start-server
+- 確認待ちの要素の確認を記録する POST を、`X-Markharness-Gui` ヘッダーを付けずに送る
+results:
+- HTTP の状態コード 403 が返る
+- 確認は記録されない

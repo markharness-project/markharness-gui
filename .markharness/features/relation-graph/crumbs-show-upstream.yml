@@ -1,0 +1,13 @@
+uid: 01MAMNJW6083QE4FMN5E3PDCPB
+id: crumbs-show-upstream
+title: パンくずに上流が並び、押すとそのノードを示す
+authored_by: ai
+steps:
+- 要求を2件満たす Feature の Scenario を用意する
+- use: open-graph
+- その Scenario を選ぶ
+- パンくずの Feature を押す
+results:
+- パンくずに、2件の要求、Feature、Scenario が上流から順に並ぶ
+- Feature のノードが見える位置まで、グラフがスクロールする
+- Scenario の選択は変わらない

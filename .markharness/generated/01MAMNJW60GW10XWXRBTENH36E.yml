@@ -1,0 +1,13 @@
+case_uid: 01MAMNJW60GW10XWXRBTENH36E
+case_revision: 198d193b5e90095c6b6ad473df2cc45a3bb34a4e7e0a6281194aead465e2d920
+feature_uid: 01MAMNJW5ZB3XGFGWCSBVRK2M6
+id: unrecordable-has-no-viewed
+title: 必ず失敗する要素には印の代わりに理由を出す
+steps:
+- 検証先のキーワードが見つからない確認待ちの Scenario を用意する
+- 存在しない要求を満たす確認待ちの Feature を用意する
+- 対象プロジェクトを指定して GUI を起動する
+- 確認待ちの画面を開く
+results:
+- どちらの要素にも、Viewed の印を付ける欄が出ない
+- どちらの要素にも、記録できない理由が出る

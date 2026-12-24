@@ -1,0 +1,9 @@
+uid: 01MAMNJW60VKZTB3MGG0KKWSKP
+id: listens-on-loopback
+title: 127.0.0.1 だけで待ち受ける
+authored_by: ai
+steps:
+- use: start-server
+- 待ち受けているアドレスを調べる
+results:
+- 待ち受けているアドレスは、`127.0.0.1` だけである

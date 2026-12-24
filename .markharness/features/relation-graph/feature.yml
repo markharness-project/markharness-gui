@@ -1,0 +1,18 @@
+uid: 01MAMNJW5ZBJJVAX5VQE3YA6P8
+id: relation-graph
+title: 関係グラフ
+authored_by: ai
+description: |
+  利用者は、要求、Feature、Scenario、Binding のつながりを、グラフでたどる。
+  確認待ちの要素は、パネルに開いて、1件ずつ確認を記録できる。
+satisfies:
+- 01MAMNJW5Z9XF9Q36D8TEEGZ3C
+- 01MAMNJW5ZQDRTNQSBYHHPRNK8
+- 01MAMNJW5ZE3TGQ9ED5EYY551H
+procedures:
+  open-graph:
+  - 対象プロジェクトを指定して GUI を起動する
+  - 関係グラフの画面を開く
+  open-queue:
+  - 対象プロジェクトを指定して GUI を起動する
+  - 確認待ちの画面を開く

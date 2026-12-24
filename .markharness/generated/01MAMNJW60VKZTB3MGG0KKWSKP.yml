@@ -1,0 +1,10 @@
+case_uid: 01MAMNJW60VKZTB3MGG0KKWSKP
+case_revision: 11d46d1cbc73266f736c913c809efdc793ee8c89a72f1cd48d0e740ab6445177
+feature_uid: 01MAMNJW5ZV8T6JR0TKTN814TT
+id: listens-on-loopback
+title: 127.0.0.1 だけで待ち受ける
+steps:
+- 対象プロジェクトを指定して GUI を起動する
+- 待ち受けているアドレスを調べる
+results:
+- 待ち受けているアドレスは、`127.0.0.1` だけである

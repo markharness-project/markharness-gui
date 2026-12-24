@@ -1,0 +1,6 @@
+uid: 01MAMNJW5Z9XF9Q36D8TEEGZ3C
+id: show-upstream-and-downstream
+status: accepted
+origin: 利用者との会話(2026-12-25)
+statement: |
+  選んだ要素につながる上流の要求と下流の Binding を示すこと。

@@ -1,0 +1,11 @@
+uid: 01MAMNJW5Z7H3RD700F831C87M
+id: diff-names-changed-fields
+title: 原因の札が実際に違った項目の名前に替わる
+authored_by: ai
+steps:
+- 確認したあとで、Feature の説明と、Scenario の期待結果だけを変える
+- use: open-queue
+- 差分の読み込みが終わるのを待つ
+results:
+- Feature の原因の札に「機能の説明」と出る
+- Scenario の原因の札に「期待結果」とだけ出る

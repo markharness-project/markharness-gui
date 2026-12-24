@@ -1,0 +1,12 @@
+uid: 01MAMNJW5ZGPVT75X7C6QG3RCR
+id: viewed-cleared-when-not-waiting
+title: 確認待ちでなくなった要素の印を外す
+authored_by: ai
+steps:
+- use: open-queue
+- 要素に Viewed の印を付ける
+- その要素の確認を、CLI の `markharness review` で記録する
+- 「再読み込み」を押す
+results:
+- その要素の印が外れる
+- 印を外した件数が出る

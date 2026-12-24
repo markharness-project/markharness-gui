@@ -1,0 +1,13 @@
+uid: 01MAMSVC3E5AYN196RRT205GKD
+id: diff-base-unreadable
+title: 確認したときの版を読めなければ版とエラーと今の内容を出す
+authored_by: ai
+steps:
+- 確認の記録と一緒に、今の markharness が構造エラーにするファイルをコミットする
+- 構造エラーを直し、期待結果を変えてコミットする
+- use: open-queue
+results:
+- 読めなかった版と、最初の構造エラーが出る
+- 比べずに記録することになる旨が出る
+- 今の内容が全文で出る
+- Viewed の印を付けられる

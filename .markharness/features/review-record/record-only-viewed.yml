@@ -1,0 +1,12 @@
+uid: 01MAMNJW5Z4JV7ZEFYSQ3XFDJS
+id: record-only-viewed
+title: 印を付けた要素だけを記録する
+authored_by: ai
+steps:
+- use: open-queue
+- 確認待ちの要素のうち2件に Viewed の印を付ける
+- 「Viewed の 2 件を確認する」を押す
+results:
+- 印を付けた2件だけに、確認が記録される
+- 印を付けなかった要素は、確認待ちに残る
+- 記録した件数が出る

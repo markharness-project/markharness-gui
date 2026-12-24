@@ -1,0 +1,11 @@
+uid: 01MAMNJW60ZFGXB07EZSW60S1P
+id: graph-focus-draws-neighborhood
+title: 焦点を選ぶと近傍だけを描く
+authored_by: ai
+steps:
+- 2つの Feature を持つプロジェクトを用意する
+- use: open-graph
+- 焦点に、片方の Feature の Scenario を選ぶ
+results:
+- その Feature、それが満たす要求、所属するすべての Scenario と、その Binding が描かれる
+- もう片方の Feature と、それに属する要素は描かれない

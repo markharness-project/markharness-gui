@@ -1,0 +1,10 @@
+uid: 01MAMNJW60YTQJ92FN8R5QVD4B
+id: shows-structure-errors
+title: 構造エラーのファイルと内容を出す
+authored_by: ai
+steps:
+- 対象プロジェクトの要求のファイルに、未知の項目を書く
+- use: start-server
+- 画面を開く
+results:
+- 構造エラーのあるファイルのパスと、エラーの内容が出る

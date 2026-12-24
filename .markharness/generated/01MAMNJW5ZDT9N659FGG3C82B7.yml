@@ -1,0 +1,14 @@
+case_uid: 01MAMNJW5ZDT9N659FGG3C82B7
+case_revision: cf748a3a5c551789402fc20d3bec3585d2fd15a9f7c984c6efd9d50d782ca699
+feature_uid: 01MAMNJW5ZB3XGFGWCSBVRK2M6
+id: failed-review-keeps-the-rest
+title: 1件が失敗しても残りを記録する
+steps:
+- 対象プロジェクトを指定して GUI を起動する
+- 確認待ちの画面を開く
+- 2件に Viewed の印を付ける
+- '`markharness review` が、そのうち1件で失敗する状態にする'
+- 印を付けた要素の確認を記録する
+results:
+- 失敗しない要素には、確認が記録される
+- 失敗した要素は確認待ちに残り、カードに markharness のエラーが出る
