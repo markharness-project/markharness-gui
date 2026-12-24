@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  markharness-status:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: "cargo install --git https://github.com/markharness-project/markharness.git --tag v0.2.1 --locked"
+      - run: markharness build --check
+      - run: markharness status --fail-on unreviewed,suspect,dangling,unsatisfied,unguaranteed,binding_stale

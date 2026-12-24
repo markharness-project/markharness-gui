@@ -12,3 +12,4 @@ src-tauri/gen/
 
 # 作業記録（コミットしない）
 .audit/
+.scratch/
