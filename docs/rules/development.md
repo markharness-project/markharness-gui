@@ -64,8 +64,10 @@
 
 一次資料は、`.markharness/` の Requirement と Scenario、`GLOSSARY.md`、`docs/adr/` である。
 
+見た目(色、余白、部品の形など)は、コードを一次資料とし、要求にも Scenario にも書かない。
+
 - 要求の本文は、Requirement の `statement` に書く。満たす Feature の `satisfies` に入れる。
-- 要求の `origin` は、GitHub issue などの一次資料に限る。`.scratch/` のファイルは指さない。
+- 要求の `origin` は、GitHub issue などの一次資料か、利用者との会話(日付を添える)に限る。`.scratch/` のファイルは指さない。
 - 実装中に一次資料の穴が見つかったら、チケットで補わず、一次資料を直す。チケットで書くと決めた Scenario は、穴に当たらない。直しは、同じ PR の別のコミットにする。
 
 ## 要求の書き方

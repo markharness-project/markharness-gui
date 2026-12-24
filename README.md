@@ -1,6 +1,6 @@
 # markharness-gui
 
-markharness のテスト知識（要求 → 機能 → Scenario → Binding）をブラウザで閲覧し、`markharness review <UID>` を呼んで「確認」を記録する、ローカル単一ユーザー向けの Web アプリです。設計は [docs/design.md](docs/design.md) にあります。
+markharness のテスト知識（要求 → 機能 → Scenario → Binding）をブラウザで閲覧し、`markharness review <UID>` を呼んで「確認」を記録する、ローカル単一ユーザー向けの Web アプリです。仕様、用語、判断の理由の場所は、[AGENTS.md](AGENTS.md) にあります。
 
 ## 必要なもの
 
@@ -29,6 +29,8 @@ Viewed の印はブラウザの localStorage に置きます。サーバーを�
 どちらも、テスト用の小さなプロジェクトを OS の一時ディレクトリに作って使います。作り方は `test/helpers.mjs` の `buildFixture` にあります。要求・機能・Scenario の宣言を `markharness` の `init`・`apply`・`bind`・`review`・`build` に通して作るので、確認待ちや要再確認の状態も `markharness` 自身が作ります。ほかのリポジトリのデータは使いません。必要なのは `markharness` の実行ファイルと git だけです。実行ファイルは `PATH` から探します。別の場所にあるときは `MARKHARNESS_BIN` で指します。
 
 ```
-npm test        # node:test。判定状態から札を作る処理の単体、CLI オラクルとの突き合わせ、差分の基準、HTTP API
-npm run e2e     # Playwright（システムの Chrome を使う）。完了条件1〜5 と、確認待ちの端の場合。docs/evidence/ にスクリーンショットを書く（git の管理外）
+npm test        # node:test
+npm run e2e     # Playwright（システムの Chrome を使う）。docs/evidence/ にスクリーンショットを書く（git の管理外）
 ```
+
+Scenario を検証するテストの名前は `<Scenario の表示 ID>:` で始め、これを `markharness bind` のキーワードにします。
