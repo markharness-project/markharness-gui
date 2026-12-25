@@ -1,12 +1,12 @@
 case_uid: 01MAPWRTFAK806QB873GCDTAEY
-case_revision: 41c969fd54c0272cdf4234ae90cafa7fdfe965be52ff28dfd9091bda04b7ad95
+case_revision: bd6bc3c2010a5afe162f05a82caf69eda86d3bf88df7dd22d3ea9a0451cb765b
 feature_uid: 01MAMNJW5ZV8T6JR0TKTN814TT
 id: unknown-format-is-not-recorded
 title: 対応していない版に替わったら記録しない
 steps:
 - 対象プロジェクトを指定して GUI を起動する
 - 確認待ちの要素に Viewed の印を付ける
-- markharness を、`format_version` が `1` の出力を返すものに替える
+- markharness を、GUI が対応していない `format_version` の出力を返すものに替える
 - 印を付けた要素の確認を記録する
 results:
 - 対象プロジェクトのファイルは変わらない

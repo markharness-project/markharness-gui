@@ -3,8 +3,8 @@ id: rejects-unknown-format
 title: 対応していない版の出力を拒否する
 authored_by: ai
 steps:
-- '`format_version` が `1` の出力を返す markharness を指定して、GUI を起動する'
+- GUI が対応していない `format_version` の出力を返す markharness を指定して、GUI を起動する
 - 画面を開く
 results:
-- 出力の版が `1` であることと、対応する版が `0` であることが出る
+- 出力の版と、GUI が対応する版が出る
 - 要素は1つも出ない

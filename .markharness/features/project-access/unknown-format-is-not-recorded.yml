@@ -5,7 +5,7 @@ authored_by: ai
 steps:
 - use: start-server
 - 確認待ちの要素に Viewed の印を付ける
-- markharness を、`format_version` が `1` の出力を返すものに替える
+- markharness を、GUI が対応していない `format_version` の出力を返すものに替える
 - 印を付けた要素の確認を記録する
 results:
 - 対象プロジェクトのファイルは変わらない
