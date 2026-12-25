@@ -1,0 +1,5 @@
+case_uid: 01MAPXYCHR3319K6J2N3JGPRFY
+mode: automated
+targets:
+- path: e2e/review-record-unreadable.spec.mjs
+  keyword: 'viewed-kept-when-unreadable:'

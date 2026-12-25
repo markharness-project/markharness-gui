@@ -28,6 +28,9 @@ export function topbar(snap, ctx) {
     <span class="notes">${statusNote} / 要求 ${snap.requirements.length}・機能 ${snap.features.length}・Scenario ${snap.scenarios.length}・Binding ${snap.scenarios.filter((s) => s.binding).length}</span>`;
 }
 
+// 対象プロジェクトを読めなかったか。このとき要素は0件になるが、確認待ちが無いという意味ではない。
+export const unreadable = (snap) => !!snap.failure || snap.errors.length > 0;
+
 export function errors(snap) {
   const out = [];
   if (snap.failure) out.push(`<div class="err" data-testid="status-error">${esc(snap.failure.message)}</div>`);

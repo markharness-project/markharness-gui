@@ -39,4 +39,8 @@ test('unknown-format-is-not-recorded: 対応していない版に替わったら
   await expect(page.getByTestId('status-error')).toContainText('format_version: 1');
   expect(git(g.dir, 'status', '--porcelain').trim()).toBe('');
   expect(statesOf(g.dir, 'report-21')).toContain('unreviewed');
+
+  setFormat('0');
+  await g.reload();
+  await expect(g.viewed('report-21')).toBeChecked();
 });
