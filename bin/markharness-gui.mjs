@@ -5,7 +5,8 @@ import { spawnSync } from 'node:child_process';
 import { resolve, join } from 'node:path';
 import { createApp } from '../src/server/http.mjs';
 
-const { values } = parseArgs({ options: { project: { type: 'string' }, markharness: { type: 'string' }, port: { type: 'string', default: '4173' } } });
+// --no-open は、Rust 版と同じ引数でテストするために受け取る。Node 版は、もともとブラウザを開かない。
+const { values } = parseArgs({ options: { project: { type: 'string' }, markharness: { type: 'string' }, port: { type: 'string', default: '4173' }, 'no-open': { type: 'boolean' } } });
 const fail = (m) => { console.error(`markharness-gui: ${m}`); process.exit(2); };
 if (!values.project) fail('--project <path> が必要です');
 const project = resolve(values.project);

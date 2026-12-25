@@ -1,13 +1,12 @@
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { makeProject, cleanup, cli, apply, uidOf, bulkReviewTargets, uidsWith, diff, BIN } from './helpers.mjs';
-import { buildSnapshot } from '../src/server/snapshot.mjs';
+import { cli, apply, uidOf, bulkReviewTargets, uidsWith, diff } from './helpers.mjs';
+import { serve, closeAll } from './server.mjs';
 
-after(cleanup);
+after(closeAll);
 
 test('queue-matches-bulk-review: GUI の unreviewed / suspect の UID 集合が、CLI の一括 review の対象と一致する', async () => {
-  const a = makeProject();
-  const snap = await buildSnapshot({ project: a, bin: BIN });
+  const { snap } = await serve();
   assert.ok(!snap.failure && !snap.errors.length, JSON.stringify(snap.failure ?? snap.errors));
   for (const [name, flag] of [['unreviewed', '--all-unreviewed'], ['suspect', '--all-suspect']]) {
     const gui = uidsWith(snap, name), want = bulkReviewTargets(flag);
@@ -29,8 +28,7 @@ function reviewAllThenEditOneOfEach(dir) {
 }
 
 test('queue-matches-bulk-review: 確認と変更が混ざった状態でも、UID 集合が CLI の一括 review の対象と一致する', async () => {
-  const a = makeProject(reviewAllThenEditOneOfEach);
-  const snap = await buildSnapshot({ project: a, bin: BIN });
+  const { snap } = await serve(reviewAllThenEditOneOfEach);
   assert.ok(!snap.failure && !snap.errors.length, JSON.stringify(snap.failure ?? snap.errors));
   for (const [name, flag] of [['unreviewed', '--all-unreviewed'], ['suspect', '--all-suspect']]) {
     const gui = uidsWith(snap, name), want = bulkReviewTargets(flag, reviewAllThenEditOneOfEach);

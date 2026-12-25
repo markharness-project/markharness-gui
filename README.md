@@ -33,4 +33,6 @@ npm test        # node:test
 npm run e2e     # Playwright（システムの Chrome を使う）。docs/evidence/ にスクリーンショットを書く（git の管理外）
 ```
 
+テストは、GUI を別プロセスとして起動し、外から見える動きだけを確かめます。環境変数 `MARKHARNESS_GUI_BIN` で実行ファイルを指すと、Node 版の代わりに、それを起動します。
+
 Scenario を検証するテストの名前は `<Scenario の表示 ID>:` で始め、これを `markharness bind` のキーワードにします。
