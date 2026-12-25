@@ -7,3 +7,9 @@ steps:
 - 標準出力に出た URL を、ブラウザで開く
 results:
 - 今いるディレクトリのプロジェクトの内容が出る
+reviewed:
+  by: M.Yusuke
+  case_revision: 4bcd1b2dc4910c2acfcf676ceb0efba032dc7b623f496f86b9f60dab3dace170
+  feature_uid: 01MAQEHP7K31MATBP8D3KN8TEY
+  feature_description: 2f21ea7ebedb739ff192c61cb6b30a18d9adf243154920a47f1c8c5c8f0f560f
+  authored_by: ai
