@@ -5,7 +5,7 @@ authored_by: ai
 description: |
   利用者は、プロジェクトのルートで `markharness-gui` を実行し、そのプロジェクトを既定のブラウザで開く。
   `--no-open` を付けると、GUI は URL の表示だけをする。
-  GUI は、環境変数 `MARKHARNESS_BIN` が指す markharness を使う。
+  GUI は、呼び出し元が環境変数 `MARKHARNESS_BIN` で指定した markharness を使う。指定が無ければ、`PATH` の markharness を使う。
   起動できないときは、GUI は理由を標準エラーに出し、終了コード 2 で終わる。
   GUI は、親ディレクトリのプロジェクトを探さず、使用中のポートの代わりに別のポートを選ばない。
 satisfies:
