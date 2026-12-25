@@ -10,3 +10,15 @@ steps:
 results:
 - 読めない間は、印を外した件数も、確認待ちが無いという文も出ない
 - 読めるようになると、要素に印が付いたままである
+reviewed:
+  by: M.Yusuke
+  case_revision: 5f6d0a1c71e508b3da0eb258add987b7a3ad61745fc696ce2101cd9e4d5125cd
+  feature_uid: 01MAMNJW5ZB3XGFGWCSBVRK2M6
+  feature_description: 5f1e496887d97d11c5d58e4529ad65651e14e99f75a23332b24df0a70a90f15c
+  authored_by: ai
+  binding:
+    mode: automated
+    targets:
+    - path: e2e/review-record-unreadable.spec.mjs
+      keyword: 'viewed-kept-when-unreadable:'
+      fingerprint: e529d8d95822fa1fb9dba053dae02edcd21872401508e8e96f52d5181992d653

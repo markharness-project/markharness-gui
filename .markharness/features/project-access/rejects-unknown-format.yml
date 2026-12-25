@@ -8,3 +8,15 @@ steps:
 results:
 - 出力の版と、GUI が対応する版が出る
 - 要素は1つも出ない
+reviewed:
+  by: M.Yusuke
+  case_revision: dff40563feb1cd295d1a8d893d8115ea2aaa4940adc56df9b490694e575a07cd
+  feature_uid: 01MAMNJW5ZV8T6JR0TKTN814TT
+  feature_description: 425f0ac45cfb40691a6cfb0224d7b1c5a5e78eca2ed6c1ae0902eeaff947d7cf
+  authored_by: ai
+  binding:
+    mode: automated
+    targets:
+    - path: e2e/project-access-format.spec.mjs
+      keyword: 'rejects-unknown-format:'
+      fingerprint: 096f21d77fa21ffa66f04acb0e97c2d476e50cabdda8006d984c9e5d17e6e149
