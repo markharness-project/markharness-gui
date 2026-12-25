@@ -25,19 +25,19 @@ const closeApp = async (app) => {
   }
 };
 
-// open(prepare, hash) は、テスト用のプロジェクトを作り、GUI を起動して画面を開く。
+// open(prepare, hash, bin) は、テスト用のプロジェクトを作り、GUI を起動して画面を開く。
 export const test = base.extend({
   projects: [async ({}, use) => { await use(); cleanup(); }, { scope: 'worker', auto: true }],
   open: async ({ page }, use) => {
     const apps = [];
-    const start = async (dir, port = 0) => {
-      const app = createApp({ project: dir, bin: BIN });
+    const start = async (dir, port = 0, bin = BIN) => {
+      const app = createApp({ project: dir, bin });
       apps.push(app);
       return { app, base: `http://127.0.0.1:${await app.listen(port)}` };
     };
-    await use(async (prepare, hash = '#/') => {
+    await use(async (prepare, hash = '#/', bin = BIN) => {
       const dir = makeProject(prepare);
-      const { app, base } = await start(dir);
+      const { app, base } = await start(dir, 0, bin);
       await page.goto(`${base}/${hash}`);
       await expect(page.locator('main[data-ready=true]')).toBeVisible();
       const uids = new Map();

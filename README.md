@@ -5,7 +5,7 @@ markharness のテスト知識（要求 → 機能 → Scenario → Binding）�
 ## 必要なもの
 
 - Node 24
-- `markharness`。`status --json` を持つ版が要る。`PATH` に置くか、`--markharness` か環境変数 `MARKHARNESS_BIN` で実行ファイルを指す。
+- `markharness`。v0.2.1 以降が要る。`PATH` に置くか、`--markharness` か環境変数 `MARKHARNESS_BIN` で実行ファイルを指す。
 - `strictdoc`。プロジェクトが StrictDoc を使うときだけ、`markharness` が呼ぶ。
 - Git（`markharness` が確認者名に使う `user.name`）
 

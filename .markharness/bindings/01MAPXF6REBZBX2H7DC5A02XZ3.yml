@@ -1,0 +1,5 @@
+case_uid: 01MAPXF6REBZBX2H7DC5A02XZ3
+mode: automated
+targets:
+- path: e2e/project-access-format.spec.mjs
+  keyword: 'rejects-unknown-format:'

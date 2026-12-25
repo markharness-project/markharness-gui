@@ -1,0 +1,5 @@
+case_uid: 01MAPWRTFAK806QB873GCDTAEY
+mode: automated
+targets:
+- path: e2e/project-access-format.spec.mjs
+  keyword: 'unknown-format-is-not-recorded:'

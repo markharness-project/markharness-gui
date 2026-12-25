@@ -1,0 +1,11 @@
+case_uid: 01MAPXF6REBZBX2H7DC5A02XZ3
+case_revision: 081c650573ca69b3a1bc21e1f5b4618ea250e2808c2befd160cbffab12b6fd4c
+feature_uid: 01MAMNJW5ZV8T6JR0TKTN814TT
+id: rejects-unknown-format
+title: 対応していない版の出力を拒否する
+steps:
+- '`format_version` が `1` の出力を返す markharness を指定して、GUI を起動する'
+- 画面を開く
+results:
+- 出力の版が `1` であることと、対応する版が `0` であることが出る
+- 要素は1つも出ない
