@@ -1,0 +1,10 @@
+uid: 01MAQEHP7KT4CY9NZ28HET0K94
+id: refuses-non-project
+title: プロジェクトのルートでなければ起動しない
+authored_by: ai
+steps:
+- 対象プロジェクトのルートの下にある、`.markharness/` の無いディレクトリに移る
+- '`markharness-gui --no-open` を実行する'
+results:
+- '`.markharness/` が無いことが、標準エラーに出る'
+- 終了コードは 2 である

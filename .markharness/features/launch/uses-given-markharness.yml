@@ -1,0 +1,10 @@
+uid: 01MAQEHP7KAP05JT00F6V6HG9J
+id: uses-given-markharness
+title: MARKHARNESS_BIN が指す markharness を使う
+authored_by: ai
+steps:
+- '`PATH` に markharness を置き、別の場所の markharness を環境変数 `MARKHARNESS_BIN` で指す'
+- 対象プロジェクトのルートで、`markharness-gui --no-open` を実行する
+- 標準出力に出た URL を、ブラウザで開く
+results:
+- '`MARKHARNESS_BIN` が指す markharness だけが呼ばれ、`PATH` の markharness は呼ばれない'

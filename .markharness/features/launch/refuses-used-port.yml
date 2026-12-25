@@ -1,0 +1,10 @@
+uid: 01MAQEHP7KH0VT4V8ZRCZSDQKY
+id: refuses-used-port
+title: ポートが使用中なら起動しない
+authored_by: ai
+steps:
+- ほかのプログラムが使用中のポートを用意する
+- 対象プロジェクトのルートで、そのポートを `--port` に指定して、`markharness-gui --no-open` を実行する
+results:
+- ポートが使用中であることと、`--port` で別のポートを指定できることが、標準エラーに出る
+- 終了コードは 2 である

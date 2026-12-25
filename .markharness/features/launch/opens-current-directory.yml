@@ -1,0 +1,9 @@
+uid: 01MAQEHP7KH2JBRBE223EDCRZ1
+id: opens-current-directory
+title: 今いるディレクトリのプロジェクトを開く
+authored_by: ai
+steps:
+- 対象プロジェクトのルートで、`markharness-gui --no-open` を実行する
+- 標準出力に出た URL を、ブラウザで開く
+results:
+- 今いるディレクトリのプロジェクトの内容が出る

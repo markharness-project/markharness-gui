@@ -1,0 +1,10 @@
+uid: 01MAQEHP7K06NXH1X5WBS56B61
+id: refuses-unusable-markharness
+title: markharness を起動できなければ起動しない
+authored_by: ai
+steps:
+- 環境変数 `MARKHARNESS_BIN` で、存在しないファイルを指す
+- 対象プロジェクトのルートで、`markharness-gui --no-open` を実行する
+results:
+- markharness を起動できないことと、指したファイルのパスが、標準エラーに出る
+- 終了コードは 2 である
