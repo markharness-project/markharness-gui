@@ -15,13 +15,23 @@ export function run(cmd, args, cwd) {
   });
 }
 
+// 読める出力の版（format_version）。markharness は、読む側に、知らない版の出力を拒否するよう求めている。
+const FORMAT_VERSION = 0;
+
+const unknownFormat = (version) => ({
+  label: '対応していない版',
+  message: `この markharness の出力の版（format_version: ${version ?? 'なし'}）に、GUI は対応していません。対応する版は ${FORMAT_VERSION} です。${version === undefined ? 'markharness を v0.2.1 以降に上げてください。' : ''}`,
+});
+
 // 終了コード 0 は要素、1 は構造エラー、それ以外は失敗（標準出力は空で、理由は標準エラー）。
 export async function readStatus(bin, root) {
   const r = await run(bin, ['status', '--json'], root);
   if (r.exitCode === 0 || r.exitCode === 1) {
-    try { return { json: JSON.parse(r.stdout) }; } catch {}
+    let json;
+    try { json = JSON.parse(r.stdout); } catch {}
+    if (json) return json.format_version === FORMAT_VERSION ? { json } : { failure: unknownFormat(json.format_version) };
   }
-  return { failure: { exitCode: r.exitCode, message: r.stderr || r.stdout } };
+  return { failure: { label: `失敗 (終了コード ${r.exitCode})`, message: `markharness status --json が失敗しました（終了コード ${r.exitCode}）\n${r.stderr || r.stdout}` } };
 }
 
 const UNREVIEWED = {

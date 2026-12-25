@@ -21,16 +21,19 @@ const button = (uid, marks) =>
   : reviewable(marks) ? `<button data-review="${uid}">${LABELS.review}</button>` : '';
 
 export function topbar(snap, ctx) {
-  const statusNote = snap.failure ? `status --json: 失敗 (終了コード ${snap.failure.exitCode})` : snap.errors.length ? `status --json: 構造エラー ${snap.errors.length} 件` : 'status --json: 取得済み';
+  const statusNote = snap.failure ? `status --json: ${esc(snap.failure.label)}` : snap.errors.length ? `status --json: 構造エラー ${snap.errors.length} 件` : 'status --json: 取得済み';
   return `<strong>${LABELS.title}</strong><span class="path" data-testid="project">${esc(snap.project)}</span>
     <span>読み込み ${esc(new Date(snap.loadedAt).toLocaleString('ja-JP'))}</span>
     <button data-reload>再読み込み</button>
     <span class="notes">${statusNote} / 要求 ${snap.requirements.length}・機能 ${snap.features.length}・Scenario ${snap.scenarios.length}・Binding ${snap.scenarios.filter((s) => s.binding).length}</span>`;
 }
 
+// 対象プロジェクトを読めなかったか。このとき要素は0件になるが、確認待ちが無いという意味ではない。
+export const unreadable = (snap) => !!snap.failure || snap.errors.length > 0;
+
 export function errors(snap) {
   const out = [];
-  if (snap.failure) out.push(`<div class="err" data-testid="status-error">markharness status --json が失敗しました（終了コード ${snap.failure.exitCode}）\n${esc(snap.failure.message)}</div>`);
+  if (snap.failure) out.push(`<div class="err" data-testid="status-error">${esc(snap.failure.message)}</div>`);
   for (const e of snap.errors) out.push(`<div class="err" data-testid="status-error">構造エラー: ${esc(e.path)}\n${esc(e.message)}</div>`);
   return out.join('');
 }

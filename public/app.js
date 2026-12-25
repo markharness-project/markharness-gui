@@ -1,5 +1,5 @@
 import { LABELS } from './labels.js';
-import { topbar, graph, graphModal } from './views.js';
+import { topbar, graph, graphModal, unreadable } from './views.js';
 import { recording } from './recording.js';
 import { buildGraph } from './graph.js';
 import { reviewView, waitingItems, diffHtml, causeTags } from './review.js';
@@ -97,6 +97,7 @@ async function fetchDiffs() {
 // 読み込んだ内容に、Viewed の印を合わせる。
 function reconcile() {
   viewed ??= viewedStore(snap.project);
+  if (unreadable(snap)) return;
   const gone = viewed.reconcile(new Map(waitingItems(snap).filter((x) => !x.blocked).map((x) => [x.el.uid, x.key])));
   if (gone) notices.push(`${LABELS.attention}でなくなった ${gone} 件の印を外しました。`);
 }

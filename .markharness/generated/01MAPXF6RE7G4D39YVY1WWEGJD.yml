@@ -1,0 +1,11 @@
+case_uid: 01MAPXF6RE7G4D39YVY1WWEGJD
+case_revision: 5737c29cbd08ed30a39517ba1a37335cef84ce0628f1ab7217c7490cda01c6e4
+feature_uid: 01MAMNJW5ZV8T6JR0TKTN814TT
+id: rejects-missing-format
+title: 版の無い出力を拒否する
+steps:
+- '`format_version` の無い出力を返す markharness を指定して、GUI を起動する'
+- 画面を開く
+results:
+- 出力に版が無いことと、markharness を v0.2.1 以降に上げる必要があることが出る
+- 要素は1つも出ない

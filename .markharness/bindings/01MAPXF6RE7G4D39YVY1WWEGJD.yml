@@ -1,0 +1,5 @@
+case_uid: 01MAPXF6RE7G4D39YVY1WWEGJD
+mode: automated
+targets:
+- path: e2e/project-access-format.spec.mjs
+  keyword: 'rejects-missing-format:'

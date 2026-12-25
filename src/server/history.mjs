@@ -72,7 +72,7 @@ export function createHistory({ project, bin }) {
       if (!existsSync(clone) && (await git(['clone', '-q', '--shared', '--no-checkout', project, clone], tmp)) === null) return { error: { message: 'git clone に失敗しました' } };
       if ((await git(['checkout', '-q', '--force', rev], clone)) === null) return { error: { message: 'git checkout に失敗しました' } };
       const { json, failure } = await readStatus(bin, clone);
-      if (failure) return { error: { message: `終了コード ${failure.exitCode}: ${failure.message.trim()}` } };
+      if (failure) return { error: { message: failure.message.trim() } };
       if (json.errors?.length) return { error: { errors: json.errors.length, path: json.errors[0].path, message: json.errors[0].message } };
       return { json };
     }));

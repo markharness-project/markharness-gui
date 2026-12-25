@@ -3,7 +3,7 @@ import { LABELS } from './labels.js';
 import { causesOf, rankOf, isWaiting, blockedReason } from './causes.js';
 import { inlineRuns } from './inline.js';
 import { esc } from './html.js';
-import { errors } from './views.js';
+import { errors, unreadable } from './views.js';
 
 const kindOf = (el) => (el.feature === undefined ? 'feature' : 'scenario');
 
@@ -129,5 +129,5 @@ export function reviewView(snap, { viewed, diffs, failures, notices, busy, colla
     <input type="search" data-filter placeholder="${LABELS.filter}" aria-label="${LABELS.filter}"></div>`;
   return `<h1>${LABELS.attention}</h1>${errors(snap)}${notices.map((t) => `<div class="info" data-testid="notice">${esc(t)}</div>`).join('')}${bar}
     <p class="note">${LABELS.viewedNote}</p>
-    ${items.length ? `<div class="rv"><ul class="rlist" data-testid="review-list">${list}</ul><div class="rcards">${cards}</div></div>` : `<p class="note">${LABELS.nothingWaiting}</p>`}`;
+    ${items.length ? `<div class="rv"><ul class="rlist" data-testid="review-list">${list}</ul><div class="rcards">${cards}</div></div>` : unreadable(snap) ? '' : `<p class="note">${LABELS.nothingWaiting}</p>`}`;
 }
