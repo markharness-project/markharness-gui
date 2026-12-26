@@ -1,0 +1,5 @@
+case_uid: 01MAQYEQH14CGVY8ZPMPFZV16J
+mode: automated
+targets:
+- path: test/launch.test.mjs
+  keyword: 'uses-default-port:'

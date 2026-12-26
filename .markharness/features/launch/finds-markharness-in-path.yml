@@ -1,0 +1,10 @@
+uid: 01MAQYEQH1SH32ZMF83YD1K9QV
+id: finds-markharness-in-path
+title: MARKHARNESS_BIN が無ければ PATH の markharness を使う
+authored_by: ai
+steps:
+- 環境変数 `MARKHARNESS_BIN` を消し、`PATH` に markharness を置く
+- 対象プロジェクトのルートで、`markharness-gui --no-open` を実行する
+- 標準出力に出た URL を、ブラウザで開く
+results:
+- '`PATH` の markharness が呼ばれる'

@@ -2,12 +2,13 @@
 // Windows では、スクリプトを markharness の代わりに直接は起動できないためである。
 // 返す内容は、呼ばれるたびに、環境変数 MHGUI_TEST_FAKE が指すファイルから読む。形は test/helpers.mjs の fakeMarkharness にある。
 import { spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { appendFileSync, readFileSync } from 'node:fs';
 import { basename } from 'node:path';
 
 const command = basename(process.argv[1] ?? '');
 if (['status', 'review'].includes(command)) {
-  const { real, status, format } = JSON.parse(readFileSync(process.env.MHGUI_TEST_FAKE, 'utf8'));
+  const { real, status, format, log } = JSON.parse(readFileSync(process.env.MHGUI_TEST_FAKE, 'utf8'));
+  if (log) appendFileSync(log, `${process.execPath}\n`);
   const r = command === 'status' && status
     ? { status: 0, stdout: JSON.stringify(status), stderr: '' }
     : spawnSync(real, [command, ...process.argv.slice(2)], { encoding: 'utf8' });

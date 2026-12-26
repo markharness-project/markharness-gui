@@ -1,0 +1,5 @@
+case_uid: 01MAQEHP7KT4CY9NZ28HET0K94
+mode: automated
+targets:
+- path: test/launch.test.mjs
+  keyword: 'refuses-non-project:'

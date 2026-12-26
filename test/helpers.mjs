@@ -115,6 +115,7 @@ export const cleanup = async () => {
 // - {}: 本物の出力をそのまま返す。
 // - { format: { format_version: 999 } }: 本物の status --json の版だけを替える。{ format: {} } は、版を消す。
 // - { status }: status --json の出力として、status を返す。
+// - { log }: ほかと組み合わせる。呼ばれた実行ファイルのパスを、1行ずつ log に足す。
 export function fakeMarkharness(initial = {}) {
   const file = join(tempDir(), 'fake.json');
   const set = (reply) => writeFileSync(file, JSON.stringify({ real: BIN, ...reply }));

@@ -6,8 +6,9 @@
   "description": "markharness のテスト知識を閲覧し、確認を記録するローカル Web アプリ",
   "engines": { "node": ">=24" },
   "scripts": {
-    "start": "node bin/markharness-gui.mjs",
+    "pretest": "cargo build --quiet",
     "test": "node --test --test-concurrency=1 test/*.test.mjs",
+    "pree2e": "cargo build --quiet",
     "e2e": "playwright test"
   },
   "devDependencies": { "@playwright/test": "^1.50.0", "yaml": "^2.8.0" }

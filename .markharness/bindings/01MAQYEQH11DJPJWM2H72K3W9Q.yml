@@ -1,0 +1,5 @@
+case_uid: 01MAQYEQH11DJPJWM2H72K3W9Q
+mode: automated
+targets:
+- path: test/launch.test.mjs
+  keyword: 'refuses-bad-arguments:'
