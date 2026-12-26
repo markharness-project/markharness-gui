@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "markharness のテスト知識を閲覧し、確認を記録するローカル Web アプリ",
+  "description": "markharness-gui のテスト",
   "engines": { "node": ">=24" },
   "scripts": {
     "pretest": "cargo build --quiet",
