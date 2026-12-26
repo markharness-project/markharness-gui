@@ -1,6 +1,6 @@
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { copyFileSync, existsSync, linkSync, readFileSync } from 'node:fs';
+import { copyFileSync, existsSync, linkSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { delimiter, dirname, join } from 'node:path';
 import { makeProject, tempDir, fakeMarkharness } from './helpers.mjs';
@@ -81,4 +81,48 @@ test('refuses-bad-arguments: 引数が不正なら、その引数を示して起
     const why = await refused([...args, '--no-open'], { cwd });
     assert.ok(why.includes(shown), `${args}: ${why}`);
   }
+});
+
+const sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
+// 偽のブラウザ。渡された URL をファイルに書く。opened は、書かれた URL を返す。まだなら null。
+function fakeBrowser() {
+  const dir = tempDir(), file = join(dir, 'opened'), win = process.platform === 'win32';
+  const program = join(dir, win ? 'browser.cmd' : 'browser.sh');
+  writeFileSync(program, win ? `@>"${file}" echo %~1\r\n` : `#!/bin/sh\necho "$1" > '${file}'\n`, { mode: 0o755 });
+  const opened = () => (existsSync(file) && readFileSync(file, 'utf8').trim()) || null;
+  return { env: { BROWSER: program }, opened };
+}
+
+test('opens-given-browser: BROWSER が指すプログラムに、標準出力と同じ URL を渡す', async () => {
+  const browser = fakeBrowser();
+  const g = launch(['--port', '0'], { cwd: makeProject(), env: browser.env });
+  const url = await g.url;
+  for (let i = 0; i < 100 && !browser.opened(); i++) await sleep(50);
+  assert.equal(browser.opened(), `${url}/`);
+});
+
+test('no-open-shows-url-only: --no-open ではブラウザを開かず、URL だけを出す', async () => {
+  const browser = fakeBrowser();
+  const g = launch(['--port', '0', '--no-open'], { cwd: makeProject(), env: browser.env });
+  const url = await g.url;
+  assert.equal((await fetch(`${url}/api/snapshot`)).status, 200);
+  await sleep(500);
+  assert.equal(browser.opened(), null);
+  assert.equal(g.out.stdout.trim(), `${url}/`);
+});
+
+test('runs-without-browser: ブラウザを開けなくても、理由を出して動き続ける', async () => {
+  const missing = join(tempDir(), 'no-such-browser');
+  const g = launch(['--port', '0'], { cwd: makeProject(), env: { BROWSER: missing } });
+  const url = await g.url;
+  for (let i = 0; i < 100 && !g.out.stderr.includes('\n'); i++) await sleep(50);
+  assert.ok(g.out.stderr.includes('ブラウザを開けません') && g.out.stderr.includes(missing), g.out.stderr);
+  assert.equal((await fetch(`${url}/api/snapshot`)).status, 200);
+});
+
+test('起動に失敗したら、ブラウザを開かない', async () => {
+  const browser = fakeBrowser();
+  await refused(['--port', '0'], { cwd: tempDir(), env: browser.env });
+  await sleep(500);
+  assert.equal(browser.opened(), null);
 });

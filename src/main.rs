@@ -1,4 +1,5 @@
 mod assets;
+mod browser;
 mod causes;
 mod command;
 mod history;
@@ -68,6 +69,9 @@ fn run(args: Args) -> Result<(), String> {
     let url = format!("http://127.0.0.1:{port}/");
     // 標準出力が閉じていても、サーバーは動かし続ける。
     let _ = writeln!(std::io::stdout(), "{url}");
+    if !args.no_open {
+        std::thread::spawn(move || browser::open(&url));
+    }
     let ended = server::serve(app, listener);
     cleanup();
     ended

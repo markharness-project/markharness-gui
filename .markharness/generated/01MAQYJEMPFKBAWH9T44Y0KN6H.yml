@@ -1,0 +1,10 @@
+case_uid: 01MAQYJEMPFKBAWH9T44Y0KN6H
+case_revision: 48c198ee23ea75f5fefc71002b683f7c23b7b8e067d5ee9d68340a94154ae253
+feature_uid: 01MAQEHP7K31MATBP8D3KN8TEY
+id: no-open-shows-url-only
+title: --no-open ではブラウザを開かず URL だけを出す
+steps:
+- 対象プロジェクトのルートで、`markharness-gui --no-open` を実行する
+results:
+- 標準出力に URL が出る
+- ブラウザは開かない

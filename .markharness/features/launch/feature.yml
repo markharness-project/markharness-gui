@@ -4,6 +4,8 @@ title: 起動
 authored_by: ai
 description: |
   利用者は、プロジェクトのルートで `markharness-gui` を実行し、そのプロジェクトを既定のブラウザで開く。
+  環境変数 `BROWSER` があれば、GUI は、既定のブラウザの代わりに、それが指すプログラムで開く。
+  ブラウザを開けないときは、GUI は理由を標準エラーに出し、動き続ける。
   `--no-open` を付けると、GUI は URL の表示だけをする。
   GUI は、呼び出し元が環境変数 `MARKHARNESS_BIN` で指定した markharness を使う。指定が無ければ、`PATH` の markharness を使う。
   起動できないときは、GUI は理由を標準エラーに出し、終了コード 2 で終わる。

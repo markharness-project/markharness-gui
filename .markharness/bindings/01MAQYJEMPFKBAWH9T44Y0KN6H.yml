@@ -1,0 +1,5 @@
+case_uid: 01MAQYJEMPFKBAWH9T44Y0KN6H
+mode: automated
+targets:
+- path: test/launch.test.mjs
+  keyword: 'no-open-shows-url-only:'

@@ -1,0 +1,9 @@
+uid: 01MAQYJEMPTJX2MPVSR1W998XF
+id: opens-given-browser
+title: BROWSER が指すプログラムで URL を開く
+authored_by: ai
+steps:
+- 環境変数 `BROWSER` で、プログラムを指す
+- 対象プロジェクトのルートで、`markharness-gui` を実行する
+results:
+- 指したプログラムが、標準出力に出た URL を受け取る

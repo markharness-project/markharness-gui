@@ -70,7 +70,7 @@ impl Program {
 }
 
 /// コンソールの窓を出さずに起動するコマンド。
-fn hidden(program: &OsStr) -> Command {
+pub fn hidden(program: &OsStr) -> Command {
     let mut c = Command::new(program);
     // Windows の Rust は、PATH を明示しないと、PATH より先に、この実行ファイルのディレクトリを探す。
     if let Some(path) = std::env::var_os("PATH") {
