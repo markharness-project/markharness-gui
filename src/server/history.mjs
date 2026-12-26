@@ -8,7 +8,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'no
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { run, readStatus } from './status.mjs';
-import { causesOf } from '../../public/causes.js';
+import { causesOf } from './causes.mjs';
 
 const MAX_CANDIDATES = 6;
 const FINGERPRINT = /^[0-9a-f]{64}$/;

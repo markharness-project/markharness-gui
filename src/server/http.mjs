@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { buildSnapshot } from './snapshot.mjs';
 import { createHistory } from './history.mjs';
 import { run, readStatus, viewKeysOf } from './status.mjs';
-import { isWaiting } from '../../public/causes.js';
+import { isWaiting } from './causes.mjs';
 
 const PUBLIC = join(fileURLToPath(import.meta.url), '..', '..', '..', 'public');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8' };

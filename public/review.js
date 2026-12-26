@@ -1,31 +1,22 @@
 // 確認待ちの画面。左に一覧、右に要素ごとの差分を縦に並べる。
 import { LABELS } from './labels.js';
-import { causesOf, rankOf, isWaiting, blockedReason } from './causes.js';
 import { inlineRuns } from './inline.js';
 import { esc } from './html.js';
 import { errors, unreadable } from './views.js';
 
 const kindOf = (el) => (el.feature === undefined ? 'feature' : 'scenario');
 
-const byRank = (a, b) => rankOf(a.el) - rankOf(b.el) || a.el.id.localeCompare(b.el.id);
-
-// 確認待ちを、機能ごとのまとまりにする。機能は、その機能と中の Scenario のうち最も前の原因の順、
-// 機能の中の Scenario は原因の種類順に並べる。機能そのものが確認待ちでなければ、item は null（見出しだけ）。
-export function waitingTree(snap) {
+// サーバーがまとめた確認待ち（snap.waiting）に、表示に使う要素、ファイル、印の鍵を付ける。
+// 機能そのものが確認待ちでなければ、item は null（見出しだけ）。
+function waitingTree(snap) {
   const ids = new Map([...snap.requirements, ...snap.features, ...snap.scenarios].map((e) => [e.uid, e]));
-  const itemOf = (el) => {
-    const causes = causesOf(el);
-    const fileOf = (k) => (k.startsWith('statement:') ? ids.get(k.slice(10))?.path : k.startsWith('file:') ? k.slice(5) : null);
+  const fileOf = (k) => (k.startsWith('statement:') ? ids.get(k.slice(10))?.path : k.startsWith('file:') ? k.slice(5) : null);
+  const itemOf = ({ uid, causes, blocked }) => {
+    const el = ids.get(uid);
     const files = [el.path, ...causes.flatMap((c) => c.keys).map(fileOf)].filter(Boolean);
-    return { el, causes, files: [...new Set(files)], blocked: blockedReason(el, (u) => ids.has(u)), key: snap.viewKeys[el.uid] };
+    return { el, causes, blocked, files: [...new Set(files)], key: snap.viewKeys[uid] };
   };
-  const groups = snap.features.map((f) => ({
-    feature: f,
-    item: isWaiting(f) ? itemOf(f) : null,
-    children: snap.scenarios.filter((s) => s.feature === f.uid && isWaiting(s)).map(itemOf).sort(byRank),
-  })).filter((g) => g.item || g.children.length);
-  const rank = (g) => Math.min(...[g.item, ...g.children].filter(Boolean).map((x) => rankOf(x.el)));
-  return groups.sort((a, b) => rank(a) - rank(b) || a.feature.id.localeCompare(b.feature.id));
+  return snap.waiting.map((g) => ({ feature: ids.get(g.feature), item: g.item && itemOf(g.item), children: g.children.map(itemOf) }));
 }
 
 // ツリーと同じ順の、確認待ちの要素の並び。
