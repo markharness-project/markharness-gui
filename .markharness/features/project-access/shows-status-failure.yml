@@ -19,4 +19,4 @@ reviewed:
     targets:
     - path: e2e/project-access.spec.mjs
       keyword: 'shows-status-failure:'
-      fingerprint: 7169d45f91e4661caed7cf241b6e9202248220bf6053c2db0ef833dd7ae1f8a3
+      fingerprint: a5938f81259a7403107205876b949b18a1358dcd5b973824b79cd50f08ab0f67
