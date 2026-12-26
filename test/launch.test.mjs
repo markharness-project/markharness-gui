@@ -75,6 +75,16 @@ test('uses-default-port: ポートの指定が無ければ、28008 で待ち受�
   assert.equal((await fetch('http://127.0.0.1:28008/')).status, 200);
 });
 
+test('uses-given-port: --port で指定した空きポートで、待ち受ける', async () => {
+  const other = createServer();
+  await new Promise((ok) => other.listen(0, '127.0.0.1', ok));
+  const { port } = other.address();
+  await new Promise((ok) => other.close(ok));
+  const g = launch(['--port', String(port), '--no-open'], { cwd: makeProject() });
+  assert.equal(await g.url, `http://127.0.0.1:${port}`);
+  assert.equal((await fetch(`http://127.0.0.1:${port}/`)).status, 200);
+});
+
 test('refuses-bad-arguments: 引数が不正なら、その引数を示して起動しない', async () => {
   const cwd = makeProject();
   for (const [args, shown] of [[['--prot', '1'], '--prot'], [['extra'], 'extra'], [['--port', 'abc'], 'abc'], [['--port', '65536'], '65536'], [['--port', '-1'], '-1'], [['--port'], '--port']]) {

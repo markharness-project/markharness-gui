@@ -1,0 +1,10 @@
+case_uid: 01MAS4SY4ZNVQWYMBFH998FKH8
+case_revision: 8d57b25eed38484576ceb4ac1a4c172051d17c0d692edc924ae79a18056b5567
+feature_uid: 01MAQEHP7K31MATBP8D3KN8TEY
+id: uses-given-port
+title: 指定したポートで待ち受ける
+steps:
+- 対象プロジェクトのルートで、空いているポートを `--port` に指定して、`markharness-gui --no-open` を実行する
+results:
+- 標準出力の URL が、指定したポートになる
+- その URL で、画面が開く

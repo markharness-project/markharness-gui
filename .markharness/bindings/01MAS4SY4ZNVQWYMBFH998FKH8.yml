@@ -1,0 +1,5 @@
+case_uid: 01MAS4SY4ZNVQWYMBFH998FKH8
+mode: automated
+targets:
+- path: test/launch.test.mjs
+  keyword: 'uses-given-port:'
