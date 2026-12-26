@@ -4,6 +4,7 @@ use crate::assets;
 use crate::causes::{Group, waiting};
 use crate::command::Program;
 use crate::history::{Diff, History};
+use crate::http::{self, Reply, Request};
 use crate::status::{Failure, Mark, Raw, Status, StructureError, Unreadable};
 use serde::{Deserialize, Serialize};
 use serde_json::json;
@@ -13,7 +14,6 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex, mpsc};
 use std::time::SystemTime;
-use tiny_http::{Header, Method, Request, Response, Server};
 
 /// ある時点に読み込んだ、対象プロジェクトの内容。読めなければ、status は空になる。
 struct Snapshot {
@@ -293,32 +293,17 @@ impl App {
     }
 }
 
-pub fn serve(app: Arc<App>, listener: TcpListener) -> Result<(), String> {
-    let server = Server::from_listener(listener, None).map_err(|e| e.to_string())?;
-    loop {
-        let request = server
-            .recv()
-            .map_err(|e| format!("待ち受けを続けられません: {e}"))?;
-        let app = Arc::clone(&app);
-        std::thread::spawn(move || {
-            let mut request = request;
-            let reply = answer(&app, &mut request);
-            // 相手が接続を切っていれば、返す先はない。
-            let _ = request.respond(reply);
-        });
-    }
+pub fn serve(app: Arc<App>, listener: &TcpListener) -> Result<(), String> {
+    http::serve(listener, move |request| answer(&app, request))
+        .map_err(|e| format!("待ち受けを続けられません: {e}"))
 }
 
-type Reply = Response<std::io::Cursor<Vec<u8>>>;
-
-fn reply(code: u16, content_type: &str, body: impl Into<Vec<u8>>) -> Reply {
-    let header = |name: &str, value: &str| {
-        Header::from_bytes(name, value).expect("ヘッダーは ASCII だけで書く")
-    };
-    Response::from_data(body)
-        .with_status_code(code)
-        .with_header(header("Content-Type", content_type))
-        .with_header(header("Cache-Control", "no-store"))
+fn reply(code: u16, content_type: &'static str, body: impl Into<Vec<u8>>) -> Reply {
+    Reply {
+        code,
+        content_type,
+        body: body.into(),
+    }
 }
 
 fn reply_json(code: u16, body: &impl Serialize) -> Reply {
@@ -336,29 +321,25 @@ fn reply_error(code: u16, why: &str) -> Reply {
     )
 }
 
-fn answer(app: &App, request: &mut Request) -> Reply {
+fn answer(app: &App, request: &Request) -> Reply {
     // ほかの Web ページが、名前解決を書き換えて要求を送ることがある(DNS リバインディング)。Host で見分ける。
-    let host = header(request, "Host").unwrap_or_default();
+    let host = request.header("Host").unwrap_or_default();
     if ![
         format!("127.0.0.1:{}", app.port),
         format!("localhost:{}", app.port),
     ]
-    .contains(&host)
+    .iter()
+    .any(|h| h == host)
     {
         return reply_error(403, "bad host");
     }
-    let path = request
-        .url()
-        .split('?')
-        .next()
-        .unwrap_or_default()
-        .to_owned();
-    if *request.method() == Method::Post {
+    let path = &*request.path;
+    if request.method == "POST" {
         // ほかの Web ページは、独自ヘッダーを付けた要求を、許可なしには送れない。
-        if header(request, "X-Markharness-Gui").as_deref() != Some("1") {
+        if request.header("X-Markharness-Gui") != Some("1") {
             return reply_error(403, "missing X-Markharness-Gui header");
         }
-        return match &*path {
+        return match path {
             "/api/reload" => reply_json(200, &app.view(&app.reload(), None)),
             "/api/review" => review(app, request),
             _ => reply_error(404, "not found"),
@@ -374,26 +355,18 @@ fn answer(app: &App, request: &mut Request) -> Reply {
     if let Some(uid) = path.strip_prefix("/api/diff/") {
         return diff(app, uid);
     }
-    match assets::find(&path) {
+    match assets::find(path) {
         Some(asset) => reply(200, asset.content_type, asset.body),
         None => reply(404, "text/plain; charset=utf-8", "not found"),
     }
 }
 
-fn header(request: &Request, name: &'static str) -> Option<String> {
-    request
-        .headers()
-        .iter()
-        .find(|h| h.field.equiv(name))
-        .map(|h| h.value.as_str().to_owned())
-}
-
-fn review(app: &App, request: &mut Request) -> Reply {
+fn review(app: &App, request: &Request) -> Reply {
     #[derive(Deserialize)]
     struct Body {
         items: Vec<Item>,
     }
-    let Ok(Body { items }) = serde_json::from_reader(request.as_reader()) else {
+    let Ok(Body { items }) = serde_json::from_slice(&request.body) else {
         return reply_error(400, "bad json");
     };
     if !(1..=1000).contains(&items.len()) || !items.iter().all(Item::is_well_formed) {

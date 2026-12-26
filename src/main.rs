@@ -3,6 +3,7 @@ mod browser;
 mod causes;
 mod command;
 mod history;
+mod http;
 mod server;
 mod status;
 
@@ -72,7 +73,7 @@ fn run(args: Args) -> Result<(), String> {
     if !args.no_open {
         std::thread::spawn(move || browser::open(&url));
     }
-    let ended = server::serve(app, listener);
+    let ended = server::serve(app, &listener);
     cleanup();
     ended
 }
