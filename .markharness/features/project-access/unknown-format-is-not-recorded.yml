@@ -21,4 +21,4 @@ reviewed:
     targets:
     - path: e2e/project-access-format.spec.mjs
       keyword: 'unknown-format-is-not-recorded:'
-      fingerprint: 096f21d77fa21ffa66f04acb0e97c2d476e50cabdda8006d984c9e5d17e6e149
+      fingerprint: c2ae5ddfceaf06ad0f0db9844dad2c53beff8ca9fc1d4d800f9b9d25936f2f5c

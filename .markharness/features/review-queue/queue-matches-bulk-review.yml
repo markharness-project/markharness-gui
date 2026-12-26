@@ -19,7 +19,7 @@ reviewed:
     targets:
     - path: test/review-queue.test.mjs
       keyword: 'queue-matches-bulk-review:'
-      fingerprint: 1e6ea29bafbf7caa7557230fcbbdc907421047b4c5c32368d12d615e90685e48
+      fingerprint: 7d25604365cc0c10cc90cce83659fb3e95e79f2eced80cd7b3fb1f6bfe58fa17
     - path: e2e/review-queue.spec.mjs
       keyword: 'queue-matches-bulk-review:'
       fingerprint: 02a3b48512dd44c933513e4be49d57ca3cf2561500db28adc8f39e9c25c7b7a7

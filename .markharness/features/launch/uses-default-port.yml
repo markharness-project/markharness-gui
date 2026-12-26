@@ -6,3 +6,15 @@ steps:
 - 対象プロジェクトのルートで、`--port` を付けずに、`markharness-gui --no-open` を実行する
 results:
 - '`http://127.0.0.1:28008/` で、画面が開く'
+reviewed:
+  by: M.Yusuke
+  case_revision: e033cf4c4ec1656bf080094024f1281d0ce6ce1129d85e7f06b3ee74a12ad7df
+  feature_uid: 01MAQEHP7K31MATBP8D3KN8TEY
+  feature_description: 0fa4dd42d6a18f9381924263f20877476662ca1a73766ef56f048d4a20fa1779
+  authored_by: ai
+  binding:
+    mode: automated
+    targets:
+    - path: test/launch.test.mjs
+      keyword: 'uses-default-port:'
+      fingerprint: 1a014e9ce0d03567f32ab2d7980d0e448381c4cbe0644aeb9d9000cf6417f1b4

@@ -12,5 +12,11 @@ reviewed:
   by: M.Yusuke
   case_revision: 767e0876155667ab9e7ec67998c186fd7ce6961717ab8b7664a5b0d522c0ce4e
   feature_uid: 01MAQEHP7K31MATBP8D3KN8TEY
-  feature_description: 2f21ea7ebedb739ff192c61cb6b30a18d9adf243154920a47f1c8c5c8f0f560f
+  feature_description: 0fa4dd42d6a18f9381924263f20877476662ca1a73766ef56f048d4a20fa1779
   authored_by: ai
+  binding:
+    mode: automated
+    targets:
+    - path: test/launch.test.mjs
+      keyword: 'refuses-used-port:'
+      fingerprint: 1a014e9ce0d03567f32ab2d7980d0e448381c4cbe0644aeb9d9000cf6417f1b4

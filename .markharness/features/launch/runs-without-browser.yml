@@ -8,3 +8,15 @@ steps:
 results:
 - ブラウザを開けないことと、その理由が、標準エラーに出る
 - 標準出力に出た URL で、画面が開く
+reviewed:
+  by: M.Yusuke
+  case_revision: 298db06cae1e81d0ec634e6ccf9d6483f148e754db7348aa6d8545745e1cb072
+  feature_uid: 01MAQEHP7K31MATBP8D3KN8TEY
+  feature_description: 0fa4dd42d6a18f9381924263f20877476662ca1a73766ef56f048d4a20fa1779
+  authored_by: ai
+  binding:
+    mode: automated
+    targets:
+    - path: test/launch.test.mjs
+      keyword: 'runs-without-browser:'
+      fingerprint: 1a014e9ce0d03567f32ab2d7980d0e448381c4cbe0644aeb9d9000cf6417f1b4
