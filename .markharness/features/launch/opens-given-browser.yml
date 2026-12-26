@@ -1,0 +1,21 @@
+uid: 01MAQYJEMPTJX2MPVSR1W998XF
+id: opens-given-browser
+title: BROWSER が指すプログラムで URL を開く
+authored_by: ai
+steps:
+- 環境変数 `BROWSER` で、プログラムを指す
+- 対象プロジェクトのルートで、`markharness-gui` を実行する
+results:
+- 指したプログラムが、標準出力に出た URL を受け取る
+reviewed:
+  by: M.Yusuke
+  case_revision: 50a3f69a49193a5a82530c74e2e0bf403e143219c091d8db69a0133bc1d5d7c8
+  feature_uid: 01MAQEHP7K31MATBP8D3KN8TEY
+  feature_description: 0fa4dd42d6a18f9381924263f20877476662ca1a73766ef56f048d4a20fa1779
+  authored_by: ai
+  binding:
+    mode: automated
+    targets:
+    - path: test/launch.test.mjs
+      keyword: 'opens-given-browser:'
+      fingerprint: 1a014e9ce0d03567f32ab2d7980d0e448381c4cbe0644aeb9d9000cf6417f1b4

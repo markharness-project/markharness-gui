@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { request } from 'node:http';
+import { connect } from 'node:net';
+import { networkInterfaces } from 'node:os';
 import { parse } from 'yaml';
 import { git } from './helpers.mjs';
 import { serve, closeAll, files, states } from './server.mjs';
@@ -32,7 +34,17 @@ test('only-reviewed-is-written: 差分の表示から記録までを通しても
 
 test('listens-on-loopback: 127.0.0.1 だけで待ち受ける', async () => {
   const s = await serve();
-  assert.equal(s.app.server.address().address, '127.0.0.1');
+  const accepts = (host) => new Promise((ok) => {
+    const c = connect({ host, port: s.port, timeout: 5000 });
+    const done = (yes) => { c.destroy(); ok(yes); };
+    c.once('connect', () => done(true)).once('error', () => done(false)).once('timeout', () => done(false));
+  });
+  // この機械のほかのアドレス。0.0.0.0 や :: で待ち受けていれば、このどれかにつながる。
+  // fe80:: で始まるアドレスは、インターフェースの指定が要るので除く。:: で待ち受けていることは、::1 で分かる。
+  const own = Object.values(networkInterfaces()).flat().filter((a) => !a.scopeid).map((a) => a.address);
+  const others = [...new Set(['127.0.0.2', '::1', ...own])].filter((a) => a !== '127.0.0.1');
+  assert.equal(await accepts('127.0.0.1'), true);
+  assert.deepEqual(await Promise.all(others.map(async (a) => [a, await accepts(a)])), others.map((a) => [a, false]));
 });
 
 test('rejects-other-host: Host が違えば 403 を返し、内容を返さない', async () => {

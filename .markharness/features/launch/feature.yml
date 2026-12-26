@@ -1,0 +1,24 @@
+uid: 01MAQEHP7K31MATBP8D3KN8TEY
+id: launch
+title: 起動
+authored_by: ai
+description: |
+  利用者は、プロジェクトのルートで `markharness-gui` を実行し、そのプロジェクトを既定のブラウザで開く。
+  環境変数 `BROWSER` があれば、GUI は、既定のブラウザの代わりに、それが指すプログラムで開く。
+  ブラウザを開けないときは、GUI は理由を標準エラーに出し、動き続ける。
+  `--no-open` を付けると、GUI は URL の表示だけをする。
+  GUI は、呼び出し元が環境変数 `MARKHARNESS_BIN` で指定した markharness を使う。指定が無ければ、`PATH` の markharness を使う。
+  起動できないときは、GUI は理由を標準エラーに出し、終了コード 2 で終わる。
+  GUI は、親ディレクトリのプロジェクトを探さず、使用中のポートの代わりに別のポートを選ばない。
+satisfies:
+- 01MAQEHP7KECNE3S9K1WE5GMCN
+- 01MAQEHP7K61AKJ1XJQ04W64P7
+- 01MAQEHP7KDPFRG1MCZKZTMC5K
+reviewed:
+  by: M.Yusuke
+  description: 0fa4dd42d6a18f9381924263f20877476662ca1a73766ef56f048d4a20fa1779
+  requirements:
+    01MAQEHP7K61AKJ1XJQ04W64P7: bd219a341c2379d260cdff56ae9880bebad3c724e7cf1b1bf4a43df8775fd98e
+    01MAQEHP7KDPFRG1MCZKZTMC5K: 6ca17ed9714eaede2625308c416344faafbe52434a7d55584941355f902de78b
+    01MAQEHP7KECNE3S9K1WE5GMCN: 68dabf5e34f66186c697f243bdf7b0373a70bc7fcdbf67b981f514ea55b5f560
+  authored_by: ai

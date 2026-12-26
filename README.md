@@ -4,33 +4,61 @@ markharness のテスト知識（要求 → 機能 → Scenario → Binding）�
 
 ## 必要なもの
 
-- Node 24
-- `markharness`。v0.2.1 以降が要る。`PATH` に置くか、`--markharness` か環境変数 `MARKHARNESS_BIN` で実行ファイルを指す。
+- `markharness` v0.2.1 以降
+- Git（`markharness` が確認者名に使う `user.name` を設定しておく）
 - `strictdoc`。プロジェクトが StrictDoc を使うときだけ、`markharness` が呼ぶ。
-- Git（`markharness` が確認者名に使う `user.name`）
+- Chrome か Edge の最新版
+- 導入のときだけ、Rust のツールチェーン
+
+## 導入
+
+このリポジトリのルートで、次を実行します。画面のファイルは実行ファイルに含まれるので、入れたあと、リポジトリは要りません。
+
+```
+cargo install --path . --locked
+```
 
 ## 起動
 
+markharness のプロジェクトのルートで、次を実行します。
+
 ```
-npm install
-npm start -- --project <markharness のプロジェクトのパス> [--markharness <実行ファイル>] [--port 4173]
+markharness-gui
 ```
 
-表示された URL（`http://127.0.0.1:4173/`）をブラウザで開きます。`127.0.0.1` だけで待ち受けます。読み込みのたびに `markharness status --json` を1回呼びます。プロジェクトが StrictDoc を使うと、数秒かかります。
+URL（`http://127.0.0.1:28008/`）を表示し、既定のブラウザで開きます。Ctrl+C で止めます。
+
+| 引数 | 意味 |
+| --- | --- |
+| `--project <パス>` | 今いるディレクトリの代わりに開く、プロジェクトのルート |
+| `--port <番号>` | 待ち受けるポート。既定は 28008。2つのプロジェクトを同時に開くときは、別のポートを指定する。0 なら、OS が選ぶ空きポートを使う |
+| `--no-open` | ブラウザを開かず、URL の表示だけをする |
+
+| 環境変数 | 意味 |
+| --- | --- |
+| `MARKHARNESS_BIN` | 使う `markharness` の実行ファイル。無ければ、`PATH` から探す |
+| `BROWSER` | 既定のブラウザの代わりに、URL を開くプログラム。引数は付けられない |
+
+起動できないときは、理由を標準エラーに出し、終了コード 2 で終わります。
+
+`127.0.0.1` だけで待ち受けます。読み込みのたびに `markharness status --json` を1回呼びます。プロジェクトが StrictDoc を使うと、数秒から十数秒かかります。
 
 最初の画面は確認待ちです。要素ごとに、最後に確認したときの内容と今の内容の差分が出ます。見た要素に「Viewed」の印を付け、「Viewed の n 件を確認する」を押すと、印を付けた要素だけを記録します。確認したときの内容は、過去の版を OS の一時ディレクトリに取り出して `markharness status --json` を呼んで求めるので、最初の1件は数秒から数十秒かかります。
 
-Viewed の印はブラウザの localStorage に置きます。サーバーを起動し直しても残ります。localStorage はアドレスごとに分かれるので、`127.0.0.1` で付けた印は `localhost` で開くと見えません。同じアドレスで開いてください。
+Viewed の印はブラウザの localStorage に置きます。GUI を起動し直しても残ります。localStorage はアドレスごとに分かれるので、ポートを変えるか、`localhost` で開くと、`127.0.0.1:28008` で付けた印は見えません。同じアドレスで開いてください。
 
 画面の用語は `public/labels.js` の表にあります。「確認」を「承認」にするには、その表の `TERM` を書き換えます。
 
 ## テスト
 
-どちらも、テスト用の小さなプロジェクトを OS の一時ディレクトリに作って使います。作り方は `test/helpers.mjs` の `buildFixture` にあります。要求・機能・Scenario の宣言を `markharness` の `init`・`apply`・`bind`・`review`・`build` に通して作るので、確認待ちや要再確認の状態も `markharness` 自身が作ります。ほかのリポジトリのデータは使いません。必要なのは `markharness` の実行ファイルと git だけです。実行ファイルは `PATH` から探します。別の場所にあるときは `MARKHARNESS_BIN` で指します。
+どちらも、テスト用の小さなプロジェクトを OS の一時ディレクトリに作って使います。作り方は `test/helpers.mjs` の `buildFixture` にあります。要求・機能・Scenario の宣言を `markharness` の `init`・`apply`・`bind`・`review`・`build` に通して作るので、確認待ちや要再確認の状態も `markharness` 自身が作ります。ほかのリポジトリのデータは使いません。必要なのは、Node 24、Rust のツールチェーン、`markharness` の実行ファイル、git です。`markharness` は `PATH` から探します。別の場所にあるときは `MARKHARNESS_BIN` で指します。
 
 ```
+npm install     # 最初の1回だけ
 npm test        # node:test
-npm run e2e     # Playwright（システムの Chrome を使う）。docs/evidence/ にスクリーンショットを書く（git の管理外）
+npm run e2e     # Playwright（システムの Chrome と Edge を使う）。docs/evidence/ にスクリーンショットを書く（git の管理外）
 ```
+
+テストは、GUI を別プロセスとして起動し、外から見える動きだけを確かめます。どちらのコマンドも、先に `cargo build` を実行し、できた実行ファイルを起動します。環境変数 `MARKHARNESS_GUI_BIN` で実行ファイルを指すと、代わりに、それを起動します。
 
 Scenario を検証するテストの名前は `<Scenario の表示 ID>:` で始め、これを `markharness bind` のキーワードにします。

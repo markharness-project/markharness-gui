@@ -6,9 +6,8 @@ test-results/
 playwright-report/
 docs/evidence/
 
-# Tauri のビルド出力
-src-tauri/target/
-src-tauri/gen/
+# ビルドの出力
+target/
 
 # 作業記録（コミットしない）
 .audit/

@@ -1,0 +1,21 @@
+uid: 01MAQYEQH11DJPJWM2H72K3W9Q
+id: refuses-bad-arguments
+title: 引数が不正なら起動しない
+authored_by: ai
+steps:
+- 対象プロジェクトのルートで、`markharness-gui` に、未知の引数か、不正なポート番号を付けて実行する
+results:
+- 不正な引数が、標準エラーに出る
+- 終了コードは 2 である
+reviewed:
+  by: M.Yusuke
+  case_revision: 4cb5f6495b5eb4aeb67a200fe75046b3a13f5f0e81f9463be7aeadd4185450a1
+  feature_uid: 01MAQEHP7K31MATBP8D3KN8TEY
+  feature_description: 0fa4dd42d6a18f9381924263f20877476662ca1a73766ef56f048d4a20fa1779
+  authored_by: ai
+  binding:
+    mode: automated
+    targets:
+    - path: test/launch.test.mjs
+      keyword: 'refuses-bad-arguments:'
+      fingerprint: 1a014e9ce0d03567f32ab2d7980d0e448381c4cbe0644aeb9d9000cf6417f1b4

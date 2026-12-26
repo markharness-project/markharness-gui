@@ -1,0 +1,17 @@
+uid: 01MAQYJEMPBQ9330QB1PKW4785
+id: opens-default-browser
+title: 既定のブラウザで URL を開く
+authored_by: ai
+steps:
+- 環境変数 `BROWSER` を消す
+- 対象プロジェクトのルートで、`markharness-gui` を実行する
+results:
+- 標準出力に出た URL が、OS の既定のブラウザで開く
+reviewed:
+  by: M.Yusuke
+  case_revision: 68c6f8e39316e55b03b0bdd89ce12d8766a0050784317b7a9e0300455f85947e
+  feature_uid: 01MAQEHP7K31MATBP8D3KN8TEY
+  feature_description: 0fa4dd42d6a18f9381924263f20877476662ca1a73766ef56f048d4a20fa1779
+  authored_by: ai
+  binding:
+    mode: manual

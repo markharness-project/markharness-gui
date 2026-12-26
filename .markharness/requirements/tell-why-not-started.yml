@@ -1,0 +1,6 @@
+uid: 01MAQEHP7KDPFRG1MCZKZTMC5K
+id: tell-why-not-started
+status: accepted
+origin: 利用者との会話(2026-12-26)
+statement: |
+  起動できないときは、その理由を示し、失敗を終了コードで呼び出し元に伝えること。

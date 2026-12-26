@@ -6,5 +6,9 @@ export default defineConfig({
   workers: 1,
   expect: { timeout: 60_000 },
   reporter: 'list',
-  use: { channel: 'chrome', viewport: { width: 1400, height: 900 }, actionTimeout: 60_000 },
+  projects: [
+    { name: 'chrome', use: { channel: 'chrome' } },
+    { name: 'edge', use: { channel: 'msedge' } },
+  ],
+  use: { viewport: { width: 1400, height: 900 }, actionTimeout: 60_000 },
 });

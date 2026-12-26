@@ -1,0 +1,22 @@
+uid: 01MAQYEQH1SH32ZMF83YD1K9QV
+id: finds-markharness-in-path
+title: MARKHARNESS_BIN が無ければ PATH の markharness を使う
+authored_by: ai
+steps:
+- 環境変数 `MARKHARNESS_BIN` を消し、`PATH` に markharness を置く
+- 対象プロジェクトのルートで、`markharness-gui --no-open` を実行する
+- 標準出力に出た URL を、ブラウザで開く
+results:
+- '`PATH` の markharness が呼ばれる'
+reviewed:
+  by: M.Yusuke
+  case_revision: 8b34dab713ed5bfd87a1d27314575088ab6134477982c75ce2f9ee2e00dadaf6
+  feature_uid: 01MAQEHP7K31MATBP8D3KN8TEY
+  feature_description: 0fa4dd42d6a18f9381924263f20877476662ca1a73766ef56f048d4a20fa1779
+  authored_by: ai
+  binding:
+    mode: automated
+    targets:
+    - path: test/launch.test.mjs
+      keyword: 'finds-markharness-in-path:'
+      fingerprint: 1a014e9ce0d03567f32ab2d7980d0e448381c4cbe0644aeb9d9000cf6417f1b4

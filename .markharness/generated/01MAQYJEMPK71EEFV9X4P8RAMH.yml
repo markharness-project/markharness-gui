@@ -1,0 +1,11 @@
+case_uid: 01MAQYJEMPK71EEFV9X4P8RAMH
+case_revision: 298db06cae1e81d0ec634e6ccf9d6483f148e754db7348aa6d8545745e1cb072
+feature_uid: 01MAQEHP7K31MATBP8D3KN8TEY
+id: runs-without-browser
+title: ブラウザを開けなくても GUI は動き続ける
+steps:
+- 環境変数 `BROWSER` で、存在しないファイルを指す
+- 対象プロジェクトのルートで、`markharness-gui` を実行する
+results:
+- ブラウザを開けないことと、その理由が、標準エラーに出る
+- 標準出力に出た URL で、画面が開く

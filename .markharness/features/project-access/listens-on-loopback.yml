@@ -18,4 +18,4 @@ reviewed:
     targets:
     - path: test/project-access.test.mjs
       keyword: 'listens-on-loopback:'
-      fingerprint: d4f26b46b82c6625b360f8c146b9988357224cde5a6d9e1d1d87c955c4731d02
+      fingerprint: f8a08332a993ba86b4e00db8558121b53ddc1a05cf9bbf43033188f6baeaf571

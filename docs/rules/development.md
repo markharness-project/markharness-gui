@@ -89,8 +89,8 @@
 
 ## 完了の確認
 
-- 確認のコマンド: `npm test`、`npm run e2e`
-- 動作確認の方法: `npm start -- --project <パス>` で起動し、ブラウザで Scenario を動かす
+- 確認のコマンド: `cargo fmt --check`、`cargo clippy --all-targets -- -D warnings`、`npm test`、`npm run e2e`
+- 動作確認の方法: `cargo run -- --project <パス>` で起動し、ブラウザで Scenario を動かす
 - 上の2つが未定なら、技術構成が決まったあとの最初の実装で埋める。同じ PR で、`.github/PULL_REQUEST_TEMPLATE.md` の「コードを変えたとき」に確認のコマンドを書き、版を確認する方法があれば、`.github/ISSUE_TEMPLATE/bug_report.yml` にバージョン欄を足す。
 - 完了は、Scenario を実際に動かして確かめて判断する。チケットでは、チケットが指す Scenario と、チケットで書いた Scenario を確かめる。「このチケットで書く Scenario」が残っているチケットは、完了にしない。テストが通っただけで完了にしない。
 

@@ -21,4 +21,4 @@ reviewed:
     targets:
     - path: test/review-diff.test.mjs
       keyword: 'diff-uses-reviewed-version:'
-      fingerprint: b58b4214a49091f9aa14dd82d7a504000ba7b0e03edd9573b65f34c955294910
+      fingerprint: 0583ceddda084353518b6e8abcfd65ea8dcf5e8be065935e86f122f11b384145

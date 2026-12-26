@@ -1,0 +1,5 @@
+case_uid: 01MAQYEQH1SH32ZMF83YD1K9QV
+mode: automated
+targets:
+- path: test/launch.test.mjs
+  keyword: 'finds-markharness-in-path:'

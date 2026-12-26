@@ -1,0 +1,21 @@
+uid: 01MAQEHP7KH2JBRBE223EDCRZ1
+id: opens-current-directory
+title: 今いるディレクトリのプロジェクトを開く
+authored_by: ai
+steps:
+- 対象プロジェクトのルートで、`markharness-gui --no-open` を実行する
+- 標準出力に出た URL を、ブラウザで開く
+results:
+- 今いるディレクトリのプロジェクトの内容が出る
+reviewed:
+  by: M.Yusuke
+  case_revision: 4bcd1b2dc4910c2acfcf676ceb0efba032dc7b623f496f86b9f60dab3dace170
+  feature_uid: 01MAQEHP7K31MATBP8D3KN8TEY
+  feature_description: 0fa4dd42d6a18f9381924263f20877476662ca1a73766ef56f048d4a20fa1779
+  authored_by: ai
+  binding:
+    mode: automated
+    targets:
+    - path: e2e/launch.spec.mjs
+      keyword: 'opens-current-directory:'
+      fingerprint: 7dae6f577abe9f856e6d497f08d27a1bc3e363f800e9c28182b80058c586d3ce

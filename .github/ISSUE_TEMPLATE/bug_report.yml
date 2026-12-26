@@ -33,6 +33,14 @@ body:
       render: text
     validations:
       required: true
+  - type: textarea
+    id: version
+    attributes:
+      label: バージョン
+      description: "`markharness-gui --version` と `markharness --version` の出力を貼ってください。"
+      render: text
+    validations:
+      required: true
   - type: input
     id: os
     attributes:

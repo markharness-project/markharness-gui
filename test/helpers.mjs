@@ -1,7 +1,9 @@
 import { execFileSync, spawnSync } from 'node:child_process';
 import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { stringify } from 'yaml';
 
 export const BIN = process.env.MARKHARNESS_BIN ?? 'markharness';
@@ -88,9 +90,10 @@ function buildFixture(dir) {
   git(dir, 'commit', '--quiet', '-m', 'fixture');
 }
 
+// テストが使う一時ディレクトリは、GUI のものも含めて、すべて root の下に作る。
+let root = null;
+export const tempDir = () => mkdtempSync(join(root ??= mkdtempSync(join(tmpdir(), 'mhgui-test-')), 'd-'));
 let fixture = null;
-const made = [];
-const tempDir = () => { const d = mkdtempSync(join(tmpdir(), 'mhgui-')); made.push(d); return d; };
 
 // UID は apply のたびに変わるので、データは1回だけ作り、テストには複製を渡す。
 export function makeProject(prepare = () => {}) {
@@ -100,7 +103,26 @@ export function makeProject(prepare = () => {}) {
   prepare(dir);
   return dir;
 }
-export const cleanup = () => { fixture = null; made.splice(0).forEach((d) => rmSync(d, { recursive: true, force: true, maxRetries: 3 })); };
+
+// GUI を止めても、GUI が起動した git と markharness は少しの間動き続け、ファイルを使っていて消せないことがある。
+// 消せるまで呼び直す。
+export const cleanup = async () => {
+  if (root) await rm(root, { recursive: true, force: true, maxRetries: 20, retryDelay: 100 });
+  root = fixture = null;
+};
+
+// 偽の markharness。env を GUI に渡す。返す内容は、set でテストの途中でも変えられる。
+// - {}: 本物の出力をそのまま返す。
+// - { format: { format_version: 999 } }: 本物の status --json の版だけを替える。{ format: {} } は、版を消す。
+// - { status }: status --json の出力として、status を返す。
+// - { log }: ほかと組み合わせる。呼ばれた実行ファイルのパスを、1行ずつ log に足す。
+export function fakeMarkharness(initial = {}) {
+  const file = join(tempDir(), 'fake.json');
+  const set = (reply) => writeFileSync(file, JSON.stringify({ real: BIN, ...reply }));
+  set(initial);
+  const shim = pathToFileURL(join(import.meta.dirname, 'fake-markharness-shim.mjs')).href;
+  return { set, env: { MARKHARNESS_BIN: process.execPath, NODE_OPTIONS: `--import=${shim}`, MHGUI_TEST_FAKE: file } };
+}
 
 export function bulkReviewTargets(flag, prepare) {
   const dir = makeProject(prepare);

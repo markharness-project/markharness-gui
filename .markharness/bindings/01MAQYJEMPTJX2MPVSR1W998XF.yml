@@ -1,0 +1,5 @@
+case_uid: 01MAQYJEMPTJX2MPVSR1W998XF
+mode: automated
+targets:
+- path: test/launch.test.mjs
+  keyword: 'opens-given-browser:'

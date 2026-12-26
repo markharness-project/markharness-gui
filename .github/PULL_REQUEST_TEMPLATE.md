@@ -17,6 +17,7 @@
 
 コードを変えたとき(該当しなければ、この節を消す):
 
+- [ ] `cargo fmt --check` と `cargo clippy --all-targets -- -D warnings` が通る
 - [ ] `npm test` が通る
 - [ ] `npm run e2e` が通る
 - [ ] 足した・変えた振る舞いを、要求と Scenario に書き、`markharness review` と `markharness bind` を済ませた
