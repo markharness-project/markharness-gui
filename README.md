@@ -62,3 +62,7 @@ npm run e2e     # Playwright（システムの Chrome と Edge を使う）。do
 テストは、GUI を別プロセスとして起動し、外から見える動きだけを確かめます。どちらのコマンドも、先に `cargo build` を実行し、できた実行ファイルを起動します。環境変数 `MARKHARNESS_GUI_BIN` で実行ファイルを指すと、代わりに、それを起動します。
 
 Scenario を検証するテストの名前は `<Scenario の表示 ID>:` で始め、これを `markharness bind` のキーワードにします。
+
+## ライセンス
+
+MIT または Apache-2.0 のどちらかを選べます([LICENSE-MIT](LICENSE-MIT)、[LICENSE-APACHE](LICENSE-APACHE))。
