@@ -17,6 +17,10 @@ test('shows-status-failure: status の失敗とその理由を出す', async ({ 
 test('reload-runs-once: 再読み込みは一度に1回だけ走る', async ({ page, open }) => {
   const g = await open();
   await g.diffsLoaded();
+  // 続けて押し終わるまで、再読み込みを終わらせない。
+  let finish;
+  const pressed = new Promise((ok) => (finish = ok));
+  await page.route('**/api/reload', async (r) => { await pressed; await r.continue(); });
   const reloads = [];
   page.on('request', (r) => { if (r.url().endsWith('/api/reload')) reloads.push(r); });
   const button = page.getByRole('button', { name: '再読み込み' });
@@ -25,6 +29,7 @@ test('reload-runs-once: 再読み込みは一度に1回だけ走る', async ({ p
   await button.click({ force: true });
   await button.click({ force: true });
   await expect(page.locator('main .loading')).toHaveCount(1);
+  finish();
   await expect(page.locator('main[data-ready=true]')).toBeVisible();
   await expect(button).toBeEnabled();
   await expect(page.locator('main .loading')).toHaveCount(0);
