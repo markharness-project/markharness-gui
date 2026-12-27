@@ -1,10 +1,14 @@
 # markharness-gui
 
-markharness のテスト知識（要求 → 機能 → Scenario → Binding）をブラウザで閲覧し、`markharness review <UID>` を呼んで「確認」を記録する、ローカル単一ユーザー向けの Web アプリです。仕様、用語、判断の理由の場所は、[AGENTS.md](AGENTS.md) にあります。
+markharness のテスト知識（要求 → 機能 → Scenario → Binding）をブラウザで閲覧し、`markharness review <UID>` を呼んで「確認」を記録する、ローカル単一ユーザー向けの Web アプリです。
+
+本体（[markharness](https://github.com/markharness-project/markharness)）とは別の実行ファイル `markharness-gui` で、本体の `markharness gui` から起動されることを前提に作っています。`gui` コマンドは、本体にまだありません（[markharness#20](https://github.com/markharness-project/markharness/issues/20)）。それまでは、`markharness-gui` を直接実行します。
+
+仕様、用語、判断の理由の場所は、[AGENTS.md](AGENTS.md) にあります。
 
 ## 必要なもの
 
-- `markharness` v0.2.1 以降
+- `markharness` v0.2.1 以降。GUI には含まれないので、別に導入する
 - Git（`markharness` が確認者名に使う `user.name` を設定しておく）
 - `strictdoc`。プロジェクトが StrictDoc を使うときだけ、`markharness` が呼ぶ。
 - Chrome か Edge の最新版
@@ -12,10 +16,10 @@ markharness のテスト知識（要求 → 機能 → Scenario → Binding）�
 
 ## 導入
 
-このリポジトリのルートで、次を実行します。画面のファイルは実行ファイルに含まれるので、入れたあと、リポジトリは要りません。
+次を実行します。画面のファイルは実行ファイルに含まれるので、リポジトリを手元に置く必要はありません。
 
 ```
-cargo install --path . --locked
+cargo install --git https://github.com/markharness-project/markharness-gui.git --locked
 ```
 
 ## 起動
@@ -36,10 +40,20 @@ URL（`http://127.0.0.1:28008/`）を表示し、既定のブラウザで開き�
 
 | 環境変数 | 意味 |
 | --- | --- |
-| `MARKHARNESS_BIN` | 使う `markharness` の実行ファイル。無ければ、`PATH` から探す |
+| `MARKHARNESS_BIN` | 使う `markharness` の実行ファイル。無ければ、`PATH` から探す。引数では指定できない |
 | `BROWSER` | 既定のブラウザの代わりに、URL を開くプログラム。引数は付けられない |
 
-起動できないときは、理由を標準エラーに出し、終了コード 2 で終わります。
+### 本体から呼び出すときの約束
+
+本体などのプログラムから `markharness-gui` を起動するときは、次を当てにできます。
+
+- **対象プロジェクト:** 今いるディレクトリを開きます。親ディレクトリのプロジェクトは探しません。
+- **使う markharness:** 呼び出し元は、`MARKHARNESS_BIN` に自分の実行ファイルのパスを入れて、使う版を指定します。GUI は、読み込みにも記録にも、それだけを使います。
+- **標準出力:** 待ち受けを始めたら、URL を1行だけ出します。最初の読み込みの終わりは待ちません。
+- **標準エラー:** 起動できない理由と、ブラウザを開けない理由を出します。ブラウザを開けなくても、GUI は動き続けます。
+- **終了コード:** 起動できないときと、待ち受けを続けられなくなったときは 2 です。Ctrl+C で止めると 130 です。どちらも無ければ、動き続けます。
+
+## 画面と動き
 
 `127.0.0.1` だけで待ち受けます。読み込みのたびに `markharness status --json` を1回呼びます。プロジェクトが StrictDoc を使うと、数秒から十数秒かかります。
 
@@ -47,7 +61,7 @@ URL（`http://127.0.0.1:28008/`）を表示し、既定のブラウザで開き�
 
 Viewed の印はブラウザの localStorage に置きます。GUI を起動し直しても残ります。localStorage はアドレスごとに分かれるので、ポートを変えるか、`localhost` で開くと、`127.0.0.1:28008` で付けた印は見えません。同じアドレスで開いてください。
 
-画面の用語は `public/labels.js` の表にあります。「確認」を「承認」にするには、その表の `TERM` を書き換えます。
+画面の用語は `public/labels.js` の表にあります。「確認」を「承認」にするには、このリポジトリを取得して表の `TERM` を書き換え、`cargo install --path . --locked` で入れ直します。
 
 ## テスト
 
