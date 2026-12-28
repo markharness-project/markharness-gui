@@ -13,6 +13,7 @@ markharness-gui は、markharness のテスト知識を、ブラウザで扱う�
 - 仕様を決める、チケットを作る、ファイルを変更する、コミットする、PR を作る、レビューするときは、先に `docs/rules/development.md` を読み、従う。
 - 文章(文書・ADR・コメント・PR の説明)を書くときは、先に `docs/rules/writing.md` を読み、従う。
 - ADR を追加・編集・削除するときは、先に `docs/rules/adr.md` を読み、従う。
+- 公開 API か画面の振る舞いを変える、直す、またはリリースするときは、先に `docs/rules/release.md` を読み、従う。
 - 用語は `GLOSSARY.md` を使う。新しい用語を決めたら、そこに書く。
 
 ## AGENTS.md の運用ルール

@@ -1,6 +1,5 @@
 {
   "name": "markharness-gui",
-  "version": "0.1.0",
   "private": true,
   "type": "module",
   "description": "markharness-gui のテスト",

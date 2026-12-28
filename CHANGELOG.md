@@ -1,0 +1,16 @@
+# CHANGELOG
+
+markharness-gui の変更の記録。書き方は [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) に従い、版は [Semantic Versioning 2.0.0](https://semver.org/) に従う。0.x の間の番号の上げ方と、記録の約束は、[版とリリースのルール](docs/rules/release.md) に書く。
+
+## [Unreleased]
+
+最初のリリース。markharness v0.2.1 以降が必要である。
+
+### Added
+
+- 起動: `markharness-gui` で、今いるディレクトリのプロジェクトを、既定のブラウザに開く。引数 `--project`、`--port`(既定は 28008)、`--no-open` を持つ。起動できないときは、理由を示し、終了コード2を返す。
+- 環境変数: `MARKHARNESS_BIN` で使う markharness を、`BROWSER` で URL を開くプログラムを指定できる。
+- 関係グラフ: 要求、Feature、Scenario、Binding のつながりをたどり、選んだ要素の上流と下流を示す。
+- 確認待ちの一覧: 確認待ちの要素を Feature ごとにまとめ、原因の種類の順に並べる。表示 ID とファイルで絞り込める。
+- 差分: 最後に確認したときの内容と、今の内容の違いを示す。
+- 確認の記録: Viewed の印を付けた要素だけを、`markharness review` でまとめて記録する。関係グラフからは、1件ずつ記録できる。
