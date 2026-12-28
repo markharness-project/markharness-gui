@@ -4,6 +4,7 @@ mod causes;
 mod command;
 mod history;
 mod http;
+mod problem;
 mod server;
 mod status;
 

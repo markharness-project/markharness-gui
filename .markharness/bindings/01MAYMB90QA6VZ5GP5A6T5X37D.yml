@@ -1,0 +1,5 @@
+case_uid: 01MAYMB90QA6VZ5GP5A6T5X37D
+mode: automated
+targets:
+- path: e2e/screen-language.spec.mjs
+  keyword: 'only-gui-text-switches:'

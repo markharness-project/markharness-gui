@@ -1,7 +1,11 @@
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { fakeMarkharness } from './helpers.mjs';
 import { serve, closeAll } from './server.mjs';
+import { ja } from '../public/ja.js';
+import { en } from '../public/en.js';
+import { markDetail } from '../public/marks.js';
 
 after(closeAll);
 
@@ -34,23 +38,35 @@ const status = {
   }],
 };
 
-// 作った出力を偽の markharness に返させ、GUI が付けた札を取る。
-const marks = async () => (await serve(undefined, fakeMarkharness({ status }).env)).snap.marks;
+// 作った出力を偽の markharness に返させ、GUI が付けた札と、画面に出す説明を取る。
+const marks = async (labels) => {
+  const { snap } = await serve(undefined, fakeMarkharness({ status }).env);
+  const ids = new Map([...snap.requirements, ...snap.features, ...snap.scenarios].map((e) => [e.uid, e.id]));
+  return (uid) => snap.marks[uid].map((m) => [m.name, markDetail(m, ids, labels)]);
+};
 
 test('同じ状態の原因は1つの札にまとめ、UID は表示 ID にして説明に並べる', async () => {
-  const m = await marks();
-  assert.deepEqual(m[F], [
-    { name: 'suspect', detail: '要求 req-a の本文が、確認時と違う、要求 req-b の本文が、確認時と違う' },
-    { name: 'dangling', detail: `要求 ${GONE}（存在しない） が rejected か、存在しない` },
-    { name: 'unguaranteed', detail: 'Scenario scn に検証手段の宣言が無い' },
+  const of = await marks(ja);
+  assert.deepEqual(of(F), [
+    ['suspect', '要求 req-a の本文が、確認時と違う、要求 req-b の本文が、確認時と違う'],
+    ['dangling', `要求 ${GONE}（存在しない） が rejected か、存在しない`],
+    ['unguaranteed', 'Scenario scn に検証手段の宣言が無い'],
   ]);
-  assert.deepEqual(m[S].map((x) => x.name), ['unreviewed', 'binding_stale']);
-  assert.equal(m[S][0].detail, '検証手段の種別が、確認時の undeclared から automated に変わった、検証先 tests/a.js の内容が、確認時と違う');
-  assert.equal(m[S][1].detail, 'tests/a.js#k: キーワードが見つからない');
+  assert.deepEqual(of(S), [
+    ['unreviewed', '検証手段の種別が、確認時の undeclared から automated に変わった、検証先 tests/a.js の内容が、確認時と違う'],
+    ['binding_stale', 'tests/a.js#k: キーワードが見つからない'],
+  ]);
 });
 
 test('札の無い要素も、空の札の配列を持つ', async () => {
-  const m = await marks();
-  assert.deepEqual(m[R2], []);
-  assert.deepEqual(m[R1], [{ name: 'accepted_with_unknowns', detail: null }]);
+  const of = await marks(en);
+  assert.deepEqual(of(R2), []);
+  assert.deepEqual(of(R1), [['accepted_with_unknowns', '']]);
+});
+
+test('日本語と英語の文言は、同じ鍵を持ち、英語の文言に日本語の字が無い', () => {
+  const shape = (v) => (v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, shape(v[k])])) : typeof v);
+  assert.deepEqual(shape(en), shape(ja));
+  const source = readFileSync(new URL('../public/en.js', import.meta.url), 'utf8').replace(/^\s*\/\/.*$/gm, '');
+  assert.doesNotMatch(source, /[\u3000-\u30ff\u4e00-\u9fff\uff00-\uffef]/);
 });

@@ -1,0 +1,11 @@
+case_uid: 01MAYMB90QJD5KD846J8V5XZK9
+case_revision: 4403f0203691fbf92a71ae53fd7332f28ae46aa3263a451da35e01111becb8ce
+feature_uid: 01MAYKS5ESJA3E885WP4QHFFKS
+id: chosen-language-is-kept
+title: 選んだ言語は、開き直しても、別のプロジェクトでも使う
+steps:
+- 第1言語が日本語のブラウザで画面を開き、英語を選ぶ
+- ページを開き直す
+- GUI を止め、同じアドレスで別のプロジェクトを開く
+results:
+- 開き直したページも、別のプロジェクトの画面も、英語で出る

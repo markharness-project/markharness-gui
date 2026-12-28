@@ -1,0 +1,5 @@
+case_uid: 01MAYMB90QDARRJZVDR40BVY0V
+mode: automated
+targets:
+- path: e2e/screen-language.spec.mjs
+  keyword: 'first-language-from-browser:'

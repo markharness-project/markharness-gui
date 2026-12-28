@@ -1,0 +1,24 @@
+uid: 01MAYMB90QA6VZ5GP5A6T5X37D
+id: only-gui-text-switches
+title: GUI の文言だけが切り替わる
+authored_by: ai
+steps:
+- 日本語を含まないプロジェクトを英語の画面で開き、確認待ち、重ねたグラフ、関係グラフの詳細を見る
+- 日本語で書かれたプロジェクトを英語の画面で開き、差分と詳細を見る
+- 対象プロジェクトに構造エラーを作り、再読み込みする
+results:
+- 日本語を含まないプロジェクトの画面に、言語の選択のほかに日本語が出ない
+- 日本語で書かれたプロジェクトの内容は、日本語のまま出る
+- markharness が返したエラーの文は、どちらの言語でも同じである
+reviewed:
+  by: M.Yusuke
+  case_revision: 90e62c0a71cb1f06b285ba986419283adcf77ec047375f40109d6f1e6dd35cba
+  feature_uid: 01MAYKS5ESJA3E885WP4QHFFKS
+  feature_description: fc305887a9509c07ad4b0e346c44c0d115db712484508154a80a8f11444f6e7f
+  authored_by: ai
+  binding:
+    mode: automated
+    targets:
+    - path: e2e/screen-language.spec.mjs
+      keyword: 'only-gui-text-switches:'
+      fingerprint: f04302ab250a0b206b232d247dd39ba1f2538a2c4dd199a1fc077feff83a9bc1

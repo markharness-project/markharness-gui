@@ -9,6 +9,7 @@
 
 use crate::causes::{Key, keys_of};
 use crate::command::{Program, Stoppable};
+use crate::problem::Problem;
 use crate::status::{self, Binding, Content, Element, Status, Unreadable};
 use serde::Serialize;
 use serde_json::Value;
@@ -66,29 +67,10 @@ struct Line {
 struct UnreadableVersion {
     at: String,
     #[serde(flatten)]
-    why: VersionError,
+    why: Problem,
 }
 
-#[derive(Clone, Serialize)]
-struct VersionError {
-    #[serde(skip_serializing_if = "Option::is_none")]
-    errors: Option<usize>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    path: Option<String>,
-    message: String,
-}
-
-impl VersionError {
-    fn new(message: &str) -> Self {
-        Self {
-            errors: None,
-            path: None,
-            message: message.trim().to_owned(),
-        }
-    }
-}
-
-type Version = Arc<Result<Status, VersionError>>;
+type Version = Arc<Result<Status, Problem>>;
 
 /// 項目の基準にする版。
 struct Origin {
@@ -294,7 +276,7 @@ impl History {
         let review = sorted
             .as_deref()
             .and_then(|s| s.lines().next())
-            .ok_or("確認を記録したコミットを、git rev-list で調べられませんでした")?
+            .ok_or("git rev-list could not find the commit that recorded the review")?
             .to_owned();
         let range = format!("{review}..HEAD");
         let mut args = vec![
@@ -337,7 +319,7 @@ impl History {
         v
     }
 
-    fn read_version(&self, rev: &str) -> Result<Status, VersionError> {
+    fn read_version(&self, rev: &str) -> Result<Status, Problem> {
         let clone = self.temp.join("clone");
         if !clone.exists() {
             let args = ["clone", "-q", "--shared", "--no-checkout"].map(std::ffi::OsStr::new);
@@ -345,21 +327,21 @@ impl History {
                 .into_iter()
                 .chain([self.project.as_os_str(), clone.as_os_str()]);
             let done = self.children.run(&self.git, args, &self.temp).ok();
-            done.ok_or_else(|| VersionError::new("git clone に失敗しました"))?;
+            done.ok_or(Problem::GitFailed {
+                command: "git clone",
+            })?;
         }
         let done = self
             .children
             .run(&self.git, ["checkout", "-q", "--force", rev], &clone)
             .ok();
-        done.ok_or_else(|| VersionError::new("git checkout に失敗しました"))?;
+        done.ok_or(Problem::GitFailed {
+            command: "git checkout",
+        })?;
         Status::parse(self.children.run(&self.markharness, status::ARGS, &clone)).map_err(|e| {
             match e {
-                Unreadable::Failed(f) => VersionError::new(&f.message),
-                Unreadable::Structure(errors) => VersionError {
-                    errors: Some(errors.len()),
-                    path: Some(errors[0].path.clone()),
-                    message: errors[0].message.clone(),
-                },
+                Unreadable::Failed(problem) => problem,
+                Unreadable::Structure(errors) => Problem::structure(&errors),
             }
         })
     }
@@ -398,7 +380,7 @@ impl History {
             (Key::Results, Content::Scenario { results, .. }) => lines(results),
             (Key::Feature, Content::Scenario { feature, .. }) => lines([id(feature)]),
             (Key::Mode, Content::Scenario { binding, .. }) => {
-                lines([binding.as_ref().map_or("なし", |b| &b.mode)])
+                lines([binding.as_ref().map_or("undeclared", |b| &b.mode)])
             }
             (Key::Targets, Content::Scenario { binding, .. }) => {
                 let targets = binding.iter().flat_map(|b| &b.targets).flatten();
@@ -422,7 +404,7 @@ impl History {
         let (a, b) = (self.temp.join("before"), self.temp.join("after"));
         std::fs::write(&a, before)
             .and_then(|()| std::fs::write(&b, after))
-            .map_err(|e| format!("一時ファイルを書けません: {e}"))?;
+            .map_err(|e| format!("cannot write a temporary file: {e}"))?;
         let args = [
             "diff",
             "--no-index",
@@ -436,7 +418,7 @@ impl History {
         // 終了コード 1 は、違いがあることを示す。
         match out.code {
             Some(0 | 1) => Ok(parse_hunks(&out.stdout)),
-            _ => Err(format!("git diff に失敗しました: {}", out.stderr.trim())),
+            _ => Err(format!("git diff failed: {}", out.stderr.trim())),
         }
     }
 

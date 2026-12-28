@@ -5,7 +5,8 @@ use crate::causes::{Group, waiting};
 use crate::command::Program;
 use crate::history::{Diff, History};
 use crate::http::{self, Reply, Request};
-use crate::status::{Failure, Mark, Raw, Status, StructureError, Unreadable};
+use crate::problem::Problem;
+use crate::status::{Mark, Raw, Status, StructureError, Unreadable};
 use serde::{Deserialize, Serialize};
 use serde_json::json;
 use std::collections::{BTreeMap, HashMap};
@@ -20,7 +21,7 @@ struct Snapshot {
     loaded_at: String,
     status: Status,
     errors: Vec<StructureError>,
-    failure: Option<Failure>,
+    failure: Option<Problem>,
 }
 
 impl Snapshot {
@@ -52,7 +53,7 @@ struct View<'a> {
     view_keys: BTreeMap<&'a str, String>,
     waiting: Vec<Group<'a>>,
     errors: &'a [StructureError],
-    failure: &'a Option<Failure>,
+    failure: &'a Option<Problem>,
     /// 流している記録の件数。
     #[serde(skip_serializing_if = "Option::is_none")]
     recording: Option<usize>,
@@ -84,8 +85,12 @@ impl Item {
 struct Recorded {
     uid: String,
     outcome: Outcome,
+    /// `markharness review` が返した、失敗の理由。
     #[serde(skip_serializing_if = "Option::is_none")]
     message: Option<String>,
+    /// review を呼ぶ前に分かった、記録できない理由。
+    #[serde(skip_serializing_if = "Option::is_none")]
+    problem: Option<Problem>,
 }
 
 #[derive(Clone, Copy, Serialize)]
@@ -228,16 +233,15 @@ impl App {
         let status = match Status::read(&self.markharness, &self.project) {
             Ok(s) => s,
             Err(why) => {
-                let message = match why {
-                    Unreadable::Structure(_) => {
-                        "構造エラーがあるため、記録しませんでした。".to_owned()
-                    }
-                    Unreadable::Failed(f) => f.message,
+                let problem = match why {
+                    Unreadable::Structure(errors) => Problem::structure(&errors),
+                    Unreadable::Failed(problem) => problem,
                 };
                 let failed = |i: &Item| Recorded {
                     uid: i.uid.clone(),
                     outcome: Outcome::Failed,
-                    message: Some(message.clone()),
+                    message: None,
+                    problem: Some(problem.clone()),
                 };
                 return items.iter().map(failed).collect();
             }
@@ -272,6 +276,7 @@ impl App {
                 uid: uid.to_owned(),
                 outcome,
                 message,
+                problem: None,
             }
         };
         items.iter().map(|i| result(&i.uid)).collect()
@@ -309,11 +314,11 @@ fn reply(code: u16, content_type: &'static str, body: impl Into<Vec<u8>>) -> Rep
 fn reply_json(code: u16, body: &impl Serialize) -> Reply {
     match serde_json::to_vec(body) {
         Ok(bytes) => reply(code, "application/json; charset=utf-8", bytes),
-        Err(e) => reply_error(500, &e.to_string()),
+        Err(e) => reply_error(500, e.to_string()),
     }
 }
 
-fn reply_error(code: u16, why: &str) -> Reply {
+fn reply_error(code: u16, why: impl Serialize) -> Reply {
     reply(
         code,
         "application/json; charset=utf-8",
@@ -377,7 +382,7 @@ fn review(app: &App, request: &Request) -> Reply {
             200,
             &json!({ "results": results, "snapshot": app.view(&snapshot, None) }),
         ),
-        None => reply_error(500, "記録の途中で失敗しました"),
+        None => reply_error(500, Problem::RecordingAborted),
     }
 }
 
@@ -400,6 +405,6 @@ fn diff(app: &App, uid: &str) -> Reply {
                 diff: &diff,
             },
         ),
-        Err(why) => reply_error(500, &why),
+        Err(why) => reply_error(500, why),
     }
 }

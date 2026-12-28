@@ -1,0 +1,5 @@
+case_uid: 01MAYMB90QMJ2N7586TGRZ51PD
+mode: automated
+targets:
+- path: e2e/screen-language.spec.mjs
+  keyword: 'switch-keeps-work:'
