@@ -20,23 +20,6 @@ enum Kind {
     New,
 }
 
-impl Kind {
-    fn label(self) -> &'static str {
-        match self {
-            Self::Statement => "要求の本文",
-            Self::FeatureContent => "機能の内容",
-            Self::FeatureDescription => "機能の説明",
-            Self::Case => "手順と期待結果",
-            Self::Feature => "所属する機能",
-            Self::AuthoredBy => "書き手",
-            Self::Verification => "検証手段",
-            Self::Targets => "検証先",
-            Self::Content => "検証先の内容",
-            Self::New => "新規",
-        }
-    }
-}
-
 /// 差分で比べる項目。
 #[derive(Clone, PartialEq, Eq, Hash)]
 pub enum Key {
@@ -82,7 +65,6 @@ impl Serialize for Key {
 #[derive(Serialize)]
 pub struct Cause {
     id: Kind,
-    label: &'static str,
     keys: Vec<Key>,
 }
 
@@ -122,7 +104,6 @@ pub fn causes_of(el: &Element) -> Vec<Cause> {
         if out.last().is_none_or(|c| c.id != id) {
             out.push(Cause {
                 id,
-                label: id.label(),
                 keys: Vec::new(),
             });
         }
@@ -147,13 +128,23 @@ pub fn keys_of(el: &Element) -> Vec<Key> {
     out
 }
 
+/// review が必ず失敗する理由。
+#[derive(Clone, Copy, Serialize)]
+#[serde(rename_all = "snake_case")]
+enum Blocked {
+    /// 検証先のファイルかキーワードが見つからない。
+    TargetNotFound,
+    /// 満たす要求が存在しない。
+    RequirementMissing,
+}
+
 /// 確認待ちの要素。
 #[derive(Serialize)]
 pub struct Item<'a> {
     uid: &'a str,
     causes: Vec<Cause>,
     /// review が必ず失敗するので、Viewed を付けさせない理由。付けられるなら None。
-    blocked: Option<&'static str>,
+    blocked: Option<Blocked>,
     #[serde(skip)]
     order: Order<'a>,
 }
@@ -214,9 +205,9 @@ fn item<'a>(status: &Status, el: &'a Element) -> Item<'a> {
     }
 }
 
-fn blocked_reason(status: &Status, el: &Element) -> Option<&'static str> {
+fn blocked_reason(status: &Status, el: &Element) -> Option<Blocked> {
     if el.states.iter().any(|s| s.state == "binding_stale") {
-        return Some("検証先のファイルかキーワードが見つからないため、記録できません。");
+        return Some(Blocked::TargetNotFound);
     }
     let missing = |s: &State| {
         s.requirement
@@ -228,7 +219,7 @@ fn blocked_reason(status: &Status, el: &Element) -> Option<&'static str> {
         .iter()
         .any(|s| s.state == "dangling" && missing(s))
     {
-        return Some("満たす要求が存在しないため、記録できません。");
+        return Some(Blocked::RequirementMissing);
     }
     None
 }

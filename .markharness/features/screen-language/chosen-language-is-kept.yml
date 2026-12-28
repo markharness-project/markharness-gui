@@ -1,0 +1,22 @@
+uid: 01MAYMB90QJD5KD846J8V5XZK9
+id: chosen-language-is-kept
+title: 選んだ言語は、開き直しても、別のプロジェクトでも使う
+authored_by: ai
+steps:
+- 第1言語が日本語のブラウザで画面を開き、英語を選ぶ
+- ページを開き直す
+- GUI を止め、同じアドレスで別のプロジェクトを開く
+results:
+- 開き直したページも、別のプロジェクトの画面も、英語で出る
+reviewed:
+  by: M.Yusuke
+  case_revision: 4403f0203691fbf92a71ae53fd7332f28ae46aa3263a451da35e01111becb8ce
+  feature_uid: 01MAYKS5ESJA3E885WP4QHFFKS
+  feature_description: fc305887a9509c07ad4b0e346c44c0d115db712484508154a80a8f11444f6e7f
+  authored_by: ai
+  binding:
+    mode: automated
+    targets:
+    - path: e2e/screen-language.spec.mjs
+      keyword: 'chosen-language-is-kept:'
+      fingerprint: f04302ab250a0b206b232d247dd39ba1f2538a2c4dd199a1fc077feff83a9bc1

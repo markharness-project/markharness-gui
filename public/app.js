@@ -1,4 +1,4 @@
-import { LABELS } from './labels.js';
+import { LABELS, language, chooseLanguage, problemText } from './labels.js';
 import { topbar, graph, graphModal, unreadable } from './views.js';
 import { recording } from './recording.js';
 import { buildGraph } from './graph.js';
@@ -7,8 +7,10 @@ import { viewedStore } from './viewed.js';
 
 const $ = (id) => document.getElementById(id);
 let snap = null;
-let flash = '';
-let lastRecorded = '';
+// 通知とエラーは、文ではなく、文を作る関数で持つ。言語を選び直すと、出ているものも替わる。
+let flash = null;
+let loadError = null;
+let anyRecorded = false;
 let shown = { focus: null, sel: null };
 let loading = false;
 // 確認待ちの画面の状態。印は localStorage、差分は鍵ごとにこのページで覚える。
@@ -20,7 +22,7 @@ let filter = '';
 let running = false;
 const busy = () => running || (snap?.recording ?? 0) > 0;
 
-const ROUTES = [['#/attention', LABELS.attention], ['#/graph', '関係グラフ']];
+const ROUTES = [['#/attention', 'attention'], ['#/graph', 'graph']];
 
 async function call(path, body) {
   const res = await fetch(path, body === undefined ? {} : { method: 'POST', headers: { 'X-Markharness-Gui': '1', 'content-type': 'application/json' }, body: JSON.stringify(body) });
@@ -99,29 +101,34 @@ function reconcile() {
   viewed ??= viewedStore(snap.project);
   if (unreadable(snap)) return;
   const gone = viewed.reconcile(new Map(waitingItems(snap).filter((x) => !x.blocked).map((x) => [x.el.uid, x.key])));
-  if (gone) notices.push(`${LABELS.attention}でなくなった ${gone} 件の印を外しました。`);
+  if (gone) notices.push(() => LABELS.marksRemoved(gone));
 }
 
 function render() {
   const { path, focus, sel } = route();
-  const progress = recording.size ? `${LABELS.recording} ${recording.size} 件` : lastRecorded;
-  $('nav').innerHTML = ROUTES.map(([h, t]) => `<a href="${h}" class="${h === path ? 'on' : ''}">${t}</a>`).join('') + `<span class="note" data-testid="recording">${progress}</span>`;
-  if (!snap) return;
+  const progress = recording.size ? LABELS.recordingCount(recording.size) : anyRecorded ? LABELS.lastRecorded : '';
+  $('nav').innerHTML = ROUTES.map(([h, t]) => `<a href="${h}" class="${h === path ? 'on' : ''}">${LABELS[t]}</a>`).join('') + `<span class="note" data-testid="recording">${progress}</span>`;
+  if (!snap) {
+    $('main').innerHTML = loadError ? errBox(loadError()) : `<p class="loading">${LABELS.firstLoading}</p>`;
+    return;
+  }
   $('top').innerHTML = topbar(snap);
   const reload = $('top').querySelector('[data-reload]');
   reload.disabled = loading;
   reload.setAttribute('aria-busy', String(loading));
+  if (loadError) { $('main').innerHTML = errBox(loadError()); return; }
   const onGraph = path === '#/graph';
   const view = onGraph ? graph(snap, focus, sel) : reviewView(snap, { viewed, diffs, failures, notices, busy: busy(), collapsed: collapsed() });
   if ($('main').querySelector('.rv')) kept = { closed: [...$('main').querySelectorAll('details.card:not([open])')].map((d) => d.dataset.card), lists: [...$('main').querySelectorAll('.rlist, .rcards')].map((x) => x.scrollTop) };
   const pane = $('main').querySelector('.gpane'), body = $('main').querySelector('.pbody');
   const was = { left: pane?.scrollLeft ?? 0, top: pane?.scrollTop ?? 0, body: body?.scrollTop ?? 0, inPanel: !!document.activeElement?.closest('.panel') };
-  $('main').innerHTML = `${flash}${view}`;
+  $('main').innerHTML = `${loading ? loadingLine() : ''}${flash ? errBox(flash()) : ''}${view}`;
   if (!onGraph) {
     for (const d of $('main').querySelectorAll('details.card')) if (kept.closed.includes(d.dataset.card)) d.open = false;
     fitPanes();
-    [...$('main').querySelectorAll('.rlist, .rcards')].forEach((x, i) => { x.scrollTop = kept.lists[i] ?? 0; });
+    // 絞り込みで隠れるカードがあると高さが変わるので、スクロールは絞り込みのあとで戻す。
     applyFilter();
+    [...$('main').querySelectorAll('.rlist, .rcards')].forEach((x, i) => { x.scrollTop = kept.lists[i] ?? 0; });
     fetchDiffs();
   }
   const prev = shown;
@@ -137,27 +144,28 @@ function render() {
     target?.focus({ preventScroll: true });
   }
   renderModal();
-  $('main').dataset.ready = 'true';
+  $('main').dataset.ready = String(!loading);
 }
 
 const box = (cls) => (t) => `<div class="${cls}" data-testid="flash">${t.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}</div>`;
 const errBox = box('err');
+const loadingLine = () => `<p class="loading">${LABELS.loading}</p>`;
 
 async function load(reload) {
   if (loading) return;
   loading = true;
+  loadError = null;
   const button = $('top').querySelector('[data-reload]');
   if (button) { button.disabled = true; button.setAttribute('aria-busy', 'true'); }
   $('main').dataset.ready = 'false';
-  if (snap) $('main').insertAdjacentHTML('afterbegin', '<p class="loading">読み込み中です。</p>');
+  if (snap) $('main').insertAdjacentHTML('afterbegin', loadingLine());
   try {
     const r = reload ? await call('/api/reload', {}) : await call('/api/snapshot');
     if (r.status !== 200) throw new Error(r.json.error);
     snap = r.json;
     reconcile();
   } catch (e) {
-    $('main').innerHTML = errBox(`読み込みに失敗しました\n${e.message}`);
-    return;
+    loadError = () => LABELS.loadFailed(e.message);
   } finally {
     loading = false;
     const done = $('top').querySelector('[data-reload]');
@@ -165,6 +173,7 @@ async function load(reload) {
     done?.setAttribute('aria-busy', 'false');
   }
   render();
+  if (loadError) return;
   // 別のページ（または再読み込みの前のこのページ）が流した記録が終わるまで、読み直す。
   if (snap.recording > 0) setTimeout(() => load(false), 1000);
 }
@@ -182,7 +191,7 @@ function showNode(root, uid) {
 }
 
 document.addEventListener('click', async (ev) => {
-  if (ev.target.closest('[data-reload]')) { flash = ''; notices = []; return load(true); }
+  if (ev.target.closest('[data-reload]')) { flash = null; notices = []; return load(true); }
   // カードの見出しは、矢印のほかを押しても開閉しない。中の ID、リンク、Viewed はそれぞれの動きをする。
   if (ev.target.closest('.card > summary') && !ev.target.closest('[data-fold], button, a, label, input')) ev.preventDefault();
   const dialog = $('graph-modal');
@@ -250,21 +259,24 @@ document.addEventListener('click', async (ev) => {
   const { results, failure } = await send([{ uid, key: snap.viewKeys[uid] }]);
   recording.delete(uid);
   const r = results?.[0];
-  if (failure || r.outcome !== 'recorded') flash = errBox(failure ?? `${LABELS.review.replace('する', '')}を記録しませんでした: ${LABELS.outcomes[r.outcome]}\n${r.message ?? ''}`);
-  else lastRecorded = '直近 1 件を記録しました';
+  if (failure || r.outcome !== 'recorded') flash = failure ?? (() => `${LABELS.notRecorded}: ${LABELS.outcomes[r.outcome]}\n${reasonOf(r)}`);
+  else anyRecorded = true;
   render();
   if (flash) window.scrollTo(0, 0);
 });
+
+// 要素を記録できなかった理由。構造エラーの中身は、同じ画面に出ている。
+const reasonOf = (r) => (r.problem?.kind === 'structure_errors' ? LABELS.blockedByStructureErrors : r.problem ? problemText(r.problem) : r.message ?? '');
 
 // 記録を頼み、結果と新しい内容を受け取る。
 async function send(items) {
   try {
     const r = await call('/api/review', { items });
-    if (r.status !== 200) return { failure: `${LABELS.review.replace('する', '')}を記録しませんでした (${r.status})\n${r.json.error}` };
+    if (r.status !== 200) return { failure: () => `${LABELS.notRecorded} (${r.status})\n${problemText(r.json.error)}` };
     if (r.json.snapshot.loadedAt > snap.loadedAt) snap = { ...r.json.snapshot, recording: 0 };
     return { results: r.json.results };
   } catch (e) {
-    return { failure: `${LABELS.review.replace('する', '')}の結果を受け取れませんでした。サーバーが止まっていないか確かめ、再読み込みしてください。\n${e.message}` };
+    return { failure: () => LABELS.noResult(e.message) };
   }
 }
 
@@ -282,11 +294,11 @@ async function runViewed() {
   for (const r of results) {
     if (r.outcome === 'recorded' || r.outcome === 'gone') viewed.unmark(r.uid);
     if (r.outcome === 'changed') viewed.markChanged(r.uid);
-    if (r.outcome === 'failed') failures.set(r.uid, `${LABELS.outcomes.failed}: ${r.message}`);
+    if (r.outcome === 'failed') failures.set(r.uid, () => `${LABELS.outcomes.failed}: ${reasonOf(r)}`);
   }
   const count = (o) => results.filter((r) => r.outcome === o).length;
-  const skipped = ['changed', 'gone', 'failed'].filter(count).map((o) => `${LABELS.outcomes[o]} ${count(o)} 件`);
-  notices = [`${count('recorded')} 件を記録しました。${skipped.length ? `記録しなかった要素: ${skipped.join('、')}。` : ''}`];
+  const skipped = ['changed', 'gone', 'failed'].filter(count).map((o) => [o, count(o)]);
+  notices = [() => LABELS.recorded(count('recorded')) + (skipped.length ? LABELS.notRecordedItems(skipped) : '')];
   reconcile();
   render();
 }
@@ -296,6 +308,7 @@ document.addEventListener('input', (ev) => {
 });
 
 document.addEventListener('change', (ev) => {
+  if (ev.target.id === 'language') { chooseLanguage(ev.target.value); render(); ev.target.focus(); return; }
   if (ev.target.id === 'focus') location.hash = graphHash(ev.target.value, '');
   const uid = ev.target.dataset.viewed;
   if (!uid) return;
@@ -319,7 +332,8 @@ const redirect = () => {
   if (el) location.replace(graphHash(el[1], el[1]));
   return !!el;
 };
-window.addEventListener('hashchange', () => { if (redirect()) return; flash = ''; render(); });
+window.addEventListener('hashchange', () => { if (redirect()) return; flash = null; if (snap) loadError = null; render(); });
 redirect();
+$('language').value = language;
 render();
 load(false);

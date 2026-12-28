@@ -134,7 +134,7 @@ impl Stoppable {
         let child = {
             let mut slot = self.0.lock().unwrap();
             if matches!(*slot, Slot::Closed) {
-                return Output::not_started("終了しています");
+                return Output::not_started("markharness-gui is shutting down");
             }
             let child = match program.spawn(args, cwd) {
                 Ok(c) => Arc::new(Mutex::new(c)),

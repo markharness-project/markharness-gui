@@ -1,0 +1,22 @@
+uid: 01MAYMB90QDARRJZVDR40BVY0V
+id: first-language-from-browser
+title: 言語を選ぶ前は、ブラウザの第1言語で決まる
+authored_by: ai
+steps:
+- 言語を選んだことのないブラウザの第1言語を、日本語、英語、フランス語のそれぞれにする
+- 対象プロジェクトを指定して GUI を起動し、画面を開く
+results:
+- 第1言語が日本語なら、画面は日本語で出る
+- 第1言語が英語かフランス語なら、画面は英語で出る
+reviewed:
+  by: M.Yusuke
+  case_revision: 8f381146f3d4e55976fc0d4a6f30954a20ec8fe37b06a9522f0b9edf84bd3212
+  feature_uid: 01MAYKS5ESJA3E885WP4QHFFKS
+  feature_description: fc305887a9509c07ad4b0e346c44c0d115db712484508154a80a8f11444f6e7f
+  authored_by: ai
+  binding:
+    mode: automated
+    targets:
+    - path: e2e/screen-language.spec.mjs
+      keyword: 'first-language-from-browser:'
+      fingerprint: f04302ab250a0b206b232d247dd39ba1f2538a2c4dd199a1fc077feff83a9bc1

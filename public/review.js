@@ -1,5 +1,5 @@
 // 確認待ちの画面。左に一覧、右に要素ごとの差分を縦に並べる。
-import { LABELS } from './labels.js';
+import { LABELS, problemText } from './labels.js';
 import { inlineRuns } from './inline.js';
 import { esc } from './html.js';
 import { errors, unreadable } from './views.js';
@@ -25,9 +25,9 @@ export const waitingItems = (snap) => waitingTree(snap).flatMap((g) => [g.item, 
 function fieldLabel(key, snap) {
   if (key.startsWith('statement:')) {
     const r = snap.requirements.find((x) => x.uid === key.slice(10));
-    return `${LABELS.kinds.requirement} ${r?.id ?? key.slice(10)} の本文`;
+    return LABELS.statementOf(r?.id ?? key.slice(10));
   }
-  if (key.startsWith('file:')) return `検証先 ${key.slice(5)}`;
+  if (key.startsWith('file:')) return LABELS.contentOf(key.slice(5));
   return LABELS.fields[key] ?? key;
 }
 
@@ -51,10 +51,10 @@ function hunkRows(h) {
 const row = (l, html) => `<tr class="${{ ' ': 'ctx', '-': 'del', '+': 'ins' }[l.t]}"><td class="ln">${l.a ?? ''}</td><td class="ln">${l.b ?? ''}</td><td class="code"><span class="mk">${l.t}</span>${html}</td></tr>`;
 
 export function diffHtml(diff, snap) {
-  const why = (u) => `<li>${esc(u.at ?? '')}: ${u.errors ? `構造エラー ${u.errors} 件（${esc(u.path)}: ${esc(u.message)}）` : esc(u.message)}</li>`;
+  const why = (u) => `<li>${esc(u.at ?? '')}: ${esc(problemText(u))}</li>`;
   const warn = LABELS.noBase[diff.base] && `${esc(LABELS.noBase[diff.base])}${diff.base === 'unreadable' ? `<ul>${diff.unreadable.map(why).join('')}</ul>` : ''}`;
   const fields = diff.fields.map((f) => {
-    const head = `<div class="fhead">${esc(fieldLabel(f.key, snap))} <span class="note">${diff.base === 'new' ? LABELS.newBase : f.at ? `${LABELS.baseAt} ${esc(f.at)}` : ''}</span></div>`;
+    const head = `<div class="fhead">${esc(fieldLabel(f.key, snap))} <span class="note">${diff.base === 'new' ? LABELS.newBase : f.at ? esc(LABELS.baseAt(f.at)) : ''}</span></div>`;
     if (f.hunks) return `<div class="field" data-field="${esc(f.key)}">${head}<table class="diff">${f.hunks.map(hunkRows).join('')}</table></div>`;
     return `<div class="field" data-field="${esc(f.key)}">${head}<pre class="text">${esc(f.text)}</pre></div>`;
   }).join('');
@@ -69,7 +69,7 @@ export const causeTags = (x, diffs, snap) => {
   const changed = (k) => d?.fields.some((f) => f.key === k && f.hunks);
   return x.causes.flatMap((c) => {
     const hit = c.id === 'new' || c.keys.length < 2 ? [] : c.keys.filter(changed);
-    return hit.length ? hit.map((k) => ({ id: c.id, label: fieldLabel(k, snap) })) : [c];
+    return hit.length ? hit.map((k) => ({ id: c.id, label: fieldLabel(k, snap) })) : [{ id: c.id, label: LABELS.causes[c.id] }];
   }).map((c) => `<span class="tag" data-cause="${c.id}">${esc(c.label)}</span>`).join('');
 };
 const changedTag = (uid, viewed) => (viewed.changed(uid) ? `<span class="tag" data-mark="changed">${LABELS.changedAfterView}</span>` : '');
@@ -100,25 +100,25 @@ export function reviewView(snap, { viewed, diffs, failures, notices, busy, colla
     const done = mine.filter((x) => viewed.has(x.el.uid)).length;
     const fuid = g.feature.uid, shut = collapsed.has(fuid);
     const head = featureHead(g, viewed, diffs, snap);
-    return `<li class="tf" data-group="${fuid}"><div class="trow"><button class="twist" data-toggle="${fuid}" aria-expanded="${!shut}" aria-label="${esc(g.feature.id)} を${shut ? '開く' : '畳む'}">${shut ? '▸' : '▾'}</button>
+    return `<li class="tf" data-group="${fuid}"><div class="trow"><button class="twist" data-toggle="${fuid}" aria-expanded="${!shut}" aria-label="${esc((shut ? LABELS.expand : LABELS.collapse)(g.feature.id))}">${shut ? '▸' : '▾'}</button>
       ${head}<span class="tcount" data-testid="group-count">${mine.length && done === mine.length ? '✓ ' : ''}${done} / ${mine.length}</span></div>
       <ul class="tchildren" data-collapsed="${shut}">${g.children.map((x) => `<li>${leaf(x, viewed, diffs, snap)}</li>`).join('')}</ul></li>`;
   }).join('');
   const cards = items.map((x) => {
     const uid = x.el.uid, seen = viewed.has(uid), d = diffs.get(`${uid}:${x.key}`);
-    const box = x.blocked ? `<span class="note">${esc(x.blocked)}</span>`
+    const box = x.blocked ? `<span class="note">${LABELS.blocked[x.blocked]}</span>`
       : `<label class="viewed"><input type="checkbox" data-viewed="${uid}"${seen ? ' checked' : ''}${busy ? ' disabled' : ''}> Viewed</label>`;
     return `<details class="card" data-card="${uid}" data-filter-text="${filterText(x)}"${seen ? '' : ' open'}>
-      <summary><span class="fold" data-fold aria-hidden="true"></span><span class="kind">${LABELS.kinds[kindOf(x.el)]}</span> <button type="button" class="id" data-top="${uid}" title="このカードの先頭へ">${esc(x.el.id)}</button> <a class="small" href="#/graph?focus=${uid}&amp;sel=${uid}" data-graph="${uid}" data-testid="to-graph" title="近傍のグラフを重ねて表示（Ctrl+クリックで関係グラフの画面へ）">関係グラフ</a>
+      <summary><span class="fold" data-fold aria-hidden="true"></span><span class="kind">${LABELS.kinds[kindOf(x.el)]}</span> <button type="button" class="id" data-top="${uid}" title="${LABELS.toCardTop}">${esc(x.el.id)}</button> <a class="small" href="#/graph?focus=${uid}&amp;sel=${uid}" data-graph="${uid}" data-testid="to-graph" title="${LABELS.graphLink}">${LABELS.graph}</a>
         <span class="causes" data-causes="${x.el.uid}">${causeTags(x, diffs, snap)}</span>
         ${viewed.changed(uid) ? `<span class="tag" data-mark="changed" data-testid="changed">${LABELS.changedAfterView}</span>` : ''}${box}</summary>
-      ${failures.has(uid) ? `<div class="err" data-testid="review-failed">${esc(failures.get(uid))}</div>` : ''}
+      ${failures.has(uid) ? `<div class="err" data-testid="review-failed">${esc(failures.get(uid)())}</div>` : ''}
       <div class="dbody" data-diff="${uid}">${d ? diffHtml(d, snap) : `<p class="loading">${LABELS.loadingDiff}</p>`}</div></details>`;
   }).join('');
-  const bar = `<div class="rbar"><span data-testid="viewed-count">Viewed ${n} / ${markable.length} 件</span>
-    <button data-run${!n || busy ? ' disabled' : ''} aria-busy="${busy}">${busy ? LABELS.recordingNow : `Viewed の ${n} 件を${LABELS.review}`}</button>
+  const bar = `<div class="rbar"><span data-testid="viewed-count">${LABELS.viewedCount(n, markable.length)}</span>
+    <button data-run${!n || busy ? ' disabled' : ''} aria-busy="${busy}">${busy ? LABELS.recordingNow : LABELS.reviewViewed(n)}</button>
     <input type="search" data-filter placeholder="${LABELS.filter}" aria-label="${LABELS.filter}"></div>`;
-  return `<h1>${LABELS.attention}</h1>${errors(snap)}${notices.map((t) => `<div class="info" data-testid="notice">${esc(t)}</div>`).join('')}${bar}
+  return `<h1>${LABELS.attention}</h1>${errors(snap)}${notices.map((t) => `<div class="info" data-testid="notice">${esc(t())}</div>`).join('')}${bar}
     <p class="note">${LABELS.viewedNote}</p>
     ${items.length ? `<div class="rv"><ul class="rlist" data-testid="review-list">${list}</ul><div class="rcards">${cards}</div></div>` : unreadable(snap) ? '' : `<p class="note">${LABELS.nothingWaiting}</p>`}`;
 }

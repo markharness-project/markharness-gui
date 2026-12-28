@@ -10,5 +10,6 @@ export default defineConfig({
     { name: 'chrome', use: { channel: 'chrome' } },
     { name: 'edge', use: { channel: 'msedge' } },
   ],
-  use: { viewport: { width: 1400, height: 900 }, actionTimeout: 60_000 },
+  // 画面の文言を日本語で確かめるテストのために、ブラウザの言語を固定する。
+  use: { locale: 'ja-JP', viewport: { width: 1400, height: 900 }, actionTimeout: 60_000 },
 });

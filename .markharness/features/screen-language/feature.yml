@@ -1,0 +1,16 @@
+uid: 01MAYKS5ESJA3E885WP4QHFFKS
+id: screen-language
+title: 画面の言語
+authored_by: ai
+description: |
+  利用者は、画面の言語を日本語と英語から選ぶ。選ぶまでは、ブラウザの第1言語が日本語なら日本語、それ以外なら英語で示す。
+  選んだ言語はブラウザに残り、同じアドレスで開くほかのプロジェクトにも使う。
+  プロジェクトの内容と、markharness や git が返すメッセージは訳さない。
+satisfies:
+- 01MAYKS5ES7FG7Z07XNV6ESTXQ
+reviewed:
+  by: M.Yusuke
+  description: fc305887a9509c07ad4b0e346c44c0d115db712484508154a80a8f11444f6e7f
+  requirements:
+    01MAYKS5ES7FG7Z07XNV6ESTXQ: 18bfa6082d5eadbe2528ec88dfdbd535f82283aa5526f07d81f40d29981886d3
+  authored_by: ai
