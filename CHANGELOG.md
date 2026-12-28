@@ -4,6 +4,8 @@ markharness-gui の変更の記録。書き方は [Keep a Changelog 1.1.0](https
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-29
+
 ### Added
 
 - 画面の言語を、日本語と英語から選べる。選んだ言語はブラウザに残る。
