@@ -5,7 +5,7 @@
 ## Language
 
 **確認待ち**:
-判定状態に `unreviewed` か `suspect` がある Feature と Scenario。
+判定状態に `unreviewed` か `suspect` がある Feature と Scenario。英語では Awaiting review と書く。
 
 **Viewed の印**:
 利用者が、要素の今の内容を見たことを示す印。確認の記録ではない。
