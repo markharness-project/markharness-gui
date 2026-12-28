@@ -18,4 +18,4 @@ reviewed:
     targets:
     - path: test/launch.test.mjs
       keyword: 'refuses-bad-arguments:'
-      fingerprint: 1a014e9ce0d03567f32ab2d7980d0e448381c4cbe0644aeb9d9000cf6417f1b4
+      fingerprint: 447c2f632bdbe81786d3c8b580743c4b14e2a1a9b02d344283c9df7594c1c252

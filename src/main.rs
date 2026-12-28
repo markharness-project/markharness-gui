@@ -17,23 +17,23 @@ use std::net::{Ipv4Addr, TcpListener};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
-/// markharness のテスト知識をブラウザで閲覧し、確認を記録する
+/// Browse the test knowledge of a markharness project in the browser, and record reviews
 #[derive(Parser)]
 #[command(version)]
 struct Args {
-    /// 開くプロジェクトのルート。省くと、今いるディレクトリを開く
+    /// Root of the project to open. Defaults to the current directory
     #[arg(
         long,
-        value_name = "パス",
+        value_name = "PATH",
         default_value = ".",
         hide_default_value = true
     )]
     project: PathBuf,
-    /// 待ち受けるポート。0 なら、OS が選ぶ空きポートを使う
+    /// Port to listen on. With 0, the OS picks a free port
     // 28008 は、小文字 "mh" の ASCII コード(0x6D68)を10進数にした値。
-    #[arg(long, value_name = "番号", default_value_t = 28008)]
+    #[arg(long, value_name = "PORT", default_value_t = 28008)]
     port: u16,
-    /// ブラウザを開かず、URL の表示だけをする
+    /// Print the URL without opening the browser
     #[arg(long)]
     no_open: bool,
 }
@@ -53,14 +53,14 @@ fn run(args: Args) -> Result<(), String> {
     let port = listener.local_addr().map_err(|e| e.to_string())?.port();
 
     let history = History::create(project.clone(), markharness.clone())
-        .map_err(|e| format!("一時ディレクトリを作れません: {e}"))?;
+        .map_err(|e| format!("cannot create a temporary directory: {e}"))?;
     let cleanup = history.cleanup();
     let on_stop = cleanup.clone();
     ctrlc::set_handler(move || {
         on_stop();
         std::process::exit(130);
     })
-    .map_err(|e| format!("Ctrl+C を受け取れません: {e}"))?;
+    .map_err(|e| format!("cannot handle Ctrl+C: {e}"))?;
 
     let app = Arc::new(App::new(project, markharness, history, port));
     // 最初の読み込みは待たない。StrictDoc を使うプロジェクトでは、十数秒かかるためである。
@@ -88,7 +88,7 @@ fn project_root(path: &Path) -> Result<PathBuf, String> {
         return Ok(root);
     }
     Err(format!(
-        "{} に .markharness/ がありません。プロジェクトのルートで実行するか、--project <パス> で指定してください",
+        "no .markharness/ in {}. Run this in the project root, or pass it with --project <PATH>",
         root.display()
     ))
 }
@@ -101,11 +101,11 @@ fn markharness() -> Result<Program, String> {
         return Ok(program);
     }
     let why = match out.code {
-        Some(code) => format!("終了コード {code}: {}", out.stderr.trim()),
+        Some(code) => format!("exit code {code}: {}", out.stderr.trim()),
         None => out.stderr.trim().to_owned(),
     };
     Err(format!(
-        "markharness を起動できません（{} --version: {why}）。PATH に置くか、環境変数 MARKHARNESS_BIN で実行ファイルを指定してください",
+        "cannot run markharness ({} --version: {why}). Put it in PATH, or set the MARKHARNESS_BIN environment variable to the executable",
         program.display()
     ))
 }
@@ -113,9 +113,9 @@ fn markharness() -> Result<Program, String> {
 fn listen(port: u16) -> Result<TcpListener, String> {
     TcpListener::bind((Ipv4Addr::LOCALHOST, port)).map_err(|e| {
         let why = match e.kind() {
-            ErrorKind::AddrInUse => "使用中です".to_owned(),
-            _ => format!("使えません（{e}）"),
+            ErrorKind::AddrInUse => "is already in use".to_owned(),
+            _ => format!("is not available ({e})"),
         };
-        format!("ポート {port} は{why}。--port <番号> で別のポートを指定してください")
+        format!("port {port} {why}. Pass another port with --port <PORT>")
     })
 }
