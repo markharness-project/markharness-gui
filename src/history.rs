@@ -145,7 +145,7 @@ impl History {
                 std::thread::sleep(Duration::from_millis(100));
             }
             eprintln!(
-                "markharness-gui: 一時ディレクトリを消せませんでした: {}",
+                "markharness-gui: could not remove the temporary directory: {}",
                 temp.display()
             );
         }

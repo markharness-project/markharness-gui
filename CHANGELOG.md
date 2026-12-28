@@ -4,6 +4,10 @@ markharness-gui の変更の記録。書き方は [Keep a Changelog 1.1.0](https
 
 ## [Unreleased]
 
+### Changed
+
+- ターミナルに出す文言(`--help`、起動できない理由、警告)を、英語にした。画面の文言は日本語のままである。
+
 ## [0.1.0] - 2026-12-28
 
 最初のリリース。markharness v0.2.1 以降が必要である。

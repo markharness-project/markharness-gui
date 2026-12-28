@@ -295,7 +295,7 @@ impl App {
 
 pub fn serve(app: Arc<App>, listener: &TcpListener) -> Result<(), String> {
     http::serve(listener, move |request| answer(&app, request))
-        .map_err(|e| format!("待ち受けを続けられません: {e}"))
+        .map_err(|e| format!("cannot keep listening: {e}"))
 }
 
 fn reply(code: u16, content_type: &'static str, body: impl Into<Vec<u8>>) -> Reply {

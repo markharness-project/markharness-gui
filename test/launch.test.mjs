@@ -49,13 +49,13 @@ test('finds-markharness-in-path: MARKHARNESS_BIN が無ければ、PATH の mark
 test('refuses-non-project: 親にプロジェクトがあっても、.markharness/ の無いディレクトリでは起動しない', async () => {
   const dir = makeProject();
   assert.ok(existsSync(join(dir, '.markharness')));
-  assert.match(await refused(['--port', '0', '--no-open'], { cwd: join(dir, 'tests') }), /tests に \.markharness\/ がありません/);
+  assert.match(await refused(['--port', '0', '--no-open'], { cwd: join(dir, 'tests') }), /no \.markharness\/ in .*tests\. /);
 });
 
 test('refuses-unusable-markharness: 存在しない markharness を指されたら、そのパスを示して起動しない', async () => {
   const missing = join(tempDir(), 'no-such-markharness');
   const why = await refused(['--port', '0', '--no-open'], { cwd: makeProject(), env: { MARKHARNESS_BIN: missing } });
-  assert.match(why, /markharness を起動できません/);
+  assert.match(why, /cannot run markharness/);
   assert.ok(why.includes(missing), why);
 });
 
@@ -65,7 +65,7 @@ test('refuses-used-port: ポートが使用中なら、--port を案内して起
   try {
     const { port } = other.address();
     const why = await refused(['--port', String(port), '--no-open'], { cwd: makeProject() });
-    assert.match(why, new RegExp(`ポート ${port} は使用中です.*--port`));
+    assert.match(why, new RegExp(`port ${port} is already in use.*--port`));
   } finally { other.close(); }
 });
 
@@ -126,7 +126,7 @@ test('runs-without-browser: ブラウザを開けなくても、理由を出し�
   const g = launch(['--port', '0'], { cwd: makeProject(), env: { BROWSER: missing } });
   const url = await g.url;
   for (let i = 0; i < 100 && !g.out.stderr.includes('\n'); i++) await sleep(50);
-  assert.ok(g.out.stderr.includes('ブラウザを開けません') && g.out.stderr.includes(missing), g.out.stderr);
+  assert.ok(g.out.stderr.includes('cannot open the browser') && g.out.stderr.includes(missing), g.out.stderr);
   assert.equal((await fetch(`${url}/api/snapshot`)).status, 200);
 });
 

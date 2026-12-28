@@ -21,7 +21,7 @@ pub fn open(url: &str) {
         Err(e) => e.to_string(),
     };
     eprintln!(
-        "markharness-gui: ブラウザを開けません（{}: {why}）。{url} を自分で開いてください",
+        "markharness-gui: cannot open the browser ({}: {why}). Open {url} yourself",
         program.display()
     );
 }
