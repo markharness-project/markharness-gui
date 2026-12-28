@@ -120,8 +120,9 @@ function render() {
   if (!onGraph) {
     for (const d of $('main').querySelectorAll('details.card')) if (kept.closed.includes(d.dataset.card)) d.open = false;
     fitPanes();
-    [...$('main').querySelectorAll('.rlist, .rcards')].forEach((x, i) => { x.scrollTop = kept.lists[i] ?? 0; });
+    // 絞り込みで隠れるカードがあると高さが変わるので、スクロールは絞り込みのあとで戻す。
     applyFilter();
+    [...$('main').querySelectorAll('.rlist, .rcards')].forEach((x, i) => { x.scrollTop = kept.lists[i] ?? 0; });
     fetchDiffs();
   }
   const prev = shown;
