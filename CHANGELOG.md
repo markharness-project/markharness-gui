@@ -4,6 +4,10 @@ markharness-gui の変更の記録。書き方は [Keep a Changelog 1.1.0](https
 
 ## [Unreleased]
 
+### Fixed
+
+- Scenario か Feature の改名や、Scenario の別の Feature への移動があると、確認したときとの差分が出ず、理由だけが出ることがあった。([#10](https://github.com/markharness-project/markharness-gui/issues/10))
+
 ## [0.1.1] - 2026-12-29
 
 ### Added

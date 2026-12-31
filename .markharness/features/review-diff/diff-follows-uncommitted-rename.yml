@@ -1,0 +1,26 @@
+uid: 01MB74SE6H8V5D9S7920V8GYPY
+id: diff-follows-uncommitted-rename
+title: 改名と内容の変更をコミットしていなくても確認したときの内容と比べる
+authored_by: ai
+steps:
+- Scenario の確認を記録してコミットする
+- Scenario の表示IDとファイル名と期待結果を変え、コミットしない
+- use: open-queue
+results:
+- 期待結果の差分に、確認したときの内容と今の内容が出る
+- 期待結果のほかの項目は、差分に出ない
+reviewed:
+  by: M.Yusuke
+  case_revision: 93d3e5b2e1d80edc1cdf3770f16714afe24c9ff4e78d228cefeaff96ce892197
+  feature_uid: 01MAMNJW5Z243WQVEW83F8BAWK
+  feature_description: 066b506795cc8d4b043aaddab45d6d40ccb562aed4123c163971cf240d2ad894
+  authored_by: ai
+  binding:
+    mode: automated
+    targets:
+    - path: test/review-diff-rename.test.mjs
+      keyword: 'diff-follows-uncommitted-rename:'
+      fingerprint: 5078194f09e75fabbb7d259848559a250c4401fbf31104793cf0e419bccca123
+    - path: e2e/review-diff-rename.spec.mjs
+      keyword: 'diff-follows-uncommitted-rename:'
+      fingerprint: 9237a19df7fd2eec32def586c96a2755a90ceeac759810a8f2a4d6c310978a8d

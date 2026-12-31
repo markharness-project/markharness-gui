@@ -3,6 +3,7 @@
 //! 直近のコミットとは比べない。確認のあとで2回以上変わった要素で、見ていない変更まで記録させてしまうためである。
 //!
 //! 1. reviewed の fingerprint を yml に書き込んだコミット R を、git log -S で探す(YAML は読まない)。
+//!    改名しても変わらない UID を手がかりに、改名前のパスも探す。改名しただけのコミットは R にしない。
 //! 2. R と、そのあと比べる値のファイルを変えたコミットの親を、古い順に候補にする。
 //! 3. 候補を一時ディレクトリの複製に取り出して status --json を呼び、項目ごとに、current の fingerprint が
 //!    今の reviewed と同じ版を、その項目の基準にする。一致の判定は markharness がしたもので、GUI は計算しない。
@@ -197,25 +198,17 @@ impl History {
     ) -> Result<(Base, Bases), String> {
         let mut fingerprints = BTreeSet::new();
         collect_fingerprints(reviewed, &mut fingerprints);
-        let committed = self
-            .git(["show", &format!("HEAD:{}", el.path)])
-            .unwrap_or_default();
+        let paths = self.paths_ever(&[&el.uid], &[&el.path]);
+        let committed = self.text_at("HEAD", &el.uid, &paths);
         if !fingerprints.iter().all(|f| committed.contains(f)) {
             return Ok((Base::Uncommitted, Bases::default()));
         }
         let mut found = BTreeSet::new();
+        let mut texts = HashMap::new();
         for f in fingerprints {
-            let commit = self.git([
-                "log",
-                "-1",
-                "--format=%H",
-                &format!("-S{f}"),
-                "--",
-                &el.path,
-            ]);
-            match commit.as_deref().map(str::trim) {
-                None | Some("") => return Ok((Base::NotInHistory, Bases::default())),
-                Some(c) => found.insert(c.to_owned()),
+            match self.recorded_in(&f, &el.uid, &paths, &mut texts) {
+                None => return Ok((Base::NotInHistory, Bases::default())),
+                Some(c) => found.insert(c),
             };
         }
         let mut bases = Bases::default();
@@ -261,6 +254,62 @@ impl History {
         Ok((base, bases))
     }
 
+    /// 要素や要求のファイルが、これまでに置かれたパス。今のパスを含む。
+    /// git の改名の検出は、内容が大きく変わると改名と見なさないので使わない。
+    fn paths_ever(&self, uids: &[&str], now: &[&str]) -> BTreeSet<String> {
+        let declared = self.git([
+            "log",
+            "--no-renames",
+            "--format=",
+            "--name-only",
+            "-z",
+            "--pickaxe-regex",
+            &format!("-S^uid:.*({})", uids.join("|")),
+            "--",
+            ".markharness/features",
+            ".markharness/requirements",
+        ]);
+        let declared = declared.unwrap_or_default();
+        let past = declared.split('\0').filter(|p| !p.is_empty());
+        now.iter().copied().chain(past).map(str::to_owned).collect()
+    }
+
+    /// その版での要素の yml。パスは改名で変わり、同じパスに別の要素が入ることもあるので、UID で確かめる。
+    fn text_at(&self, rev: &str, uid: &str, paths: &BTreeSet<String>) -> String {
+        paths
+            .iter()
+            .filter_map(|p| self.git(["show", &format!("{rev}:{p}")]))
+            .find(|text| {
+                text.lines()
+                    .any(|l| l.starts_with("uid:") && l.contains(uid))
+            })
+            .unwrap_or_default()
+    }
+
+    /// 要素の yml に fingerprint を書き込んだ、最後のコミット。
+    /// 1回の確認が複数の fingerprint を同じコミットに書くので、版ごとの yml を texts で使い回す。
+    fn recorded_in(
+        &self,
+        fingerprint: &str,
+        uid: &str,
+        paths: &BTreeSet<String>,
+        texts: &mut HashMap<String, String>,
+    ) -> Option<String> {
+        let search = format!("-S{fingerprint}");
+        let args = ["log", "--no-renames", "--format=%H", &search, "--"];
+        let commits = self.git(args.into_iter().chain(paths.iter().map(|p| &**p)))?;
+        let mut count = |rev: String| {
+            let text = texts
+                .entry(rev)
+                .or_insert_with_key(|rev| self.text_at(rev, uid, paths));
+            text.matches(fingerprint).count()
+        };
+        commits
+            .lines()
+            .find(|c| count((*c).to_owned()) != count(format!("{c}^")))
+            .map(str::to_owned)
+    }
+
     /// 基準の候補の版を、古い順に並べる。found は、reviewed の fingerprint を書き込んだコミット。
     fn candidates(
         &self,
@@ -288,7 +337,9 @@ impl History {
             &range,
             "--",
         ];
-        args.extend(relevant_paths(now, el));
+        let (uids, paths) = relevant_files(now, el);
+        let paths = self.paths_ever(&uids, &paths);
+        args.extend(paths.iter().map(|p| &**p));
         let touched = self.git(args).unwrap_or_default();
         let mut candidates = vec![review.clone()];
         for commit in touched.lines() {
@@ -501,15 +552,17 @@ fn targets(v: &Value) -> Vec<(&Value, &Value)> {
         .collect()
 }
 
-/// 要素の比べる値を持つファイル。
-fn relevant_paths<'a>(now: &'a Status, el: &'a Element) -> Vec<&'a str> {
+/// 要素の比べる値を持つファイル。改名をたどる要素と要求の UID と、今のパス。
+fn relevant_files<'a>(now: &'a Status, el: &'a Element) -> (Vec<&'a str>, Vec<&'a str>) {
     let (feature, binding): (Option<&Element>, Option<&Binding>) = match &el.content {
         Content::Feature { .. } => (Some(el), None),
         Content::Scenario {
             feature, binding, ..
         } => (now.element(feature), binding.as_ref()),
     };
+    let mut uids = vec![&*el.uid];
     let mut paths = vec![&*el.path];
+    uids.extend(feature.map(|f| &*f.uid));
     paths.extend(feature.map(|f| &*f.path));
     if let Some(b) = binding {
         paths.push(&b.path);
@@ -521,12 +574,13 @@ fn relevant_paths<'a>(now: &'a Status, el: &'a Element) -> Vec<&'a str> {
             .iter()
             .filter(|r| satisfies.contains(&r.uid))
             .collect();
+        uids.extend(requirements.iter().map(|r| &*r.uid));
         paths.extend(requirements.iter().map(|r| &*r.path));
         if requirements.iter().any(|r| r.source.is_some()) {
             paths.push(":(glob)**/*.sdoc");
         }
     }
-    paths
+    (uids, paths)
 }
 
 fn parse_hunks(diff: &str) -> Vec<Hunk> {

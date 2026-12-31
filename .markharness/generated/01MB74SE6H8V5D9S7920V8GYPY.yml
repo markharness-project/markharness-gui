@@ -1,0 +1,13 @@
+case_uid: 01MB74SE6H8V5D9S7920V8GYPY
+case_revision: 93d3e5b2e1d80edc1cdf3770f16714afe24c9ff4e78d228cefeaff96ce892197
+feature_uid: 01MAMNJW5Z243WQVEW83F8BAWK
+id: diff-follows-uncommitted-rename
+title: 改名と内容の変更をコミットしていなくても確認したときの内容と比べる
+steps:
+- Scenario の確認を記録してコミットする
+- Scenario の表示IDとファイル名と期待結果を変え、コミットしない
+- 対象プロジェクトを指定して GUI を起動する
+- 確認待ちの画面を開く
+results:
+- 期待結果の差分に、確認したときの内容と今の内容が出る
+- 期待結果のほかの項目は、差分に出ない
