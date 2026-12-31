@@ -1,6 +1,6 @@
 [package]
 name = "markharness-gui"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 description = "markharness のテスト知識を閲覧し、確認を記録するローカル Web アプリ"
