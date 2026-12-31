@@ -1,0 +1,26 @@
+uid: 01MB74SE6HVEEAQZPT1H8N9X4A
+id: diff-follows-rename
+title: 改名と内容の変更を1つのコミットに入れても確認したときの内容と比べる
+authored_by: ai
+steps:
+- Scenario の確認を記録してコミットする
+- Scenario の表示IDとファイル名と期待結果を変え、1つのコミットに入れる
+- use: open-queue
+results:
+- 期待結果の差分に、確認したときの内容と今の内容が出る
+- 期待結果のほかの項目は、差分に出ない
+reviewed:
+  by: M.Yusuke
+  case_revision: f7471b34536b32ca9f82b2f16ee1999fe509684fbcc8559f5f95e0f293f68a5e
+  feature_uid: 01MAMNJW5Z243WQVEW83F8BAWK
+  feature_description: 066b506795cc8d4b043aaddab45d6d40ccb562aed4123c163971cf240d2ad894
+  authored_by: ai
+  binding:
+    mode: automated
+    targets:
+    - path: test/review-diff-rename.test.mjs
+      keyword: 'diff-follows-rename:'
+      fingerprint: 5078194f09e75fabbb7d259848559a250c4401fbf31104793cf0e419bccca123
+    - path: e2e/review-diff-rename.spec.mjs
+      keyword: 'diff-follows-rename:'
+      fingerprint: 9237a19df7fd2eec32def586c96a2755a90ceeac759810a8f2a4d6c310978a8d

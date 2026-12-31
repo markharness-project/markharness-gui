@@ -1,0 +1,7 @@
+case_uid: 01MB74SE6H8V5D9S7920V8GYPY
+mode: automated
+targets:
+- path: test/review-diff-rename.test.mjs
+  keyword: 'diff-follows-uncommitted-rename:'
+- path: e2e/review-diff-rename.spec.mjs
+  keyword: 'diff-follows-uncommitted-rename:'

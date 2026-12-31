@@ -1,0 +1,7 @@
+case_uid: 01MB74SE6HVEEAQZPT1H8N9X4A
+mode: automated
+targets:
+- path: test/review-diff-rename.test.mjs
+  keyword: 'diff-follows-rename:'
+- path: e2e/review-diff-rename.spec.mjs
+  keyword: 'diff-follows-rename:'
