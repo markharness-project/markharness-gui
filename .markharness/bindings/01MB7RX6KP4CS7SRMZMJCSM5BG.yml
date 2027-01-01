@@ -1,0 +1,5 @@
+case_uid: 01MB7RX6KP4CS7SRMZMJCSM5BG
+mode: automated
+targets:
+- path: e2e/requirement-title.spec.mjs
+  keyword: 'graph-shows-requirement-title:'

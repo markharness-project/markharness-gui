@@ -17,6 +17,8 @@ export function index(snap) {
 const tag = (m) => `<span class="tag" data-mark="${m.name}" title="${esc(m.detail || m.name)}">${esc(LABELS.marks[m.name] ?? m.name)}</span>`;
 const tags = (marks) => marks.map(tag).join('');
 const link = (uid, text) => `<a href="#/el/${uid}">${esc(text)}</a>`;
+// StrictDoc から取り込んだ要求には、タイトルが無いことがある。
+const titledLink = (r) => `${link(r.uid, r.id)}${r.title ? ` ${esc(r.title)}` : ''}`;
 const reviewable = (marks) => marks.some((m) => REVIEWABLE.has(m.name));
 const button = (uid, marks) =>
   recording.has(uid) ? `<span class="tag" data-recording="${uid}">${LABELS.recording}</span>`
@@ -56,12 +58,12 @@ function describe(snap, uid, inModal) {
   let body = '';
   if (el.kind === 'requirement') {
     const feats = snap.features.filter((f) => f.satisfies.includes(uid));
-    body = `<p>${LABELS.state} ${esc(el.status)} / ${LABELS.origin} ${esc(el.origin)}${el.source ? ` / StrictDoc ${esc(el.source.mid)}` : ''}</p><h2>${LABELS.statement}</h2><pre class="text stmt">${esc(el.statement)}</pre>
+    body = `<p>${el.title ? `${esc(el.title)} / ` : ''}${LABELS.state} ${esc(el.status)} / ${LABELS.origin} ${esc(el.origin)}${el.source ? ` / StrictDoc ${esc(el.source.mid)}` : ''}</p><h2>${LABELS.statement}</h2><pre class="text stmt">${esc(el.statement)}</pre>
       ${el.unknowns.length ? `<h2>${LABELS.unknowns}</h2>${list(el.unknowns)}` : ''}<h2>${LABELS.satisfiedBy}</h2>${feats.map((f) => `<div>${link(f.uid, f.id)}${tags(ix.marks(f.uid))}</div>`).join('') || `<p class="note">${LABELS.none}</p>`}`;
   } else if (el.kind === 'feature') {
     const scns = snap.scenarios.filter((s) => s.feature === uid);
     body = `<p>${esc(el.title)} / ${LABELS.authoredBy} ${esc(el.authored_by)} / <span class="uid">${esc(el.path)}</span></p><h2>${LABELS.description}</h2><pre class="text">${esc(el.description)}</pre>
-      <h2>${LABELS.satisfies}</h2>${el.satisfies.map((u) => `<div>${ix.byUid.has(u) ? link(u, ix.byUid.get(u).id) : `<span class="uid">${esc(LABELS.missing(u))}</span>`}</div>`).join('')}
+      <h2>${LABELS.satisfies}</h2>${el.satisfies.map((u) => `<div>${ix.byUid.has(u) ? titledLink(ix.byUid.get(u)) : `<span class="uid">${esc(LABELS.missing(u))}</span>`}</div>`).join('')}
       <h2>Scenario</h2>${scns.map((s) => `<div>${link(s.uid, s.id)}${tags(ix.marks(s.uid))}</div>`).join('') || `<p class="note">${LABELS.none}</p>`}
       ${el.reviewed ? `<h2>${LABELS.recordedReview}</h2><p class="note">${esc(el.reviewed.by)}</p>` : ''}`;
   } else {

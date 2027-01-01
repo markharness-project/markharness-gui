@@ -21,7 +21,7 @@ test('rejects-unknown-format: 対応していない版の出力を拒否する',
 test('rejects-missing-format: 版の無い出力を拒否する', async ({ page, open }) => {
   await open(undefined, '#/', fakeMarkharness(MISSING).env);
   await expect(page.getByTestId('status-error')).toContainText('format_version: なし');
-  await expect(page.getByTestId('status-error')).toContainText('markharness を v0.2.1 以降に上げてください。');
+  await expect(page.getByTestId('status-error')).toContainText('markharness を v0.3.0 以降に上げてください。');
   await expect(page.locator('[data-card]')).toHaveCount(0);
   await expect(page.locator('#top')).toContainText('要求 0・機能 0・Scenario 0');
 });

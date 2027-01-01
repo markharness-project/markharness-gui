@@ -47,9 +47,9 @@ function buildFixture(dir) {
   must(dir, 'init');
   apply(dir, {
     requirements: [
-      { id: 'req-login', status: 'accepted', origin: 'fixture', statement: '利用者はログインできる。\n' },
-      { id: 'req-report', status: 'accepted', origin: 'fixture', statement: '利用者はレポートを出せる。\n' },
-      { id: 'req-audit', status: 'accepted', origin: 'fixture', statement: '出したレポートは監査できる。\n' },
+      { id: 'req-login', title: 'ログインできる', status: 'accepted', origin: 'fixture', statement: '利用者はログインできる。\n' },
+      { id: 'req-report', title: 'レポートを出せる', status: 'accepted', origin: 'fixture', statement: '利用者はレポートを出せる。\n' },
+      { id: 'req-audit', title: 'レポートを監査できる', status: 'accepted', origin: 'fixture', statement: '出したレポートは監査できる。\n' },
     ],
     features: [
       {
@@ -85,7 +85,7 @@ function buildFixture(dir) {
   apply(dir, { features: [{ uid: uidOf(dir, 'report'), scenarios: Array.from({ length: 20 }, (_, i) => reportScenario(i + 21)) }] });
   bindReports();
   apply(dir, { requirements: [{ uid: uidOf(dir, 'req-login'), statement: '利用者はパスワードでログインできる。\n' }] });
-  must(dir, 'build');
+  must(dir, 'map');
   git(dir, 'add', '-A');
   git(dir, 'commit', '--quiet', '-m', 'fixture');
 }

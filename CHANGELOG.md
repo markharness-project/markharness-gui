@@ -4,6 +4,16 @@ markharness-gui の変更の記録。書き方は [Keep a Changelog 1.1.0](https
 
 ## [Unreleased]
 
+### Added
+
+- 要求のタイトルを、関係グラフの詳細、グラフの要求に重ねる説明、差分の見出しに示す。([#15](https://github.com/markharness-project/markharness-gui/issues/15))
+
+### Changed
+
+- **破壊的変更** 必要な markharness を、v0.3.0 以降に上げる。次の順で移行する。
+  1. 確認待ちの要素の確認を記録し、コミットする。タイトルの無い要求を含む版を markharness 0.3.0 は読めないので、確認待ちのまま移行すると、その要素の差分が出ないことがある。
+  2. markharness を v0.3.0 以降に上げ、[リリースノート](https://github.com/markharness-project/markharness/releases/tag/v0.3.0)に従って `.markharness/` を移行する。
+
 ## [0.1.3] - 2027-01-01
 
 ### Added

@@ -8,7 +8,7 @@
 
 ## 必要なもの
 
-- markharness v0.2.1 以降
+- markharness v0.3.0 以降
 - Git(確認者名として `user.name` を使います)
 - Chrome または Edge
 - Rust(インストールに使います)

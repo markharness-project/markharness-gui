@@ -1,0 +1,26 @@
+uid: 01MB7RX6KP4CS7SRMZMJCSM5BG
+id: graph-shows-requirement-title
+title: 関係グラフで要求のタイトルが分かる
+authored_by: ai
+steps:
+- 要求を満たす Feature を用意する
+- use: open-graph
+- その要求を選ぶ
+- その Feature を選ぶ
+- グラフの要求の箱にマウスを載せる
+results:
+- 要求の詳細に、表示 ID とタイトルが出る
+- Feature の詳細の「満たす要求」に、要求ごとに表示 ID とタイトルが並ぶ
+- 要求の箱の文字は表示 ID のままで、重ねて出る説明に、表示 ID とタイトルが出る
+reviewed:
+  by: M.Yusuke
+  case_revision: f23b766450bc8990c8888be4085f688318231c391491819ff78f8671c0189e74
+  feature_uid: 01MAMNJW5ZBJJVAX5VQE3YA6P8
+  feature_description: c210348ee023c6d35167a25c1e063208f12b1dc2c14e29039239784204e4c204
+  authored_by: ai
+  binding:
+    mode: automated
+    targets:
+    - path: e2e/requirement-title.spec.mjs
+      keyword: 'graph-shows-requirement-title:'
+      fingerprint: 8067ba6b015ba32fa0f864be7a543b8277125607430bb40e13d4c8c237223b1f

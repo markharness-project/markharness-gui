@@ -6,11 +6,11 @@ steps:
 - '`format_version` の無い出力を返す markharness を指定して、GUI を起動する'
 - 画面を開く
 results:
-- 出力に版が無いことと、markharness を v0.2.1 以降に上げる必要があることが出る
+- 出力に版が無いことと、markharness を v0.3.0 以降に上げる必要があることが出る
 - 要素は1つも出ない
 reviewed:
   by: M.Yusuke
-  case_revision: 5737c29cbd08ed30a39517ba1a37335cef84ce0628f1ab7217c7490cda01c6e4
+  case_revision: ce7b35315e0f5003d6d55c1356fc9fb2d1d3b96621d802c05990a8e2e62b2e19
   feature_uid: 01MAMNJW5ZV8T6JR0TKTN814TT
   feature_description: 425f0ac45cfb40691a6cfb0224d7b1c5a5e78eca2ed6c1ae0902eeaff947d7cf
   authored_by: ai
@@ -19,4 +19,4 @@ reviewed:
     targets:
     - path: e2e/project-access-format.spec.mjs
       keyword: 'rejects-missing-format:'
-      fingerprint: c2ae5ddfceaf06ad0f0db9844dad2c53beff8ca9fc1d4d800f9b9d25936f2f5c
+      fingerprint: b502529eca8cb331a2ccb75e7edc39df13851fab0b992df486415e8208cf3dbd

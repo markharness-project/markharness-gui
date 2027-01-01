@@ -1,0 +1,23 @@
+uid: 01MB7RX6KQK5QQ8HJ371DSHJ1E
+id: diff-names-requirement-title
+title: 要求の本文の差分の見出しで、要求のタイトルが分かる
+authored_by: ai
+steps:
+- Feature を確認したあとで、その要求の本文を変えてコミットする
+- use: open-queue
+- 要求のタイトルが無い場合についても、同じ画面を開く
+results:
+- 要求の本文の差分の見出しに、表示 ID とタイトルが出る
+- タイトルが無ければ、見出しに表示 ID だけが出る
+reviewed:
+  by: M.Yusuke
+  case_revision: 9f283b20a69d2d8218b064d21251f9505ac4386558f4ec575dd18f254172fb75
+  feature_uid: 01MAMNJW5Z243WQVEW83F8BAWK
+  feature_description: 066b506795cc8d4b043aaddab45d6d40ccb562aed4123c163971cf240d2ad894
+  authored_by: ai
+  binding:
+    mode: automated
+    targets:
+    - path: e2e/requirement-title.spec.mjs
+      keyword: 'diff-names-requirement-title:'
+      fingerprint: 8067ba6b015ba32fa0f864be7a543b8277125607430bb40e13d4c8c237223b1f

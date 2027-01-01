@@ -1,0 +1,5 @@
+case_uid: 01MB7RX6KQK5QQ8HJ371DSHJ1E
+mode: automated
+targets:
+- path: e2e/requirement-title.spec.mjs
+  keyword: 'diff-names-requirement-title:'

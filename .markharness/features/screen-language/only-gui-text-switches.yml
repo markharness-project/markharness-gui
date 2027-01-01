@@ -21,4 +21,4 @@ reviewed:
     targets:
     - path: e2e/screen-language.spec.mjs
       keyword: 'only-gui-text-switches:'
-      fingerprint: f04302ab250a0b206b232d247dd39ba1f2538a2c4dd199a1fc077feff83a9bc1
+      fingerprint: cefba22d69633fe11e1a077ba0ded49f4287aceacd8c829a90cf350a9b72cf25
