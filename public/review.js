@@ -22,10 +22,11 @@ function waitingTree(snap) {
 // ツリーと同じ順の、確認待ちの要素の並び。
 export const waitingItems = (snap) => waitingTree(snap).flatMap((g) => [g.item, ...g.children].filter(Boolean));
 
-function fieldLabel(key, snap) {
+// titled は、要求のタイトルも添えるか。短く示す札には添えない。
+function fieldLabel(key, snap, titled = false) {
   if (key.startsWith('statement:')) {
     const r = snap.requirements.find((x) => x.uid === key.slice(10));
-    return LABELS.statementOf(r?.id ?? key.slice(10));
+    return LABELS.statementOf(r?.id ?? key.slice(10), titled && r?.title);
   }
   if (key.startsWith('file:')) return LABELS.contentOf(key.slice(5));
   return LABELS.fields[key] ?? key;
@@ -54,7 +55,7 @@ export function diffHtml(diff, snap) {
   const why = (u) => `<li>${esc(u.at ?? '')}: ${esc(problemText(u))}</li>`;
   const warn = LABELS.noBase[diff.base] && `${esc(LABELS.noBase[diff.base])}${diff.base === 'unreadable' ? `<ul>${diff.unreadable.map(why).join('')}</ul>` : ''}`;
   const fields = diff.fields.map((f) => {
-    const head = `<div class="fhead">${esc(fieldLabel(f.key, snap))} <span class="note">${diff.base === 'new' ? LABELS.newBase : f.at ? esc(LABELS.baseAt(f.at)) : ''}</span></div>`;
+    const head = `<div class="fhead">${esc(fieldLabel(f.key, snap, true))} <span class="note">${diff.base === 'new' ? LABELS.newBase : f.at ? esc(LABELS.baseAt(f.at)) : ''}</span></div>`;
     if (f.hunks) return `<div class="field" data-field="${esc(f.key)}">${head}<table class="diff">${f.hunks.map(hunkRows).join('')}</table></div>`;
     return `<div class="field" data-field="${esc(f.key)}">${head}<pre class="text">${esc(f.text)}</pre></div>`;
   }).join('');

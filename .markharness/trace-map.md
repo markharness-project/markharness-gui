@@ -124,6 +124,10 @@ Paths of requirements, features and scenarios are relative to `.markharness/`. P
   - e2e/relation-graph.spec.mjs: graph-panel-records-one:
 - graph-reselect-keeps-scroll: ノードを選び直しても、グラフのスクロールと近傍を保つ
   - e2e/relation-graph.spec.mjs: graph-reselect-keeps-scroll:
+- graph-shows-requirement-title: 関係グラフで要求のタイトルが分かる
+  - e2e/requirement-title.spec.mjs: graph-shows-requirement-title:
+- untitled-requirement-shows-id: タイトルの無い要求は表示 ID だけで示す
+  - e2e/requirement-title.spec.mjs: untitled-requirement-shows-id:
 
 ### review-diff: 確認したときとの差分
 
@@ -142,6 +146,8 @@ Paths of requirements, features and scenarios are relative to `.markharness/`. P
   - e2e/review-diff-rename.spec.mjs: diff-follows-uncommitted-rename:
 - diff-names-changed-fields: 原因の札が実際に違った項目の名前に替わる
   - e2e/review-diff.spec.mjs: diff-names-changed-fields:
+- diff-names-requirement-title: 要求の本文の差分の見出しで、要求のタイトルが分かる
+  - e2e/requirement-title.spec.mjs: diff-names-requirement-title:
 - diff-new-element-is-all-added: 確認したことがない要素は全体を追加として出す
   - test/review-diff.test.mjs: diff-new-element-is-all-added:
   - e2e/review-diff.spec.mjs: diff-new-element-is-all-added:

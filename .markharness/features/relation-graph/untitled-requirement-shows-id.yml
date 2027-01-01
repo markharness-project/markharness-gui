@@ -1,0 +1,12 @@
+uid: 01MB7RX6KQ2Y1TCNHHHPWMAFK0
+id: untitled-requirement-shows-id
+title: タイトルの無い要求は表示 ID だけで示す
+authored_by: ai
+steps:
+- StrictDoc から取り込んだ、TITLE の無い要求と、それを満たす Feature を用意する
+- use: open-graph
+- その要求を選ぶ
+- その Feature を選ぶ
+- グラフの要求の箱にマウスを載せる
+results:
+- 要求の詳細、Feature の詳細の「満たす要求」、重ねて出る説明に、表示 ID だけが出る

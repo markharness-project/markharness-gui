@@ -35,7 +35,7 @@ export const ja = {
   problems: {
     status_failed: (p) => `markharness status --json が失敗しました（終了コード ${codeOf(p)}）\n${p.why}`,
     status_unreadable: (p) => `markharness status --json の出力を読めません: ${p.why}`,
-    unknown_format: (p) => `この markharness の出力の版（format_version: ${p.version ?? 'なし'}）に、GUI は対応していません。対応する版は ${p.supported} です。${p.version === null ? 'markharness を v0.2.1 以降に上げてください。' : ''}`,
+    unknown_format: (p) => `この markharness の出力の版（format_version: ${p.version ?? 'なし'}）に、GUI は対応していません。対応する版は ${p.supported} です。${p.version === null ? 'markharness を v0.3.0 以降に上げてください。' : ''}`,
     structure_errors: (p) => `${structureErrors(p.errors)}（${p.path}: ${p.message}）`,
     git_failed: (p) => `${p.command} に失敗しました`,
     recording_aborted: () => '記録の途中で失敗しました',
@@ -106,7 +106,7 @@ export const ja = {
     description: '機能の説明', feature_description: '機能の説明', satisfies: '満たす要求', authored_by: '書き手（authored_by）',
     steps: '展開後の手順', results: '期待結果', feature: '所属する機能', mode: '検証手段', targets: '検証先',
   },
-  statementOf: (id) => `要求 ${id} の本文`,
+  statementOf: (id, title) => `要求 ${id}${title ? `（${title}）` : ' '}の本文`,
   contentOf: (path) => `検証先 ${path}`,
 
   // 要素の詳細
@@ -135,7 +135,7 @@ export const ja = {
   graphNote: '要素を選ぶと、その近傍だけを描きます。点線の枠と右端の札が確認待ちの要素です。押すと右に詳細を開き、そこで確認することができます。開いている間は、その要素から上流（要求）と下流（Binding）へつながる要素を青で示し、つながらない要素を薄くします。',
   waitingSuffix: (n) => `（確認待ち ${n}）`,
   columnHead: (kind, n, waiting) => `${kind} (${n}${waiting ? `、確認待ち ${waiting}` : ''})`,
-  nodeTitle: (label, todo) => `${label}（${todo}）`,
+  nodeTitle: (label, note) => `${label}（${note}）`,
   todoSeparator: '・',
   manual: '手動',
   upstream: '選んだ要素の上流',

@@ -33,7 +33,7 @@ export const en = {
   problems: {
     status_failed: (p) => `markharness status --json failed (exit code ${codeOf(p)})\n${p.why}`,
     status_unreadable: (p) => `Cannot read the output of markharness status --json: ${p.why}`,
-    unknown_format: (p) => `The GUI does not support the output format of this markharness (format_version: ${p.version ?? 'none'}). The supported version is ${p.supported}.${p.version === null ? ' Update markharness to v0.2.1 or later.' : ''}`,
+    unknown_format: (p) => `The GUI does not support the output format of this markharness (format_version: ${p.version ?? 'none'}). The supported version is ${p.supported}.${p.version === null ? ' Update markharness to v0.3.0 or later.' : ''}`,
     structure_errors: (p) => `${structureErrors(p.errors)} (${p.path}: ${p.message})`,
     git_failed: (p) => `${p.command} failed`,
     recording_aborted: () => 'Recording failed partway',
@@ -99,7 +99,7 @@ export const en = {
     description: 'Feature description', feature_description: 'Feature description', satisfies: 'Satisfied requirements', authored_by: 'Author (authored_by)',
     steps: 'Expanded steps', results: 'Expected results', feature: 'Parent feature', mode: 'Verification mode', targets: 'Verification targets',
   },
-  statementOf: (id) => `Statement of requirement ${id}`,
+  statementOf: (id, title) => `Statement of requirement ${id}${title ? ` (${title})` : ''}`,
   contentOf: (path) => `Target ${path}`,
 
   notFound: 'Not found',
@@ -126,7 +126,7 @@ export const en = {
   graphNote: 'Select an element to draw only its neighborhood. Elements with a dashed border and a mark on the right are awaiting review. Click one to open its details on the right, where you can review it. While the details are open, the elements connected upstream (requirements) and downstream (bindings) are blue, and the others are dimmed.',
   waitingSuffix: (n) => ` (Awaiting review ${n})`,
   columnHead: (kind, n, waiting) => `${kind} (${n}${waiting ? `, ${waiting} waiting` : ''})`,
-  nodeTitle: (label, todo) => `${label} (${todo})`,
+  nodeTitle: (label, note) => `${label} (${note})`,
   todoSeparator: ', ',
   manual: 'manual',
   upstream: 'Upstream of the selected element',
