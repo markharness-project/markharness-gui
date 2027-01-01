@@ -32,7 +32,7 @@
 
 - 段が終わったら、AI は、上の「そろっていること」のうち残っているものと、次に打つコマンドを利用者に示して止まる。次の段へ進むかは、利用者が決める。
 - 仕様、確認の記録、実装、Binding は、同じ機能のブランチに積む。
-- Feature か Scenario を変えたら、`markharness build` を実行し、`.markharness/generated/` の差分も同じコミットに入れる。忘れると、CI の `markharness build --check` が失敗する。
+- 要求、Feature、Scenario、Binding のどれかを変えたら、`markharness map` を実行し、`.markharness/trace-map.md` の差分も同じコミットに入れる。忘れると、CI の `markharness map --check` が失敗する。
 - `bind` のあとにテストを変えると、Scenario は再確認になる。`review` は、テストが固まってから頼む。
 - PR を作る前に、`.scratch/<機能名>/` を削除する。
 

@@ -11,7 +11,7 @@ after(closeAll);
 
 const R1 = '01AAAAAAAAAAAAAAAAAAAAAAR1', R2 = '01AAAAAAAAAAAAAAAAAAAAAAR2', F = '01AAAAAAAAAAAAAAAAAAAAAAAF', S = '01AAAAAAAAAAAAAAAAAAAAAAAS';
 const GONE = '01AAAAAAAAAAAAAAAAAAAAGONE';
-const requirement = { path: 'r.yml', status: 'accepted', origin: 'o', source: null, statement: '本文\n', unknowns: [] };
+const requirement = { path: 'r.yml', title: '要求', status: 'accepted', origin: 'o', source: null, statement: '本文\n', unknowns: [] };
 const status = {
   format_version: 0,
   requirements: [

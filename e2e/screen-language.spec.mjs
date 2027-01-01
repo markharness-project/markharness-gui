@@ -95,7 +95,7 @@ test.describe('en-US', () => {
     });
     const status = {
       format_version: 0,
-      requirements: [{ uid: R, id: 'req', path: 'r.yml', status: 'accepted', origin: 'o', source: null, statement: 'statement\n', unknowns: ['unknown'], states: [{ state: 'accepted_with_unknowns' }, { state: 'unsatisfied' }] }],
+      requirements: [{ uid: R, id: 'req', title: 'title', path: 'r.yml', status: 'accepted', origin: 'o', source: null, statement: 'statement\n', unknowns: ['unknown'], states: [{ state: 'accepted_with_unknowns' }, { state: 'unsatisfied' }] }],
       features: [{
         uid: F, id: 'feat', path: 'f.yml', title: 'feat', authored_by: 'ai', description: 'description\n', satisfies: [R, GONE], procedures: {}, reviewed: null, current: {},
         states: [{ state: 'unreviewed' }, { state: 'suspect', requirement: R }, { state: 'dangling', requirement: GONE }, { state: 'unguaranteed', reason: 'undeclared', scenario: S }],
