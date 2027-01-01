@@ -4,6 +4,8 @@ markharness-gui の変更の記録。書き方は [Keep a Changelog 1.1.0](https
 
 ## [Unreleased]
 
+## [0.2.0] - 2027-01-01
+
 ### Added
 
 - 要求のタイトルを、関係グラフの詳細、グラフの要求に重ねる説明、差分の見出しに示す。([#15](https://github.com/markharness-project/markharness-gui/issues/15))
