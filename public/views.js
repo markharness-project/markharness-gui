@@ -30,6 +30,9 @@ export function topbar(snap) {
     <span class="notes">${statusNote} / ${LABELS.counts(snap.requirements.length, snap.features.length, snap.scenarios.length, snap.scenarios.filter((s) => s.binding).length)}</span>`;
 }
 
+export const versions = (snap) =>
+  `<span data-testid="gui-version">markharness-gui ${esc(snap.guiVersion)}</span> · <span data-testid="markharness-version">markharness ${esc(snap.markharnessVersion ?? LABELS.unknownVersion)}</span>`;
+
 // 対象プロジェクトを読めなかったか。このとき要素は0件になるが、確認待ちが無いという意味ではない。
 export const unreadable = (snap) => !!snap.failure || snap.errors.length > 0;
 

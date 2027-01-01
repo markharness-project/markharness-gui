@@ -1,5 +1,5 @@
 import { LABELS, language, chooseLanguage, problemText } from './labels.js';
-import { topbar, graph, graphModal, unreadable } from './views.js';
+import { topbar, versions, graph, graphModal, unreadable } from './views.js';
 import { recording } from './recording.js';
 import { buildGraph } from './graph.js';
 import { reviewView, waitingItems, diffHtml, causeTags } from './review.js';
@@ -53,7 +53,7 @@ const graphHash = (focus, sel) => `#/graph${focus || sel ? `?${new URLSearchPara
 const nodeIn = (root, uid) => root.querySelector(`svg.graph a[data-uid="${uid}"]`);
 
 function fitPanes() {
-  for (const two of $('main').querySelectorAll('.two, .rv')) two.style.height = `${innerHeight - two.getBoundingClientRect().top - scrollY - 16}px`;
+  for (const two of $('main').querySelectorAll('.two, .rv')) two.style.height = `${innerHeight - two.getBoundingClientRect().top - scrollY - 16 - $('versions').offsetHeight}px`;
 }
 
 // 絞り込みに当たった要素と、その機能の行を出す。絞り込んでいる間は、畳んだ機能も開いて見せる。
@@ -113,6 +113,7 @@ function render() {
     return;
   }
   $('top').innerHTML = topbar(snap);
+  $('versions').innerHTML = versions(snap);
   const reload = $('top').querySelector('[data-reload]');
   reload.disabled = loading;
   reload.setAttribute('aria-busy', String(loading));

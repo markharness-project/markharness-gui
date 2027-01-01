@@ -1,0 +1,5 @@
+case_uid: 01MB771RDDYXMCDWWPXJ4P8S2W
+mode: automated
+targets:
+- path: e2e/version-display.spec.mjs
+  keyword: 'shows-versions:'

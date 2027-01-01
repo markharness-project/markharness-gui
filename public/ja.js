@@ -50,6 +50,7 @@ export const ja = {
   loadFailed: (why) => `読み込みに失敗しました\n${why}`,
   loadedAt: (time) => `読み込み ${time}`,
   reload: '再読み込み',
+  unknownVersion: '不明',
   statusOk: '取得済み',
   structureErrors,
   structureError: '構造エラー',

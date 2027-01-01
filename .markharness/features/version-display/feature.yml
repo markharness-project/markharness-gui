@@ -3,8 +3,8 @@ id: version-display
 title: 版の表示
 authored_by: ai
 description: |
-  利用者は、不具合を切り分けるために、markharness-gui と markharness の版を、どの画面でも上部で見る。
-  最初の読み込みが終わるまでは、上部は出ない。
+  利用者は、不具合を切り分けるために、markharness-gui と markharness の版を、どの画面でも下端で見る。
+  版は、画面をスクロールしても見え続ける。最初の読み込みが終わるまでは出ない。
   GUI は、markharness の版を、対象プロジェクトを読み込むたびに読む。読めなければ「不明」と示す。
   対象プロジェクトを読めなかったときも、版を示す。
   新しい版が出ているかは調べない。
@@ -12,7 +12,7 @@ satisfies:
 - 01MB76S63J2GPYZ68J6PCPN8SJ
 reviewed:
   by: M.Yusuke
-  description: 8fb4e8e3ebbbc9339d03cbb07fe8b4f0fc6401e55f75597a16a3e25a978fddf3
+  description: 752fd654d0080fb7006d1d838534d219c6b36caeb0c73a49dbe7157a41aa519b
   requirements:
     01MB76S63J2GPYZ68J6PCPN8SJ: 40f8a2507b33c52c2c7752e6aff2372e6f5c231710a7785c24d0970d5c573451
   authored_by: ai

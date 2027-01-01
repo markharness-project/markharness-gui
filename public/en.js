@@ -47,6 +47,7 @@ export const en = {
   loadFailed: (why) => `Failed to load\n${why}`,
   loadedAt: (time) => `Loaded ${time}`,
   reload: 'Reload',
+  unknownVersion: 'unknown',
   statusOk: 'loaded',
   structureErrors,
   structureError: 'Structure error',
