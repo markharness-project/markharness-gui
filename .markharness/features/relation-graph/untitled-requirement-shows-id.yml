@@ -10,3 +10,15 @@ steps:
 - グラフの要求の箱にマウスを載せる
 results:
 - 要求の詳細、Feature の詳細の「満たす要求」、重ねて出る説明に、表示 ID だけが出る
+reviewed:
+  by: M.Yusuke
+  case_revision: 89226ec554b6a5129e54a74b71910679141965d26e6be843b68aa5586e705fdd
+  feature_uid: 01MAMNJW5ZBJJVAX5VQE3YA6P8
+  feature_description: c210348ee023c6d35167a25c1e063208f12b1dc2c14e29039239784204e4c204
+  authored_by: ai
+  binding:
+    mode: automated
+    targets:
+    - path: e2e/requirement-title.spec.mjs
+      keyword: 'untitled-requirement-shows-id:'
+      fingerprint: 8067ba6b015ba32fa0f864be7a543b8277125607430bb40e13d4c8c237223b1f
