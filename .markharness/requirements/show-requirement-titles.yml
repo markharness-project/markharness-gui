@@ -1,0 +1,7 @@
+uid: 01MB7Q92PP7JZF87TY6KXX7RMJ
+id: show-requirement-titles
+title: 要求のタイトルの表示
+status: accepted
+origin: https://github.com/markharness-project/markharness-gui/issues/15
+statement: |
+  要求を示すときに、表示ID に加えて、そのタイトルも分かるようにすること。

@@ -8,6 +8,7 @@ description: |
 satisfies:
 - 01MAMNJW5ZSTN196YTZQEB4KWX
 - 01MAMNJW5Z611CFNJHQQF8VRHR
+- 01MB7Q92PP7JZF87TY6KXX7RMJ
 procedures:
   open-queue:
   - 対象プロジェクトを指定して GUI を起動する

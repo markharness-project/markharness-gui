@@ -32,6 +32,9 @@ Paths of requirements, features and scenarios are relative to `.markharness/`. P
   - project-access
 - show-change-since-review: 確認後の変更の表示 (accepted, 利用者との会話(2026-12-25))
   - review-diff
+- show-requirement-titles: 要求のタイトルの表示 (accepted, https://github.com/markharness-project/markharness-gui/issues/15)
+  - relation-graph
+  - review-diff
 - show-upstream-and-downstream: 上流と下流の表示 (accepted, 利用者との会話(2026-12-25))
   - relation-graph
 - show-versions-in-use: 使っている版の表示 (accepted, 利用者との会話(2027-01-01))
