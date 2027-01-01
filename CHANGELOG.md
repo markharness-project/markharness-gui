@@ -4,6 +4,10 @@ markharness-gui の変更の記録。書き方は [Keep a Changelog 1.1.0](https
 
 ## [Unreleased]
 
+### Added
+
+- 画面の下端に、markharness-gui の版と、読み込みに使った markharness の版を示す。
+
 ## [0.1.2] - 2027-01-01
 
 ### Fixed

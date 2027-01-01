@@ -1,0 +1,5 @@
+case_uid: 01MB771RDD3CDM58S6REK6RVRA
+mode: automated
+targets:
+- path: e2e/version-display.spec.mjs
+  keyword: 'reload-updates-markharness-version:'

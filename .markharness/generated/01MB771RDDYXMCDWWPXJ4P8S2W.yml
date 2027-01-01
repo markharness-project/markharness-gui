@@ -1,0 +1,13 @@
+case_uid: 01MB771RDDYXMCDWWPXJ4P8S2W
+case_revision: c57cf04f7471fd7a3d385ee34aa926ea90bb6f1490d5ae0eb739a7da8a668c01
+feature_uid: 01MB76S63JZN3J7KSTJ7VM26Q6
+id: shows-versions
+title: 使っている GUI と markharness の版を出す
+steps:
+- 対象プロジェクトを指定して GUI を起動する
+- 確認待ちの画面と、関係グラフの画面を順に開く
+- それぞれの画面で、ページを一番下までスクロールする
+results:
+- どちらの画面でも、下端に、`markharness-gui --version` と同じ版が出る
+- どちらの画面でも、下端に、GUI が使う markharness の `--version` と同じ版が出る
+- スクロールしても、両方の版が見え続ける

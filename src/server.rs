@@ -19,6 +19,8 @@ use std::time::SystemTime;
 /// ある時点に読み込んだ、対象プロジェクトの内容。読めなければ、status は空になる。
 struct Snapshot {
     loaded_at: String,
+    /// 読み込みに使った markharness の版。読めなければ None。
+    markharness_version: Option<String>,
     status: Status,
     errors: Vec<StructureError>,
     failure: Option<Problem>,
@@ -26,6 +28,11 @@ struct Snapshot {
 
 impl Snapshot {
     fn read(markharness: &Program, project: &Path) -> Self {
+        // 起動中に markharness が入れ替わることがあるので、読み込むたびに版を読む。
+        let markharness_version = markharness
+            .run(["--version"], project)
+            .ok()
+            .and_then(|out| Some(out.trim().strip_prefix("markharness ")?.to_owned()));
         let (status, errors, failure) = match Status::read(markharness, project) {
             Ok(status) => (status, Vec::new(), None),
             Err(Unreadable::Structure(errors)) => (Status::default(), errors, None),
@@ -34,6 +41,7 @@ impl Snapshot {
         let loaded_at = humantime::format_rfc3339_millis(SystemTime::now()).to_string();
         Self {
             loaded_at,
+            markharness_version,
             status,
             errors,
             failure,
@@ -47,6 +55,8 @@ impl Snapshot {
 struct View<'a> {
     project: String,
     loaded_at: &'a str,
+    gui_version: &'static str,
+    markharness_version: Option<&'a str>,
     #[serde(flatten)]
     elements: &'a Raw,
     marks: BTreeMap<&'a str, Vec<Mark<'a>>>,
@@ -173,6 +183,8 @@ impl App {
         View {
             project: self.project.display().to_string(),
             loaded_at: &s.loaded_at,
+            gui_version: env!("CARGO_PKG_VERSION"),
+            markharness_version: s.markharness_version.as_deref(),
             elements: &s.status.raw,
             marks: s.status.marks(),
             view_keys: s

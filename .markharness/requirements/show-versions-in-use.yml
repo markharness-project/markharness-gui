@@ -1,0 +1,6 @@
+uid: 01MB76S63J2GPYZ68J6PCPN8SJ
+id: show-versions-in-use
+status: accepted
+origin: 利用者との会話(2027-01-01)
+statement: |
+  動いている markharness-gui の版と、対象プロジェクトを読むのに使った markharness の版を、画面に示すこと。
